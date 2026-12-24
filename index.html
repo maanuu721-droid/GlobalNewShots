@@ -1293,7 +1293,7 @@
               <li><code>Infolinks</code> — Espacio patrocinado integrado (~45% del texto)</li>
               <li><code>Adcash (12593934)</code> — Banner gráfico distribuido en el texto (~70%)</li>
               <li><code>Adcash (12593946)</code> — Banner gráfico al final (debajo de caricatura 1:1)</li>
-              <li><code>Monetag (12557343 / 12557346 / 12557351)</code> — Vignette, In-Page Push y Push (<code>sw.js</code>)</li>
+              <li><code>Monetag</code> — Desactivado temporalmente (solo banners no invasivos activos)</li>
             </ul>
           </details>
         </form>
@@ -1983,10 +1983,11 @@
       });
     })();
 
-    // Clean homepage: navigation between posts is unobstructed (no popunder hijackers)
+    // Clean homepage: navigation between posts is unobstructed (no popunder/push/vignette hijackers)
+    // Auto-unregister any previously cached ad service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+    }
   </script>
-  <!-- Monetag Push Tag (5gvci.com z=12557351) + Root Service Worker -->
-  <script src="https://5gvci.com/act/files/tag.min.js?z=12557351" data-cfasync="false" async></script>
-  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
 </body>
 </html>
