@@ -17,9 +17,13 @@
   <meta property="og:image" content="https://globalnewshots.com/logo.png">
   <meta property="og:url" content="https://globalnewshots.com">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Global News Hots — Premium Sensational Reporting">
+  <meta name="twitter:description" content="The world's most explosive news. We expose what they try to hide.">
+  <meta name="twitter:image" content="https://globalnewshots.com/logo.png">
   <link rel="icon" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
   <style>
     :root {
       --fire: #e85d04;
@@ -32,6 +36,7 @@
       --text: #e8eaf0;
       --muted: #6b7280;
       --border: rgba(255,255,255,0.06);
+      --border-strong: rgba(255,255,255,0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,7 +46,7 @@
       background: var(--dark);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 100px;
+      padding-bottom: 110px;
     }
     a { text-decoration: none; color: inherit; }
     img { max-width: 100%; display: block; }
@@ -104,11 +109,7 @@
       z-index: 100;
       box-shadow: 0 6px 30px rgba(0,0,0,.7);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand { display: flex; align-items: center; gap: 14px; }
     .brand img {
       height: 52px;
       border-radius: 10px;
@@ -130,12 +131,7 @@
       letter-spacing: 2px;
       margin-top: 3px;
     }
-
-    .header-right {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
+    .header-right { display: flex; gap: 12px; align-items: center; }
     .mme-btn {
       background: linear-gradient(135deg, #1d4ed8, #2563eb);
       color: #fff;
@@ -183,24 +179,39 @@
     /* ── LAYOUT ── */
     .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
-    /* ── HERO (first 1 article large) ── */
-    .hero { margin: 40px 0 30px; }
+    /* ── DEDICATED AD SLOTS (collapsed when empty so layout stays clean) ── */
+    .gns-ad-slot {
+      width: 100%;
+      margin: 22px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .gns-ad-slot:empty { display: none; margin: 0; }
+    .gns-ad-infeed { grid-column: 1 / -1; margin: 8px 0; }
+    .gns-ad-sidebar { margin: 0 0 24px; }
+
+    /* ── HERO ── */
+    .hero { margin: 36px 0 30px; }
     .hero-card {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.15fr 1fr;
       gap: 0;
       background: var(--dark2);
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
-      transition: transform .3s;
+      transition: transform .3s, box-shadow .3s;
     }
     .hero-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(193,18,31,.2); }
     .hero-card img {
       width: 100%;
       height: 100%;
+      aspect-ratio: 1200 / 630;
       object-fit: cover;
-      min-height: 350px;
+      min-height: 320px;
     }
     .hero-content {
       padding: 40px;
@@ -208,7 +219,7 @@
       flex-direction: column;
       justify-content: center;
     }
-    .hero-content .tag { margin-bottom: 18px; }
+    .hero-content .tag { margin-bottom: 18px; align-self: flex-start; }
     .hero-content h2 {
       font-size: 2rem;
       font-weight: 900;
@@ -221,6 +232,7 @@
       color: var(--muted);
       font-size: .82rem;
       display: flex;
+      flex-wrap: wrap;
       gap: 12px;
       margin-top: auto;
       border-top: 1px solid var(--border);
@@ -240,11 +252,7 @@
       letter-spacing: 2px;
       color: var(--steel);
     }
-    .section-line {
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .section-line { flex: 1; height: 1px; background: var(--border); }
 
     /* ── NEWS GRID ── */
     .news-grid {
@@ -273,10 +281,7 @@
       box-shadow: 0 15px 35px rgba(232,93,4,.12);
       border-color: rgba(232,93,4,.25);
     }
-    .card-img-wrap {
-      position: relative;
-      overflow: hidden;
-    }
+    .card-img-wrap { position: relative; overflow: hidden; }
     .card-img-wrap img {
       width: 100%;
       aspect-ratio: 16/9;
@@ -286,13 +291,10 @@
     .card:hover .card-img-wrap img { transform: scale(1.04); }
     .card-overlay {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       padding: 10px 14px;
       background: linear-gradient(to top, rgba(6,9,15,.9), transparent);
     }
-
     .card-content { padding: 18px; flex-grow: 1; display: flex; flex-direction: column; }
     .card-title {
       font-size: 1.05rem;
@@ -330,19 +332,17 @@
     }
     .tag.economy { background: #059669; }
     .tag.politics { background: #7c3aed; }
-    .tag.world    { background: #0284c7; }
-    .tag.scandal  { background: var(--fire); }
-    .tag.exclusive{ background: #b45309; }
+    .tag.world { background: #0284c7; }
+    .tag.scandal { background: var(--fire); }
+    .tag.exclusive { background: #b45309; }
 
-    /* ── SIDEBAR WIDGET ── */
+    /* ── SIDEBAR ── */
     .main-layout {
       display: grid;
       grid-template-columns: 1fr 340px;
       gap: 30px;
       margin-top: 40px;
     }
-
-    .sidebar {}
     .widget {
       background: var(--dark2);
       border-radius: 12px;
@@ -412,7 +412,7 @@
 
     /* ── FOOTER ── */
     footer {
-      margin-top: 80px;
+      margin-top: 64px;
       border-top: 1px solid var(--border);
       padding: 30px 24px;
       display: flex;
@@ -421,21 +421,13 @@
       flex-wrap: wrap;
       gap: 15px;
     }
-    footer .footer-brand {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.4rem;
-      color: var(--steel);
-    }
+    footer .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--steel); }
     footer .footer-brand span { color: var(--fire); }
     footer p { color: var(--muted); font-size: .82rem; }
     footer a { color: var(--fire); font-weight: 600; }
 
     /* ── LOADING ── */
-    .loading {
-      text-align: center;
-      padding: 60px;
-      color: var(--muted);
-    }
+    .loading { text-align: center; padding: 60px; color: var(--muted); }
     .spinner {
       width: 40px; height: 40px;
       border: 3px solid var(--border);
@@ -457,6 +449,458 @@
       text-align: center;
     }
 
+    /* ── HIDDEN EDITORIAL TRIGGER (small discreet circle bottom-right) ── */
+    #gns-admin-trigger {
+      position: fixed;
+      bottom: 84px;
+      right: 16px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      z-index: 10050;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      backdrop-filter: blur(4px);
+      transition: transform .2s, background .2s, border-color .2s, opacity .2s;
+      opacity: 0.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #gns-admin-trigger::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transition: background .2s, transform .2s;
+    }
+    #gns-admin-trigger:hover,
+    #gns-admin-trigger:focus-visible {
+      opacity: 1;
+      transform: scale(1.18);
+      background: rgba(232, 93, 4, 0.25);
+      border-color: var(--fire);
+      outline: none;
+    }
+    #gns-admin-trigger:hover::after,
+    #gns-admin-trigger:focus-visible::after {
+      background: var(--fire);
+    }
+
+    /* ── EDITORIAL MODALS (Auth + Crear nueva publicación) ── */
+    .gns-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      background: rgba(3, 6, 12, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .gns-modal-backdrop.open { display: flex; }
+
+    .gns-modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #0d1220;
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--fire);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
+      color: var(--text);
+      position: relative;
+      margin: auto;
+    }
+    .gns-modal-card.wide {
+      max-width: 960px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .gns-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 24px;
+      background: #090d16;
+      border-bottom: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .gns-modal-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .gns-modal-title .badge {
+      background: rgba(232, 93, 4, 0.18);
+      color: var(--amber);
+      border: 1px solid rgba(232, 93, 4, 0.4);
+      font-size: .68rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+    .gns-close-btn {
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border-strong);
+      color: var(--steel);
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gns-close-btn:hover { background: rgba(193,18,31,.25); color: #fff; border-color: var(--red); }
+
+    .gns-modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .gns-modal-footer {
+      padding: 14px 24px;
+      background: #090d16;
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .gns-field { margin-bottom: 18px; }
+    .gns-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 7px;
+      letter-spacing: .2px;
+    }
+    .gns-label small { color: var(--muted); font-weight: 500; }
+    .gns-input, .gns-select, .gns-textarea {
+      width: 100%;
+      background: #06090f;
+      border: 1px solid #263144;
+      border-radius: 10px;
+      color: #fff;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: .94rem;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .gns-input:focus, .gns-select:focus, .gns-textarea:focus {
+      border-color: var(--fire);
+      box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.16);
+    }
+    .gns-textarea.code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: .84rem;
+      line-height: 1.55;
+      min-height: 230px;
+      resize: vertical;
+    }
+    .gns-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .gns-grid-3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+    }
+    .gns-slug-preview {
+      margin-top: 6px;
+      font-size: .74rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+    .gns-slug-preview span { color: var(--amber); }
+
+    /* Tabs for HTML code vs live preview */
+    .gns-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .gns-tab {
+      padding: 6px 14px;
+      font-size: .78rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #06090f;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .gns-tab.active {
+      background: var(--fire);
+      border-color: var(--fire);
+      color: #fff;
+    }
+    .gns-html-preview {
+      min-height: 230px;
+      max-height: 420px;
+      overflow-y: auto;
+      background: #06090f;
+      border: 1px solid #263144;
+      border-radius: 10px;
+      padding: 20px;
+      color: #dde3ec;
+      line-height: 1.7;
+      font-size: .96rem;
+    }
+    .gns-html-preview h1, .gns-html-preview h2 {
+      font-size: 1.3rem; font-weight: 800; color: #fff;
+      margin: 20px 0 10px; border-left: 4px solid var(--fire); padding-left: 12px;
+    }
+    .gns-html-preview h3 { font-size: 1.08rem; color: var(--amber); margin: 16px 0 8px; }
+    .gns-html-preview p { margin-bottom: 12px; }
+    .gns-html-preview ul, .gns-html-preview ol { margin: 0 0 14px 20px; }
+    .gns-html-preview blockquote {
+      border-left: 4px solid var(--red); padding: 12px 16px;
+      background: #0d1117; margin: 14px 0; font-style: italic; color: #cbd5e1;
+    }
+
+    /* Image Upload Boxes */
+    .gns-img-panel {
+      background: #080c14;
+      border: 1px solid #222e42;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .gns-img-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .gns-img-panel-title { font-size: .88rem; font-weight: 800; color: #fff; }
+    .gns-img-panel-sub { font-size: .74rem; color: var(--muted); margin-top: 2px; }
+    .gns-pill {
+      font-size: .68rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .gns-pill.amber {
+      background: rgba(252, 163, 17, 0.14);
+      color: var(--amber);
+      border-color: rgba(252, 163, 17, 0.35);
+    }
+    .gns-dropzone {
+      border: 2px dashed #334155;
+      border-radius: 10px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(255,255,255,.015);
+      transition: border-color .2s, background .2s;
+      font-size: .82rem;
+      color: #94a3b8;
+    }
+    .gns-dropzone:hover, .gns-dropzone.drag {
+      border-color: var(--fire);
+      background: rgba(232, 93, 4, 0.08);
+      color: #fff;
+    }
+    .gns-preview-wrap {
+      margin-top: 12px;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      background: #06090f;
+    }
+    .gns-preview-wrap.og img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+    .gns-preview-wrap.sq { max-width: 240px; margin-left: auto; margin-right: auto; }
+    .gns-preview-wrap.sq img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .gns-preview-meta {
+      padding: 8px 10px;
+      font-size: .72rem;
+      color: #cbd5e1;
+      background: #0b1220;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .gns-remove-img {
+      background: rgba(193,18,31,.25);
+      border: 1px solid rgba(193,18,31,.55);
+      color: #fca5a5;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .gns-fit-toggle {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .gns-fit-btn {
+      flex: 1;
+      padding: 5px 8px;
+      font-size: .72rem;
+      font-weight: 700;
+      border-radius: 6px;
+      background: #06090f;
+      border: 1px solid #2a364b;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .gns-fit-btn.active {
+      background: rgba(252,163,17,.16);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .gns-pw-wrap { position: relative; }
+    .gns-pw-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: .88rem;
+      padding: 4px;
+    }
+
+    /* Buttons */
+    .gns-btn {
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: .9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s, opacity .15s, background .2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .gns-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .gns-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .gns-btn-primary {
+      background: linear-gradient(135deg, var(--fire), var(--red));
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(232, 93, 4, 0.3);
+    }
+    .gns-btn-secondary {
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border-strong);
+      color: #e2e8f0;
+    }
+    .gns-btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 12px;
+      font-size: .8rem;
+    }
+    .gns-btn-ghost:hover { color: #fff; }
+
+    /* Alerts & Success Result */
+    .gns-alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: .84rem;
+      margin-bottom: 14px;
+      display: none;
+      line-height: 1.5;
+    }
+    .gns-alert.show { display: block; }
+    .gns-alert.error {
+      background: rgba(193, 18, 31, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .gns-alert.info {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #bfdbfe;
+    }
+    .gns-alert.success {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
+    .gns-result-box {
+      background: #071312;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+    }
+    .gns-result-box h3 { color: #34d399; font-size: 1.25rem; margin-bottom: 8px; }
+    .gns-result-url {
+      display: block;
+      background: #06090f;
+      border: 1px solid #1f3d37;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: var(--amber);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82rem;
+      word-break: break-all;
+      margin: 14px 0;
+    }
+    .gns-result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .gns-ad-info {
+      background: rgba(255,255,255,.025);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: .76rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .gns-ad-info summary { cursor: pointer; color: #cbd5e1; font-weight: 700; }
+    .gns-ad-info ul { margin: 8px 0 0 18px; line-height: 1.65; }
+    .gns-ad-info code { color: var(--amber); font-size: .72rem; }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .main-layout { grid-template-columns: 1fr; }
@@ -465,11 +909,13 @@
       .hero-card img { min-height: 220px; }
       .hero-content { padding: 24px; }
       .hero-content h2 { font-size: 1.5rem; }
+      .gns-grid-2, .gns-grid-3 { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
       .brand-name { font-size: 1.5rem; }
       .brand img { height: 40px; }
       .header-right .mme-btn { display: none; }
+      .gns-modal-header, .gns-modal-body, .gns-modal-footer { padding-left: 16px; padding-right: 16px; }
     }
   </style>
 </head>
@@ -494,7 +940,7 @@
       </div>
     </a>
     <div class="header-right">
-      <a href="https://moneymindelite.com" target="_blank" class="mme-btn">💰 Financial Intel →</a>
+      <a href="https://moneymindelite.com" target="_blank" rel="noopener" class="mme-btn">💰 Financial Intel →</a>
     </div>
   </header>
 
@@ -511,10 +957,16 @@
 
   <div class="container">
 
+    <!-- AD SLOT: HOME TOP LEADERBOARD (728x90 Desktop / 320x50 Mobile) -->
+    <div class="gns-ad-slot" id="GNS_AD_SLOT_HOME_TOP" data-ad-slot="home_top"></div>
+
     <!-- Hero -->
     <section class="hero" id="hero-section">
       <div class="loading"><div class="spinner"></div><p>Loading breaking news...</p></div>
     </section>
+
+    <!-- AD SLOT: HOME MID LEADERBOARD (Between Hero and Feed - 970x90 / 728x90 / Responsive) -->
+    <div class="gns-ad-slot" id="GNS_AD_SLOT_HOME_MID" data-ad-slot="home_mid"></div>
 
     <div class="main-layout">
 
@@ -532,12 +984,15 @@
       <!-- Sidebar -->
       <aside class="sidebar">
 
+        <!-- AD SLOT: HOME SIDEBAR TOP (300x250 Medium Rectangle) -->
+        <div class="gns-ad-slot gns-ad-sidebar" id="GNS_AD_SLOT_HOME_SIDEBAR_TOP" data-ad-slot="home_sidebar_top"></div>
+
         <!-- MME Widget -->
         <div class="widget">
           <div class="widget-header">💰 Financial Intelligence</div>
           <div class="mme-widget-body">
             <p>While the world is in chaos, <strong style="color:#fff">elite investors are making their move</strong>. Are you positioned correctly?</p>
-            <a href="https://moneymindelite.com" target="_blank" class="mme-cta">Reveal The Strategy →</a>
+            <a href="https://moneymindelite.com" target="_blank" rel="noopener" class="mme-cta">Reveal The Strategy →</a>
           </div>
         </div>
 
@@ -549,8 +1004,14 @@
           </div>
         </div>
 
+        <!-- AD SLOT: HOME SIDEBAR BOTTOM (300x600 Half Page / 300x250) -->
+        <div class="gns-ad-slot gns-ad-sidebar" id="GNS_AD_SLOT_HOME_SIDEBAR_BOTTOM" data-ad-slot="home_sidebar_bottom"></div>
+
       </aside>
     </div>
+
+    <!-- AD SLOT: HOME FOOTER BANNER (728x90 / Responsive) -->
+    <div class="gns-ad-slot" id="GNS_AD_SLOT_HOME_FOOTER" data-ad-slot="home_footer"></div>
 
   </div>
 
@@ -558,22 +1019,230 @@
   <footer class="container">
     <div class="footer-brand">GLOBAL<span>NEWS</span>HOTS</div>
     <p>© 2026 Global News Hots.com — <em>Premium Sensational Reporting</em></p>
-    <p>Partner site: <a href="https://moneymindelite.com" target="_blank">MoneyMindElite.com</a></p>
+    <p>Partner site: <a href="https://moneymindelite.com" target="_blank" rel="noopener">MoneyMindElite.com</a></p>
   </footer>
 
   <!-- Sticky Banner -->
-  <div class="sticky-ad">
+  <div class="sticky-ad" id="GNS_AD_SLOT_HOME_STICKY_BOTTOM" data-ad-slot="home_sticky_bottom">
     <script>(function(s){s.dataset.zone='10994737',s.src='https://al5sm.com/tag.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
   </div>
 
+  <!-- Hidden Discreet Circle Trigger (bottom-right) -->
+  <button type="button" id="gns-admin-trigger" aria-label="Editorial"></button>
+
+  <!-- Modal 1: Password Gate -->
+  <div class="gns-modal-backdrop" id="gns-auth-modal" role="dialog" aria-modal="true" aria-labelledby="gns-auth-title">
+    <div class="gns-modal-card" id="gns-auth-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 id="gns-auth-title" style="font-size:1.15rem;font-weight:900;color:#fff;">🔒 Acceso Editorial</h2>
+        <button type="button" class="gns-close-btn" id="gns-auth-close" aria-label="Cerrar">×</button>
+      </div>
+      <p style="font-size:.84rem;color:var(--muted);margin-bottom:16px;">Ingresa la contraseña para abrir el menú <strong style="color:#fff;">Crear nueva publicación</strong>.</p>
+      <div class="gns-alert error" id="gns-auth-error"></div>
+      <form id="gns-auth-form">
+        <div class="gns-field">
+          <label class="gns-label" for="gns-password-input">Contraseña</label>
+          <div class="gns-pw-wrap">
+            <input type="password" id="gns-password-input" class="gns-input" placeholder="Ingresa la contraseña" autocomplete="current-password" required style="padding-right:42px;">
+            <button type="button" class="gns-pw-toggle" id="gns-pw-toggle" aria-label="Mostrar contraseña">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="gns-btn gns-btn-primary" id="gns-auth-submit" style="width:100%;">Ingresar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Crear nueva publicación -->
+  <div class="gns-modal-backdrop" id="gns-publish-modal" role="dialog" aria-modal="true" aria-labelledby="gns-pub-title">
+    <div class="gns-modal-card wide" id="gns-publish-card">
+      <div class="gns-modal-header">
+        <div class="gns-modal-title" id="gns-pub-title">
+          📰 Crear nueva publicación
+          <span class="badge">Directo</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="gns-btn gns-btn-ghost" id="gns-logout-btn">Cerrar sesión</button>
+          <button type="button" class="gns-close-btn" id="gns-pub-close" aria-label="Cerrar">×</button>
+        </div>
+      </div>
+
+      <div class="gns-modal-body">
+        <div class="gns-alert error" id="gns-pub-error"></div>
+        <div class="gns-alert info" id="gns-pub-status"></div>
+
+        <!-- Published Success View -->
+        <div id="gns-pub-success" style="display:none;">
+          <div class="gns-result-box">
+            <h3>✅ ¡Publicación guardada y publicada!</h3>
+            <p style="font-size:.88rem;color:#cbd5e1;">Tu noticia ya fue enviada al repositorio y agregada a la portada principal. GitHub Pages tarda aproximadamente <strong>30–60 segundos</strong> en propagar la página nueva globalmente.</p>
+            <a href="#" target="_blank" rel="noopener" class="gns-result-url" id="gns-res-url"></a>
+            <div class="gns-result-actions">
+              <a href="#" target="_blank" rel="noopener" class="gns-btn gns-btn-primary" id="gns-res-open">Ver publicación</a>
+              <button type="button" class="gns-btn gns-btn-secondary" id="gns-res-copy">Copiar enlace</button>
+              <a href="#" target="_blank" rel="noopener" class="gns-btn gns-btn-secondary" id="gns-res-fb-debug">Validar en FB Debugger</a>
+              <button type="button" class="gns-btn gns-btn-secondary" id="gns-res-new">Crear otra publicación</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editor Form -->
+        <form id="gns-publish-form">
+          <div class="gns-field">
+            <label class="gns-label" for="gns-title-input">
+              <span>Título de la publicación *</span>
+              <small id="gns-title-count">0 caracteres</small>
+            </label>
+            <input type="text" id="gns-title-input" class="gns-input" placeholder="Ej: Breaking: Exclusive Investigation Reveals..." required>
+            <div class="gns-slug-preview">URL estimada: <span id="gns-slug-preview">https://globalnewshots.com/articles/tu-titulo.html</span></div>
+          </div>
+
+          <div class="gns-grid-3 gns-field">
+            <div>
+              <label class="gns-label" for="gns-desc-input">
+                <span>Resumen SEO / Redes</span>
+                <small id="gns-desc-count">0/155</small>
+              </label>
+              <input type="text" id="gns-desc-input" class="gns-input" maxlength="155" placeholder="Opcional (se genera automático del HTML si lo dejas vacío)">
+            </div>
+            <div>
+              <label class="gns-label" for="gns-cat-input">Categoría</label>
+              <select id="gns-cat-input" class="gns-select">
+                <option value="BREAKING">🔴 BREAKING</option>
+                <option value="POLITICS">🏛️ POLITICS</option>
+                <option value="ECONOMY">💹 ECONOMY</option>
+                <option value="SCANDAL">🔥 SCANDAL</option>
+                <option value="WORLD">🌐 WORLD</option>
+                <option value="EXCLUSIVE">⚡ EXCLUSIVE</option>
+              </select>
+            </div>
+            <div>
+              <label class="gns-label" for="gns-author-input">Firma / Autor</label>
+              <input type="text" id="gns-author-input" class="gns-input" value="The Global News Hots Desk">
+            </div>
+          </div>
+
+          <!-- Dual Image Uploaders -->
+          <div class="gns-grid-2 gns-field">
+            <!-- Main Social Image (1200x630) -->
+            <div class="gns-img-panel">
+              <div class="gns-img-panel-head">
+                <div>
+                  <div class="gns-img-panel-title">Imagen principal de publicación</div>
+                  <div class="gns-img-panel-sub">Optimizada a <strong>1200×630 px JPEG</strong> (Open Graph / Twitter Large / Reddit)</div>
+                </div>
+                <span class="gns-pill">FB • X • Reddit</span>
+              </div>
+              <div class="gns-dropzone" id="gns-cover-drop">
+                <div>📷 Haz clic o arrastra la imagen principal aquí</div>
+                <small style="color:var(--muted);">Se recorta y optimiza automáticamente a 1200×630</small>
+                <input type="file" id="gns-cover-file" accept="image/*" hidden>
+              </div>
+              <input type="url" id="gns-cover-url" class="gns-input" placeholder="O pega aquí una URL https:// de imagen principal" style="margin-top:8px;padding:8px 12px;font-size:.82rem;">
+              <div class="gns-preview-wrap og" id="gns-cover-preview-wrap" style="display:none;">
+                <img id="gns-cover-preview" alt="Vista previa imagen principal">
+                <div class="gns-preview-meta">
+                  <span id="gns-cover-info">1200×630 px</span>
+                  <button type="button" class="gns-remove-img" id="gns-cover-remove">Quitar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1:1 Satirical Cartoon Image -->
+            <div class="gns-img-panel">
+              <div class="gns-img-panel-head">
+                <div>
+                  <div class="gns-img-panel-title">Caricatura satírica (1:1 al final)</div>
+                  <div class="gns-img-panel-sub">Optimizada a <strong>1080×1080 px cuadrado</strong> al cierre del artículo</div>
+                </div>
+                <span class="gns-pill amber">1:1 Cuadrada</span>
+              </div>
+              <div class="gns-dropzone" id="gns-cartoon-drop">
+                <div>🎨 Haz clic o arrastra la caricatura 1:1 aquí</div>
+                <small style="color:var(--muted);">Se ajusta automáticamente a formato cuadrado 1080×1080</small>
+                <input type="file" id="gns-cartoon-file" accept="image/*" hidden>
+              </div>
+              <div class="gns-fit-toggle" title="Elige cómo encajar la caricatura en 1:1">
+                <button type="button" class="gns-fit-btn active" data-fit="cover" id="gns-fit-cover">Llenar 1:1 (Recorte)</button>
+                <button type="button" class="gns-fit-btn" data-fit="contain" id="gns-fit-contain">Encajar completa</button>
+              </div>
+              <input type="url" id="gns-cartoon-url" class="gns-input" placeholder="O pega una URL https:// de caricatura 1:1" style="margin-top:8px;padding:8px 12px;font-size:.82rem;">
+              <input type="text" id="gns-cartoon-caption" class="gns-input" placeholder="Pie de imagen opcional (ej: Caricatura editorial)" value="Satirical Editorial Cartoon" style="margin-top:6px;padding:8px 12px;font-size:.82rem;">
+              <div class="gns-preview-wrap sq" id="gns-cartoon-preview-wrap" style="display:none;">
+                <img id="gns-cartoon-preview" alt="Vista previa caricatura 1:1">
+                <div class="gns-preview-meta">
+                  <span id="gns-cartoon-info">1080×1080 px</span>
+                  <button type="button" class="gns-remove-img" id="gns-cartoon-remove">Quitar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formatted HTML Content -->
+          <div class="gns-field">
+            <label class="gns-label">
+              <span>Contenido HTML formateado *</span>
+              <small>Pega tu código HTML completo (p, h2, h3, strong, blockquote, ul, li, etc.)</small>
+            </label>
+            <div class="gns-tabs">
+              <button type="button" class="gns-tab active" id="gns-tab-code">Código HTML</button>
+              <button type="button" class="gns-tab" id="gns-tab-preview">Vista previa</button>
+            </div>
+            <textarea id="gns-html-input" class="gns-textarea code" placeholder="<h2>Subtítulo de la noticia</h2>&#10;<p>Pega aquí tu código <strong>HTML formateado</strong> y se publicará tal cual...</p>" required></textarea>
+            <div id="gns-html-preview" class="gns-html-preview" style="display:none;"></div>
+          </div>
+
+          <details class="gns-ad-info">
+            <summary>💰 Espacios de publicidad incluidos automáticamente en cada publicación</summary>
+            <ul>
+              <li><code>GNS_AD_SLOT_ARTICLE_HEADER</code> — Banner superior (728×90 / responsive)</li>
+              <li><code>GNS_AD_SLOT_ARTICLE_BEFORE_CONTENT</code> — Debajo de la imagen principal, antes del texto</li>
+              <li><code>GNS_AD_SLOT_ARTICLE_MID_CONTENT</code> — Automático en medio del artículo (si tiene 4+ párrafos)</li>
+              <li><code>GNS_AD_SLOT_ARTICLE_BEFORE_CARTOON</code> — Después del texto, antes de la caricatura 1:1</li>
+              <li><code>GNS_AD_SLOT_ARTICLE_AFTER_CARTOON</code> — Debajo de la caricatura 1:1</li>
+              <li><code>GNS_AD_SLOT_ARTICLE_STICKY_BOTTOM</code> — Banner fijo inferior</li>
+            </ul>
+          </details>
+        </form>
+      </div>
+
+      <div class="gns-modal-footer" id="gns-pub-footer">
+        <span style="font-size:.76rem;color:var(--muted);">Se guarda y publica directamente en <strong style="color:#cbd5e1;">globalnewshots.com</strong></span>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="gns-btn gns-btn-secondary" id="gns-pub-cancel">Cancelar</button>
+          <button type="submit" form="gns-publish-form" class="gns-btn gns-btn-primary" id="gns-pub-submit">🚀 Guardar y Publicar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Category filter state
+    // ── FEED & HOMEPAGE LOGIC ──
     let allArticles = [];
     let activeCategory = 'all';
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function resolveCover(coverImage) {
+      if (!coverImage) return '/logo.png';
+      if (/^https?:\/\//i.test(coverImage) || coverImage.startsWith('/')) return coverImage;
+      return '/articles/' + coverImage;
+    }
+
     function getCategoryClass(cat) {
-      const map = { 'ECONOMY':'economy', 'POLITICS':'politics', 'WORLD':'world', 'SCANDAL':'scandal', 'EXCLUSIVE':'exclusive' };
-      return map[cat] || '';
+      const c = String(cat || '').toUpperCase();
+      if (c.includes('ECONOMY')) return 'economy';
+      if (c.includes('POLITICS')) return 'politics';
+      if (c.includes('WORLD')) return 'world';
+      if (c.includes('SCANDAL')) return 'scandal';
+      if (c.includes('EXCLUSIVE')) return 'exclusive';
+      return '';
     }
 
     function formatDate(iso) {
@@ -583,15 +1252,20 @@
     }
 
     function renderHero(article) {
+      if (!article) return;
       const catClass = getCategoryClass(article.category);
+      const coverSrc = resolveCover(article.coverImage);
+      const safeTitle = escapeHtml(article.title);
+      const safeUrl = escapeHtml(article.url);
+      const safeCat = escapeHtml(article.category || 'BREAKING');
       document.getElementById('hero-section').innerHTML = `
-        <a href="${article.url}" class="hero-card" 
-           onmousedown="if(event.button === 0) { window.location.href='${article.url}'; }"
+        <a href="${safeUrl}" class="hero-card"
+           onmousedown="if(event.button === 0) { window.location.href='${safeUrl}'; }"
            style="display: grid; text-decoration: none; color: inherit; position: relative; z-index: 10;">
-          <img src="/articles/${article.coverImage}" alt="${article.title}" loading="eager">
+          <img src="${escapeHtml(coverSrc)}" alt="${safeTitle}" loading="eager" onerror="this.onerror=null;this.src='/logo.png';">
           <div class="hero-content">
-            <span class="tag ${catClass}">${article.category || 'BREAKING'}</span>
-            <h2>${article.title}</h2>
+            <span class="tag ${catClass}">${safeCat}</span>
+            <h2>${safeTitle}</h2>
             <div class="hero-meta">
               <span>By The Global News Hots Desk</span>
               <span>${formatDate(article.date)}</span>
@@ -604,45 +1278,55 @@
     function renderGrid(articles) {
       const grid = document.getElementById('news-grid');
       if (!articles.length) {
-        grid.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px">No stories in this category yet. Check back soon.</p>';
+        grid.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px;grid-column:1/-1">No stories in this category yet. Check back soon.</p>';
         return;
       }
-      grid.innerHTML = articles.map(a => {
+      const htmlParts = [];
+      articles.forEach((a, idx) => {
         const catClass = getCategoryClass(a.category);
-        return `
-          <a href="${a.url}" class="card" 
-             onmousedown="if(event.button === 0) { window.location.href='${a.url}'; }"
+        const coverSrc = resolveCover(a.coverImage);
+        const safeTitle = escapeHtml(a.title);
+        const safeUrl = escapeHtml(a.url);
+        const safeCat = escapeHtml(a.category || 'BREAKING');
+        htmlParts.push(`
+          <a href="${safeUrl}" class="card"
+             onmousedown="if(event.button === 0) { window.location.href='${safeUrl}'; }"
              style="position: relative; z-index: 10;">
             <div class="card-img-wrap">
-              <img src="/articles/${a.coverImage}" alt="${a.title}" loading="lazy">
-              <div class="card-overlay"><span class="tag ${catClass}">${a.category || 'BREAKING'}</span></div>
+              <img src="${escapeHtml(coverSrc)}" alt="${safeTitle}" loading="lazy" onerror="this.onerror=null;this.src='/logo.png';">
+              <div class="card-overlay"><span class="tag ${catClass}">${safeCat}</span></div>
             </div>
             <div class="card-content">
-              <h3 class="card-title">${a.title}</h3>
+              <h3 class="card-title">${safeTitle}</h3>
               <div class="card-meta">
                 <span>Global News Hots Desk</span>
                 <span>${formatDate(a.date)}</span>
               </div>
             </div>
-          </a>`;
-      }).join('');
+          </a>`);
+        if (idx === 5) {
+          htmlParts.push(`<!-- AD SLOT: HOME IN-FEED BANNER (Responsive / Native) -->
+          <div class="gns-ad-slot gns-ad-infeed" id="GNS_AD_SLOT_HOME_INFEED" data-ad-slot="home_infeed"></div>`);
+        }
+      });
+      grid.innerHTML = htmlParts.join('');
     }
 
     function renderTrending(articles) {
       const el = document.getElementById('trending-list');
       el.innerHTML = articles.slice(0, 6).map((a, i) => `
-        <a href="${a.url}" class="trend-item" 
-           onmousedown="if(event.button === 0) { window.location.href='${a.url}'; }"
+        <a href="${escapeHtml(a.url)}" class="trend-item"
+           onmousedown="if(event.button === 0) { window.location.href='${escapeHtml(a.url)}'; }"
            style="position: relative; z-index: 10;">
           <span class="trend-num">${String(i+1).padStart(2,'0')}</span>
-          <span class="trend-title">${a.title}</span>
+          <span class="trend-title">${escapeHtml(a.title)}</span>
         </a>`).join('');
     }
 
     function filterAndRender() {
       const filtered = activeCategory === 'all'
         ? allArticles.slice(1)
-        : allArticles.filter(a => a.category === activeCategory);
+        : allArticles.filter(a => String(a.category || '').toUpperCase().includes(activeCategory));
       renderGrid(filtered);
     }
 
@@ -651,20 +1335,14 @@
       document.getElementById('ticker-text').textContent = headlines || 'Global News Hots — Breaking News From Around The World';
     }
 
-    // Load articles
     fetch('/public/articles.json?t=' + Date.now())
       .then(r => r.json())
       .then(data => {
         if (!data || !data.length) throw new Error('no articles');
         allArticles = data;
-
-        // Hero = first article
         renderHero(data[0]);
-        // Grid = rest
         renderGrid(data.slice(1));
-        // Trending
         renderTrending(data);
-        // Ticker
         updateTicker(data);
       })
       .catch(() => {
@@ -672,7 +1350,6 @@
         document.getElementById('news-grid').innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px;grid-column:1/-1">First reports loading...</p>';
       });
 
-    // Category filter
     document.querySelectorAll('.cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
@@ -682,10 +1359,491 @@
       });
     });
 
+    // ── EDITORIAL DIRECT PUBLISHER STUDIO ──
+    (function () {
+      const PUBLISH_ENDPOINT = 'https://n8n.bahiago.tech/webhook/gns-manual-publish';
+      const SESSION_KEY = 'gns_editorial_session';
+
+      const trigger = document.getElementById('gns-admin-trigger');
+      const authModal = document.getElementById('gns-auth-modal');
+      const authCard = document.getElementById('gns-auth-card');
+      const authForm = document.getElementById('gns-auth-form');
+      const authClose = document.getElementById('gns-auth-close');
+      const authError = document.getElementById('gns-auth-error');
+      const authSubmit = document.getElementById('gns-auth-submit');
+      const pwInput = document.getElementById('gns-password-input');
+      const pwToggle = document.getElementById('gns-pw-toggle');
+
+      const pubModal = document.getElementById('gns-publish-modal');
+      const pubCard = document.getElementById('gns-publish-card');
+      const pubClose = document.getElementById('gns-pub-close');
+      const pubCancel = document.getElementById('gns-pub-cancel');
+      const logoutBtn = document.getElementById('gns-logout-btn');
+      const pubForm = document.getElementById('gns-publish-form');
+      const pubFooter = document.getElementById('gns-pub-footer');
+      const pubSubmit = document.getElementById('gns-pub-submit');
+      const pubError = document.getElementById('gns-pub-error');
+      const pubStatus = document.getElementById('gns-pub-status');
+      const pubSuccess = document.getElementById('gns-pub-success');
+
+      const titleInput = document.getElementById('gns-title-input');
+      const titleCount = document.getElementById('gns-title-count');
+      const slugPreview = document.getElementById('gns-slug-preview');
+      const descInput = document.getElementById('gns-desc-input');
+      const descCount = document.getElementById('gns-desc-count');
+      const catInput = document.getElementById('gns-cat-input');
+      const authorInput = document.getElementById('gns-author-input');
+      const htmlInput = document.getElementById('gns-html-input');
+      const htmlPreview = document.getElementById('gns-html-preview');
+      const tabCode = document.getElementById('gns-tab-code');
+      const tabPreview = document.getElementById('gns-tab-preview');
+
+      // Image elements
+      const coverDrop = document.getElementById('gns-cover-drop');
+      const coverFile = document.getElementById('gns-cover-file');
+      const coverUrl = document.getElementById('gns-cover-url');
+      const coverPreviewWrap = document.getElementById('gns-cover-preview-wrap');
+      const coverPreview = document.getElementById('gns-cover-preview');
+      const coverInfo = document.getElementById('gns-cover-info');
+      const coverRemove = document.getElementById('gns-cover-remove');
+
+      const cartoonDrop = document.getElementById('gns-cartoon-drop');
+      const cartoonFile = document.getElementById('gns-cartoon-file');
+      const cartoonUrl = document.getElementById('gns-cartoon-url');
+      const cartoonCaption = document.getElementById('gns-cartoon-caption');
+      const cartoonPreviewWrap = document.getElementById('gns-cartoon-preview-wrap');
+      const cartoonPreview = document.getElementById('gns-cartoon-preview');
+      const cartoonInfo = document.getElementById('gns-cartoon-info');
+      const cartoonRemove = document.getElementById('gns-cartoon-remove');
+      const fitCoverBtn = document.getElementById('gns-fit-cover');
+      const fitContainBtn = document.getElementById('gns-fit-contain');
+
+      // Success elements
+      const resUrl = document.getElementById('gns-res-url');
+      const resOpen = document.getElementById('gns-res-open');
+      const resCopy = document.getElementById('gns-res-copy');
+      const resFbDebug = document.getElementById('gns-res-fb-debug');
+      const resNew = document.getElementById('gns-res-new');
+
+      let mainImageData = '';
+      let cartoonImageData = '';
+      let lastCartoonFile = null;
+      let cartoonFit = 'cover';
+
+      function getSavedPassword() {
+        return sessionStorage.getItem(SESSION_KEY) || '';
+      }
+
+      function showAlert(el, msg) {
+        if (!msg) { el.classList.remove('show'); el.textContent = ''; return; }
+        el.textContent = msg;
+        el.classList.add('show');
+      }
+
+      function stopAdHijack(el) {
+        ['click', 'mousedown', 'touchstart'].forEach(evt => {
+          el.addEventListener(evt, e => e.stopPropagation());
+        });
+      }
+      stopAdHijack(trigger);
+      stopAdHijack(authCard);
+      stopAdHijack(pubCard);
+
+      function openAuthModal() {
+        showAlert(authError, '');
+        pwInput.value = '';
+        authModal.classList.add('open');
+        setTimeout(() => pwInput.focus(), 80);
+      }
+
+      function closeAuthModal() { authModal.classList.remove('open'); }
+
+      function openPublishModal() {
+        showAlert(pubError, '');
+        showAlert(pubStatus, '');
+        pubModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePublishModal() {
+        pubModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (getSavedPassword()) {
+          openPublishModal();
+        } else {
+          openAuthModal();
+        }
+      });
+
+      authClose.addEventListener('click', closeAuthModal);
+      pubClose.addEventListener('click', closePublishModal);
+      pubCancel.addEventListener('click', closePublishModal);
+
+      authModal.addEventListener('click', (e) => { if (e.target === authModal) closeAuthModal(); });
+      pubModal.addEventListener('click', (e) => { if (e.target === pubModal) closePublishModal(); });
+
+      pwToggle.addEventListener('click', () => {
+        pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        closePublishModal();
+      });
+
+      // Server-side password verification
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const password = pwInput.value.trim();
+        if (!password) return;
+        showAlert(authError, '');
+        authSubmit.disabled = true;
+        authSubmit.textContent = 'Verificando...';
+        try {
+          const resp = await fetch(PUBLISH_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'verify', password })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.authorized) {
+            throw new Error(data.error || 'Contraseña incorrecta.');
+          }
+          sessionStorage.setItem(SESSION_KEY, password);
+          closeAuthModal();
+          openPublishModal();
+        } catch (err) {
+          showAlert(authError, err.message || 'No se pudo verificar la contraseña.');
+        } finally {
+          authSubmit.disabled = false;
+          authSubmit.textContent = 'Ingresar';
+        }
+      });
+
+      // Slug & counters
+      function makeSlug(str) {
+        return String(str || 'tu-titulo')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'report';
+      }
+      titleInput.addEventListener('input', () => {
+        titleCount.textContent = titleInput.value.length + ' caracteres';
+        const d = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+        slugPreview.textContent = `https://globalnewshots.com/articles/${d}_${makeSlug(titleInput.value)}_xxxx.html`;
+      });
+      descInput.addEventListener('input', () => {
+        descCount.textContent = descInput.value.length + '/155';
+      });
+
+      // HTML Code / Preview tabs
+      tabCode.addEventListener('click', () => {
+        tabCode.classList.add('active');
+        tabPreview.classList.remove('active');
+        htmlInput.style.display = 'block';
+        htmlPreview.style.display = 'none';
+      });
+      tabPreview.addEventListener('click', () => {
+        tabPreview.classList.add('active');
+        tabCode.classList.remove('active');
+        htmlInput.style.display = 'none';
+        htmlPreview.innerHTML = htmlInput.value || '<p style="color:#6b7280;font-style:italic;">Pega código HTML en la pestaña "Código HTML" para ver la vista previa.</p>';
+        htmlPreview.style.display = 'block';
+      });
+
+      // Client-side Canvas Image Optimizer
+      function optimizeImageFile(file, targetW, targetH, fitMode) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('El archivo no es una imagen válida.'));
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              canvas.width = targetW;
+              canvas.height = targetH;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#06090f';
+              ctx.fillRect(0, 0, targetW, targetH);
+
+              const imgRatio = img.width / img.height;
+              const targetRatio = targetW / targetH;
+              let drawW, drawH, offsetX, offsetY;
+
+              if (fitMode === 'contain') {
+                if (imgRatio > targetRatio) {
+                  drawW = targetW;
+                  drawH = targetW / imgRatio;
+                } else {
+                  drawH = targetH;
+                  drawW = targetH * imgRatio;
+                }
+                offsetX = (targetW - drawW) / 2;
+                offsetY = (targetH - drawH) / 2;
+                ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+              } else {
+                // center-crop cover
+                let sx = 0, sy = 0, sw = img.width, sh = img.height;
+                if (imgRatio > targetRatio) {
+                  sw = img.height * targetRatio;
+                  sx = (img.width - sw) / 2;
+                } else {
+                  sh = img.width / targetRatio;
+                  sy = (img.height - sh) / 2;
+                }
+                ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+              }
+
+              let quality = 0.88;
+              let dataUrl = canvas.toDataURL('image/jpeg', quality);
+              // Keep payload compact under ~450KB binary (~600KB base64)
+              while (dataUrl.length > 620000 && quality > 0.6) {
+                quality -= 0.08;
+                dataUrl = canvas.toDataURL('image/jpeg', quality);
+              }
+              const kb = Math.round((dataUrl.length * 0.75) / 1024);
+              resolve({ dataUrl, kb, width: targetW, height: targetH });
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleCoverFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        try {
+          coverInfo.textContent = 'Optimizando 1200×630...';
+          coverPreviewWrap.style.display = 'block';
+          const out = await optimizeImageFile(file, 1200, 630, 'cover');
+          mainImageData = out.dataUrl;
+          coverUrl.value = '';
+          coverPreview.src = out.dataUrl;
+          coverInfo.textContent = `1200×630 px • JPEG • ${out.kb} KB (FB / X / Reddit)`;
+        } catch (err) {
+          showAlert(pubError, err.message);
+          coverPreviewWrap.style.display = 'none';
+        }
+      }
+
+      async function handleCartoonFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        lastCartoonFile = file;
+        try {
+          cartoonInfo.textContent = 'Optimizando 1080×1080...';
+          cartoonPreviewWrap.style.display = 'block';
+          const out = await optimizeImageFile(file, 1080, 1080, cartoonFit);
+          cartoonImageData = out.dataUrl;
+          cartoonUrl.value = '';
+          cartoonPreview.src = out.dataUrl;
+          cartoonInfo.textContent = `1080×1080 px (1:1) • JPEG • ${out.kb} KB`;
+        } catch (err) {
+          showAlert(pubError, err.message);
+          cartoonPreviewWrap.style.display = 'none';
+        }
+      }
+
+      function bindDropzone(zone, fileInput, handler) {
+        zone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => {
+          if (fileInput.files && fileInput.files[0]) handler(fileInput.files[0]);
+        });
+        zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag'); });
+        zone.addEventListener('dragleave', () => zone.classList.remove('drag'));
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) handler(e.dataTransfer.files[0]);
+        });
+      }
+      bindDropzone(coverDrop, coverFile, handleCoverFile);
+      bindDropzone(cartoonDrop, cartoonFile, handleCartoonFile);
+
+      coverUrl.addEventListener('input', () => {
+        const u = coverUrl.value.trim();
+        if (/^https?:\/\//i.test(u)) {
+          mainImageData = '';
+          coverFile.value = '';
+          coverPreview.src = u;
+          coverInfo.textContent = 'URL externa';
+          coverPreviewWrap.style.display = 'block';
+        } else if (!mainImageData) {
+          coverPreviewWrap.style.display = 'none';
+        }
+      });
+
+      cartoonUrl.addEventListener('input', () => {
+        const u = cartoonUrl.value.trim();
+        if (/^https?:\/\//i.test(u)) {
+          cartoonImageData = '';
+          lastCartoonFile = null;
+          cartoonFile.value = '';
+          cartoonPreview.src = u;
+          cartoonInfo.textContent = 'URL externa (1:1)';
+          cartoonPreviewWrap.style.display = 'block';
+        } else if (!cartoonImageData) {
+          cartoonPreviewWrap.style.display = 'none';
+        }
+      });
+
+      coverRemove.addEventListener('click', () => {
+        mainImageData = ''; coverFile.value = ''; coverUrl.value = '';
+        coverPreviewWrap.style.display = 'none';
+      });
+      cartoonRemove.addEventListener('click', () => {
+        cartoonImageData = ''; lastCartoonFile = null; cartoonFile.value = ''; cartoonUrl.value = '';
+        cartoonPreviewWrap.style.display = 'none';
+      });
+
+      fitCoverBtn.addEventListener('click', () => {
+        cartoonFit = 'cover';
+        fitCoverBtn.classList.add('active');
+        fitContainBtn.classList.remove('active');
+        if (lastCartoonFile) handleCartoonFile(lastCartoonFile);
+      });
+      fitContainBtn.addEventListener('click', () => {
+        cartoonFit = 'contain';
+        fitContainBtn.classList.add('active');
+        fitCoverBtn.classList.remove('active');
+        if (lastCartoonFile) handleCartoonFile(lastCartoonFile);
+      });
+
+      // Reset form for a new post
+      resNew.addEventListener('click', () => {
+        pubForm.reset();
+        mainImageData = ''; cartoonImageData = ''; lastCartoonFile = null;
+        coverPreviewWrap.style.display = 'none';
+        cartoonPreviewWrap.style.display = 'none';
+        authorInput.value = 'The Global News Hots Desk';
+        cartoonCaption.value = 'Satirical Editorial Cartoon';
+        titleCount.textContent = '0 caracteres';
+        descCount.textContent = '0/155';
+        slugPreview.textContent = 'https://globalnewshots.com/articles/tu-titulo.html';
+        tabCode.click();
+        pubSuccess.style.display = 'none';
+        pubForm.style.display = 'block';
+        pubFooter.style.display = 'flex';
+        showAlert(pubError, '');
+        showAlert(pubStatus, '');
+      });
+
+      resCopy.addEventListener('click', () => {
+        const url = resUrl.textContent;
+        if (!url) return;
+        navigator.clipboard.writeText(url).then(() => {
+          resCopy.textContent = '¡Copiado!';
+          setTimeout(() => { resCopy.textContent = 'Copiar enlace'; }, 2000);
+        });
+      });
+
+      // Publish handler
+      pubForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        showAlert(pubError, '');
+
+        const password = getSavedPassword();
+        if (!password) {
+          closePublishModal();
+          openAuthModal();
+          return;
+        }
+
+        const title = titleInput.value.trim();
+        const htmlContent = htmlInput.value.trim();
+        if (!title || title.length < 3) {
+          showAlert(pubError, 'Por favor escribe un título válido (mínimo 3 caracteres).');
+          return;
+        }
+        if (!htmlContent || htmlContent.length < 5) {
+          showAlert(pubError, 'Por favor pega el código HTML formateado de la publicación.');
+          return;
+        }
+
+        pubSubmit.disabled = true;
+        pubSubmit.textContent = 'Publicando...';
+        showAlert(pubStatus, '⏳ Subiendo imágenes optimizadas, creando el artículo HTML y actualizando la portada...');
+
+        const payload = {
+          action: 'publish',
+          password,
+          title,
+          category: catInput.value,
+          author: authorInput.value.trim() || 'The Global News Hots Desk',
+          description: descInput.value.trim(),
+          htmlContent,
+          mainImageBase64: mainImageData || '',
+          mainImageUrl: mainImageData ? '' : coverUrl.value.trim(),
+          mainImageWidth: 1200,
+          mainImageHeight: 630,
+          cartoonImageBase64: cartoonImageData || '',
+          cartoonImageUrl: cartoonImageData ? '' : cartoonUrl.value.trim(),
+          cartoonCaption: cartoonCaption.value.trim()
+        };
+
+        try {
+          const resp = await fetch(PUBLISH_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json().catch(() => ({}));
+
+          if (resp.status === 401) {
+            sessionStorage.removeItem(SESSION_KEY);
+            throw new Error(data.error || 'Sesión expirada. Vuelve a ingresar la contraseña.');
+          }
+          if (!resp.ok || !data.success) {
+            throw new Error(data.error || 'Error al publicar el artículo. Intenta de nuevo.');
+          }
+
+          showAlert(pubStatus, '');
+          resUrl.textContent = data.articleUrl;
+          resUrl.href = data.articleUrl;
+          resOpen.href = data.articleUrl;
+          resFbDebug.href = 'https://developers.facebook.com/tools/debug/?q=' + encodeURIComponent(data.articleUrl);
+
+          pubForm.style.display = 'none';
+          pubFooter.style.display = 'none';
+          pubSuccess.style.display = 'block';
+
+          // Immediately reflect the new article in the live DOM feed
+          const optimisticEntry = {
+            title: data.title,
+            url: data.articlePath,
+            coverImage: data.coverUrl || '/logo.png',
+            category: data.category || catInput.value,
+            date: data.publishedAt || new Date().toISOString()
+          };
+          allArticles = [optimisticEntry, ...allArticles.filter(a => a && a.url !== optimisticEntry.url)];
+          renderHero(allArticles[0]);
+          filterAndRender();
+          renderTrending(allArticles);
+          updateTicker(allArticles);
+        } catch (err) {
+          showAlert(pubStatus, '');
+          showAlert(pubError, err.message || 'Ocurrió un error al guardar la publicación.');
+        } finally {
+          pubSubmit.disabled = false;
+          pubSubmit.textContent = '🚀 Guardar y Publicar';
+        }
+      });
+
+      // ESC key closes modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (authModal.classList.contains('open')) closeAuthModal();
+          if (pubModal.classList.contains('open')) closePublishModal();
+        }
+      });
+    })();
+
     // Monetag Service Worker
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
   </script>
 </body>
 </html>
-
-
