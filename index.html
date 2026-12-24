@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Adcash Library (display banners only — no AutoTag popunders) -->
+  <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Global News Hots — Premium Sensational Reporting</title>
@@ -1020,8 +1022,16 @@
       <!-- Sidebar -->
       <aside class="sidebar">
 
-        <!-- AD SLOT: HOME SIDEBAR TOP (300x250 Medium Rectangle) -->
-        <div class="gns-ad-slot gns-ad-sidebar" id="GNS_AD_SLOT_HOME_SIDEBAR_TOP" data-ad-slot="home_sidebar_top"></div>
+        <!-- AD SLOT: HOME SIDEBAR TOP (Adcash Display Banner 12593934) -->
+        <div class="gns-ad-slot gns-ad-sidebar" id="GNS_AD_SLOT_HOME_SIDEBAR_TOP" data-ad-slot="home_sidebar_top">
+          <div>
+            <script type="text/javascript">
+              if (window.aclib && typeof window.aclib.runBanner === 'function') {
+                aclib.runBanner({ zoneId: '12593934' });
+              }
+            </script>
+          </div>
+        </div>
 
         <!-- MME Widget -->
         <div class="widget">
@@ -1046,8 +1056,16 @@
       </aside>
     </div>
 
-    <!-- AD SLOT: HOME FOOTER BANNER (728x90 / Responsive) -->
-    <div class="gns-ad-slot" id="GNS_AD_SLOT_HOME_FOOTER" data-ad-slot="home_footer"></div>
+    <!-- AD SLOT: HOME FOOTER BANNER (Adcash Display Banner 12593946) -->
+    <div class="gns-ad-slot" id="GNS_AD_SLOT_HOME_FOOTER" data-ad-slot="home_footer">
+      <div>
+        <script type="text/javascript">
+          if (window.aclib && typeof window.aclib.runBanner === 'function') {
+            aclib.runBanner({ zoneId: '12593946' });
+          }
+        </script>
+      </div>
+    </div>
 
   </div>
 
@@ -1230,7 +1248,8 @@
             <ul>
               <li><code>Adsterra Smart Link</code> — Banner nativo no invasivo (~20% del texto)</li>
               <li><code>Infolinks</code> — Espacio patrocinado integrado (~45% del texto)</li>
-              <li><code>Adcash (y1rh5vzgv0)</code> — Espacio de agencia (~70% del texto, sin duplicar)</li>
+              <li><code>Adcash (12593934)</code> — Banner gráfico distribuido en el texto (~70%)</li>
+              <li><code>Adcash (12593946)</code> — Banner gráfico al final (debajo de caricatura 1:1)</li>
               <li><code>Monetag (327042)</code> — Espacio de agencia (~90% / antes de caricatura 1:1)</li>
             </ul>
           </details>
