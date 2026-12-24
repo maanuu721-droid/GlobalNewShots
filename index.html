@@ -1,26 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Adcash Library & AutoTags -->
-  <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
-  <script type="text/javascript">
-    aclib.runAutoTag({
-        zoneId: 'y1rh5vzgv0',
-    });
-  </script>
-  <script type="text/javascript">
-    aclib.runAutoTag({
-        zoneId: 'ov2fjjtgbk',
-    });
-  </script>
-  <!-- AdsTerra Popunder -->
-  <script src="https://pl29499295.effectivecpmnetwork.com/5b/9d/f3/5b9df32d692e3d377f66bb217f515308.js"></script>
-  <!-- AdsTerra Social Bar -->
-  <script src="https://pl29499298.effectivecpmnetwork.com/b4/12/34/b412343708f033964daf84f943083165.js"></script>
-  <meta name="admaven-placement" content="Bqjr8pjg5">
   <meta charset="UTF-8">
-  <!-- Monetag Multitag -->
-  <script src="https://quge5.com/88/tag.min.js" data-zone="327042" async data-cfasync="false"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Global News Hots — Premium Sensational Reporting</title>
   <meta name="description" content="The world's most explosive news. Breaking stories, government scandals, and the truth they don't want you to see.">
@@ -58,7 +39,7 @@
       background: var(--dark);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 110px;
+      padding-bottom: 70px;
     }
     a { text-decoration: none; color: inherit; }
     img { max-width: 100%; display: block; }
@@ -191,7 +172,7 @@
     /* ── LAYOUT ── */
     .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
-    /* ── DEDICATED AD SLOTS (collapsed when empty so layout stays clean) ── */
+    /* ── DEDICATED AD SLOTS (clean, non-invasive, collapsed when empty) ── */
     .gns-ad-slot {
       width: 100%;
       margin: 22px auto;
@@ -204,6 +185,40 @@
     .gns-ad-slot:empty { display: none; margin: 0; }
     .gns-ad-infeed { grid-column: 1 / -1; margin: 8px 0; }
     .gns-ad-sidebar { margin: 0 0 24px; }
+    .gns-native-ad {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #101726, #182235);
+      border: 1px solid rgba(252, 163, 17, 0.35);
+      border-radius: 12px;
+      text-align: left;
+      transition: border-color .2s, transform .2s;
+    }
+    .gns-native-ad:hover { border-color: var(--amber); transform: translateY(-2px); }
+    .gns-native-ad-badge {
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--amber);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .gns-native-ad-text { font-size: .92rem; font-weight: 700; color: #f1f5f9; }
+    .gns-native-ad-btn {
+      background: var(--amber);
+      color: #06090f;
+      font-size: .78rem;
+      font-weight: 900;
+      padding: 7px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
 
     /* ── HERO ── */
     .hero { margin: 36px 0 30px; }
@@ -450,7 +465,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ── STICKY BOTTOM BANNER ── */
+    /* ── STICKY BOTTOM BANNER (collapsed when empty so it never blocks navigation) ── */
     .sticky-ad {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -460,47 +475,51 @@
       padding: 6px 0;
       text-align: center;
     }
+    .sticky-ad:empty { display: none; }
 
-    /* ── HIDDEN EDITORIAL TRIGGER (small discreet circle bottom-right) ── */
+    /* ── HIDDEN EDITORIAL TRIGGER (discreet but clearly visible circle bottom-right) ── */
     #gns-admin-trigger {
       position: fixed;
-      bottom: 84px;
-      right: 16px;
-      width: 24px;
-      height: 24px;
+      bottom: 22px;
+      right: 22px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(232, 93, 4, 0.24);
+      border: 1.5px solid rgba(252, 163, 17, 0.78);
       cursor: pointer;
-      z-index: 10050;
+      z-index: 2147483000;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 0;
-      backdrop-filter: blur(4px);
-      transition: transform .2s, background .2s, border-color .2s, opacity .2s;
-      opacity: 0.45;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75), 0 0 12px rgba(232, 93, 4, 0.35);
+      transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
+      opacity: 0.92;
       -webkit-tap-highlight-color: transparent;
     }
     #gns-admin-trigger::after {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.5);
-      transition: background .2s, transform .2s;
+      content: '+';
+      color: #fca311;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      margin-top: -1px;
+      transition: color .2s, transform .2s;
     }
     #gns-admin-trigger:hover,
     #gns-admin-trigger:focus-visible {
       opacity: 1;
-      transform: scale(1.18);
-      background: rgba(232, 93, 4, 0.25);
-      border-color: var(--fire);
+      transform: scale(1.12);
+      background: rgba(232, 93, 4, 0.85);
+      border-color: #fff;
+      box-shadow: 0 6px 22px rgba(232, 93, 4, 0.55);
       outline: none;
     }
     #gns-admin-trigger:hover::after,
     #gns-admin-trigger:focus-visible::after {
-      background: var(--fire);
+      color: #fff;
     }
 
     /* ── EDITORIAL MODALS (Auth + Crear nueva publicación) ── */
@@ -977,8 +996,16 @@
       <div class="loading"><div class="spinner"></div><p>Loading breaking news...</p></div>
     </section>
 
-    <!-- AD SLOT: HOME MID LEADERBOARD (Between Hero and Feed - 970x90 / 728x90 / Responsive) -->
-    <div class="gns-ad-slot" id="GNS_AD_SLOT_HOME_MID" data-ad-slot="home_mid"></div>
+    <!-- AD SLOT: HOME MID LEADERBOARD (Non-invasive Sponsored Banner - Adsterra Smart Link) -->
+    <div class="gns-ad-slot" id="GNS_AD_SLOT_HOME_MID" data-ad-slot="home_mid">
+      <a href="https://asiafilm.org/4/b2f5aee925fb49578ab9853c09279b53" target="_blank" rel="noopener noreferrer sponsored" class="gns-native-ad">
+        <div>
+          <span class="gns-native-ad-badge">SPONSORED • RECOMMENDED</span>
+          <span class="gns-native-ad-text">🔥 Discover Today's Most Talked-About Story &amp; Exclusive Offers</span>
+        </div>
+        <span class="gns-native-ad-btn">OPEN →</span>
+      </a>
+    </div>
 
     <div class="main-layout">
 
@@ -1034,13 +1061,11 @@
     <p>Partner site: <a href="https://moneymindelite.com" target="_blank" rel="noopener">MoneyMindElite.com</a></p>
   </footer>
 
-  <!-- Sticky Banner -->
-  <div class="sticky-ad" id="GNS_AD_SLOT_HOME_STICKY_BOTTOM" data-ad-slot="home_sticky_bottom">
-    <script>(function(s){s.dataset.zone='10994737',s.src='https://al5sm.com/tag.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-  </div>
+  <!-- Sticky Banner Slot (empty to keep browsing clean and unobstructed) -->
+  <div class="sticky-ad" id="GNS_AD_SLOT_HOME_STICKY_BOTTOM" data-ad-slot="home_sticky_bottom"></div>
 
-  <!-- Hidden Discreet Circle Trigger (bottom-right) -->
-  <button type="button" id="gns-admin-trigger" aria-label="Editorial"></button>
+  <!-- Discreet Editorial Circle Trigger (bottom-right) -->
+  <button type="button" id="gns-admin-trigger" aria-label="Crear nueva publicación" title="Publicar"></button>
 
   <!-- Modal 1: Password Gate -->
   <div class="gns-modal-backdrop" id="gns-auth-modal" role="dialog" aria-modal="true" aria-labelledby="gns-auth-title">
@@ -1204,14 +1229,12 @@
           </div>
 
           <details class="gns-ad-info">
-            <summary>💰 Espacios de publicidad incluidos automáticamente en cada publicación</summary>
+            <summary>💰 Espacios de publicidad incluidos automáticamente (1 por agencia, distribuidos en el texto)</summary>
             <ul>
-              <li><code>GNS_AD_SLOT_ARTICLE_HEADER</code> — Banner superior (728×90 / responsive)</li>
-              <li><code>GNS_AD_SLOT_ARTICLE_BEFORE_CONTENT</code> — Debajo de la imagen principal, antes del texto</li>
-              <li><code>GNS_AD_SLOT_ARTICLE_MID_CONTENT</code> — Automático en medio del artículo (si tiene 4+ párrafos)</li>
-              <li><code>GNS_AD_SLOT_ARTICLE_BEFORE_CARTOON</code> — Después del texto, antes de la caricatura 1:1</li>
-              <li><code>GNS_AD_SLOT_ARTICLE_AFTER_CARTOON</code> — Debajo de la caricatura 1:1</li>
-              <li><code>GNS_AD_SLOT_ARTICLE_STICKY_BOTTOM</code> — Banner fijo inferior</li>
+              <li><code>Adsterra Smart Link</code> — Banner nativo no invasivo (~20% del texto)</li>
+              <li><code>Infolinks</code> — Espacio patrocinado integrado (~45% del texto)</li>
+              <li><code>Adcash (y1rh5vzgv0)</code> — Espacio de agencia (~70% del texto, sin duplicar)</li>
+              <li><code>Monetag (327042)</code> — Espacio de agencia (~90% / antes de caricatura 1:1)</li>
             </ul>
           </details>
         </form>
@@ -1854,11 +1877,7 @@
       });
     })();
 
-    // Monetag Service Worker
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+    // Clean homepage: navigation between posts is unobstructed (no popunder hijackers)
   </script>
-  <!-- Infolinks -->
-  <script type="text/javascript"> var infolinks_pid = 3450985; var infolinks_wsid = 0; </script>
-  <script type="text/javascript" src="//resources.infolinks.com/js/infolinks_main.js"></script>
 </body>
 </html>
