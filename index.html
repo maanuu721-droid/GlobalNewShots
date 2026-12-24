@@ -477,24 +477,21 @@
     }
     .sticky-ad:empty { display: none; }
 
-    /* ── HIDDEN EDITORIAL TRIGGER (discreet but clearly visible circle bottom-right) ── */
+    /* ── EDITORIAL TRIGGER (+ circle placed cleanly inside footer) ── */
     #gns-admin-trigger {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
+      position: relative;
       width: 34px;
       height: 34px;
       border-radius: 50%;
       background: rgba(232, 93, 4, 0.24);
       border: 1.5px solid rgba(252, 163, 17, 0.78);
       cursor: pointer;
-      z-index: 2147483000;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       padding: 0;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75), 0 0 12px rgba(232, 93, 4, 0.35);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 10px rgba(232, 93, 4, 0.3);
       transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
       opacity: 0.92;
       -webkit-tap-highlight-color: transparent;
@@ -1058,14 +1055,14 @@
   <footer class="container">
     <div class="footer-brand">GLOBAL<span>NEWS</span>HOTS</div>
     <p>© 2026 Global News Hots.com — <em>Premium Sensational Reporting</em></p>
-    <p>Partner site: <a href="https://moneymindelite.com" target="_blank" rel="noopener">MoneyMindElite.com</a></p>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <p>Partner site: <a href="https://moneymindelite.com" target="_blank" rel="noopener">MoneyMindElite.com</a></p>
+      <button type="button" id="gns-admin-trigger" aria-label="Crear nueva publicación" title="Publicar"></button>
+    </div>
   </footer>
 
   <!-- Sticky Banner Slot (empty to keep browsing clean and unobstructed) -->
   <div class="sticky-ad" id="GNS_AD_SLOT_HOME_STICKY_BOTTOM" data-ad-slot="home_sticky_bottom"></div>
-
-  <!-- Discreet Editorial Circle Trigger (bottom-right) -->
-  <button type="button" id="gns-admin-trigger" aria-label="Crear nueva publicación" title="Publicar"></button>
 
   <!-- Modal 1: Password Gate -->
   <div class="gns-modal-backdrop" id="gns-auth-modal" role="dialog" aria-modal="true" aria-labelledby="gns-auth-title">
@@ -1110,8 +1107,8 @@
         <!-- Published Success View -->
         <div id="gns-pub-success" style="display:none;">
           <div class="gns-result-box">
-            <h3>✅ ¡Publicación guardada y publicada!</h3>
-            <p style="font-size:.88rem;color:#cbd5e1;">Tu noticia ya fue enviada al repositorio y agregada a la portada principal. GitHub Pages tarda aproximadamente <strong>30–60 segundos</strong> en propagar la página nueva globalmente.</p>
+            <h3 id="gns-res-heading">✅ ¡Publicación guardada en GitHub!</h3>
+            <p id="gns-res-deploy-msg" style="font-size:.88rem;color:#cbd5e1;">⏳ Esperando que GitHub Pages active tu página en vivo para evitar error 404...</p>
             <a href="#" target="_blank" rel="noopener" class="gns-result-url" id="gns-res-url"></a>
             <div class="gns-result-actions">
               <a href="#" target="_blank" rel="noopener" class="gns-btn gns-btn-primary" id="gns-res-open">Ver publicación</a>
@@ -1454,11 +1451,56 @@
       const fitContainBtn = document.getElementById('gns-fit-contain');
 
       // Success elements
+      const resHeading = document.getElementById('gns-res-heading');
+      const resDeployMsg = document.getElementById('gns-res-deploy-msg');
       const resUrl = document.getElementById('gns-res-url');
       const resOpen = document.getElementById('gns-res-open');
       const resCopy = document.getElementById('gns-res-copy');
       const resFbDebug = document.getElementById('gns-res-fb-debug');
       const resNew = document.getElementById('gns-res-new');
+
+      let pollTimer = null;
+      function stopDeployPoll() {
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      }
+      function startDeployPoll(articlePath, articleUrl) {
+        stopDeployPoll();
+        const started = Date.now();
+        resHeading.textContent = '⏳ Publicando en vivo...';
+        resDeployMsg.innerHTML = 'Tu artículo ya se guardó en <strong>1 commit único</strong>. Estamos verificando que GitHub Pages lo active en vivo (suele tardar 30–90 s)...';
+        resOpen.textContent = 'Esperando...';
+        resOpen.style.opacity = '0.6';
+        resOpen.style.pointerEvents = 'none';
+
+        const checkLive = async () => {
+          const secs = Math.round((Date.now() - started) / 1000);
+          try {
+            const r = await fetch(articlePath + '?check=' + Date.now(), { method: 'HEAD', cache: 'no-store' });
+            if (r.ok) {
+              stopDeployPoll();
+              resHeading.textContent = '✅ ¡Tu publicación ya está EN VIVO!';
+              resDeployMsg.innerHTML = 'Lista en <strong>' + secs + ' segundos</strong>. Ya puedes abrirla y compartirla en Facebook, X o Reddit sin error 404.';
+              resOpen.textContent = '🚀 Abrir publicación';
+              resOpen.style.opacity = '1';
+              resOpen.style.pointerEvents = 'auto';
+              return;
+            }
+          } catch (e) {}
+          if (secs >= 180) {
+            stopDeployPoll();
+            resHeading.textContent = '✅ Guardada — propagándose';
+            resDeployMsg.innerHTML = 'El archivo ya está en el repositorio. GitHub Pages está tardando un poco más de lo normal; haz clic en <strong>Ver publicación</strong> en unos segundos.';
+            resOpen.textContent = 'Ver publicación';
+            resOpen.style.opacity = '1';
+            resOpen.style.pointerEvents = 'auto';
+          } else {
+            resOpen.textContent = 'Preparando... (' + secs + 's)';
+          }
+        };
+
+        checkLive();
+        pollTimer = setInterval(checkLive, 4000);
+      }
 
       let mainImageData = '';
       let cartoonImageData = '';
@@ -1634,10 +1676,10 @@
                 ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
               }
 
-              let quality = 0.88;
+              let quality = 0.82;
               let dataUrl = canvas.toDataURL('image/jpeg', quality);
-              // Keep payload compact under ~450KB binary (~600KB base64)
-              while (dataUrl.length > 620000 && quality > 0.6) {
+              // Keep payload compact (~260KB binary) for fast publishing on mobile & desktop
+              while (dataUrl.length > 360000 && quality > 0.52) {
                 quality -= 0.08;
                 dataUrl = canvas.toDataURL('image/jpeg', quality);
               }
@@ -1750,6 +1792,7 @@
 
       // Reset form for a new post
       resNew.addEventListener('click', () => {
+        stopDeployPoll();
         pubForm.reset();
         mainImageData = ''; cartoonImageData = ''; lastCartoonFile = null;
         coverPreviewWrap.style.display = 'none';
@@ -1845,6 +1888,7 @@
           pubForm.style.display = 'none';
           pubFooter.style.display = 'none';
           pubSuccess.style.display = 'block';
+          startDeployPoll(data.articlePath, data.articleUrl);
 
           // Immediately reflect the new article in the live DOM feed
           const optimisticEntry = {
