@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Adcash Library (display banners only — no AutoTag popunders) -->
-  <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1D4C84">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07111F">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -17,15 +18,18 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Global News Hots — Independent World &amp; Breaking News">
   <meta property="og:description" content="Independent global news, geopolitical analysis, economics, and investigative reporting.">
-  <meta property="og:image" content="https://globalnewshots.com/logo.png">
-  <meta property="og:image:secure_url" content="https://globalnewshots.com/logo.png">
-  <meta property="og:image:alt" content="Global News Hots">
+  <meta property="og:image" content="https://globalnewshots.com/logo.jpg">
+  <meta property="og:image:secure_url" content="https://globalnewshots.com/logo.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Global News Hots — GNH">
   <meta property="og:url" content="https://globalnewshots.com/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Global News Hots — Independent World &amp; Breaking News">
   <meta name="twitter:description" content="Independent global news, geopolitical analysis, economics, and investigative reporting.">
-  <meta name="twitter:image" content="https://globalnewshots.com/logo.png">
+  <meta name="twitter:image" content="https://globalnewshots.com/logo.jpg">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -34,7 +38,7 @@
           "@type": "NewsMediaOrganization",
           "name": "Global News Hots",
           "url": "https://globalnewshots.com/",
-          "logo": "https://globalnewshots.com/logo.png",
+          "logo": "https://globalnewshots.com/logo.jpg",
           "publishingPrinciples": "https://globalnewshots.com/about.html",
           "privacyPolicy": "https://globalnewshots.com/privacy.html",
           "contactPoint": {
@@ -51,177 +55,269 @@
       ]
     }
   </script>
-  <link rel="icon" href="favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,800&display=swap" rel="stylesheet">
+  <!-- Adcash Library (display banners only on homepage — zero popunders/AutoTag) -->
+  <script id="aclib" type="text/javascript" src="https://acscdn.com/script/aclib.js"></script>
   <style>
+    /* ── MONOCHROMATIC GNH BRAND PALETTE (derived from logo #1D4C84) ── */
     :root {
-      --fire: #e85d04;
-      --red: #c1121f;
-      --amber: #fca311;
-      --dark: #06090f;
-      --dark2: #0d1117;
-      --dark3: #111827;
-      --steel: #b0b8c1;
-      --text: #e8eaf0;
-      --muted: #6b7280;
-      --border: rgba(255,255,255,0.06);
-      --border-strong: rgba(255,255,255,0.14);
+      color-scheme: light dark;
+      --brand: #1D4C84;
+      --brand-deep: #153A66;
+      --brand-darker: #0F2745;
+      --brand-mid: #2C5E99;
+      --brand-soft: #E8EFF7;
+      --brand-tint: rgba(29, 76, 132, 0.08);
+      --brand-tint-strong: rgba(29, 76, 132, 0.14);
+
+      /* Light Mode (Default) */
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --surface-elevated: #FFFFFF;
+      --surface-muted: #ECF1F7;
+      --surface-header: #FFFFFF;
+      --ink: #0D1B2A;
+      --ink-secondary: #334861;
+      --muted: #5A6F87;
+      --border: #D9E3EE;
+      --border-strong: #BCCBDC;
+      --accent: #1D4C84;
+      --accent-hover: #153A66;
+      --accent-ink: #FFFFFF;
+      --ticker-bg: #1D4C84;
+      --ticker-ink: #FFFFFF;
+      --shadow-sm: 0 2px 8px rgba(13, 27, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(13, 27, 42, 0.09);
+      --shadow-lg: 0 20px 50px rgba(7, 17, 31, 0.18);
+      --overlay-grad: linear-gradient(to top, rgba(7, 17, 31, 0.88), rgba(7, 17, 31, 0.12) 60%, transparent);
+      --modal-backdrop: rgba(7, 17, 31, 0.68);
+      --input-bg: #F8FAFD;
+      --widget-bg: linear-gradient(145deg, #153A66, #1D4C84);
+      --widget-ink: #F2F6FB;
+      --widget-muted: #C9DAEE;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #07111F;
+        --surface: #0C1A2E;
+        --surface-elevated: #10223B;
+        --surface-muted: #0F2036;
+        --surface-header: #0A1627;
+        --ink: #EDF3FA;
+        --ink-secondary: #C5D5E8;
+        --muted: #8AA2BE;
+        --border: rgba(155, 184, 217, 0.14);
+        --border-strong: rgba(155, 184, 217, 0.26);
+        --accent: #6BA0DE;
+        --accent-hover: #8EB8EA;
+        --accent-ink: #07111F;
+        --brand-soft: rgba(107, 160, 222, 0.12);
+        --brand-tint: rgba(107, 160, 222, 0.1);
+        --brand-tint-strong: rgba(107, 160, 222, 0.18);
+        --ticker-bg: #0F2745;
+        --ticker-ink: #E8EFF7;
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+        --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.68);
+        --overlay-grad: linear-gradient(to top, rgba(7, 17, 31, 0.92), rgba(7, 17, 31, 0.15) 60%, transparent);
+        --modal-backdrop: rgba(3, 8, 16, 0.84);
+        --input-bg: #07111F;
+        --widget-bg: linear-gradient(145deg, #0E233D, #153357);
+        --widget-ink: #EDF3FA;
+        --widget-muted: #AEC4DE;
+      }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', sans-serif;
-      background: var(--dark);
-      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.6;
-      padding-bottom: 70px;
+      -webkit-font-smoothing: antialiased;
     }
     a { text-decoration: none; color: inherit; }
     img { max-width: 100%; display: block; }
+    button { font-family: inherit; }
 
     /* ── BREAKING BAR ── */
     .breaking-bar {
-      background: var(--red);
-      color: #fff;
-      padding: 9px 20px;
+      background: var(--ticker-bg);
+      color: var(--ticker-ink);
+      padding: 8px 20px;
       display: flex;
       align-items: center;
       gap: 12px;
-      font-weight: 700;
-      font-size: .82rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      font-weight: 600;
+      font-size: .78rem;
+      letter-spacing: .4px;
       overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     .breaking-label {
       white-space: nowrap;
-      font-size: .75rem;
-      background: rgba(0,0,0,.3);
-      padding: 2px 8px;
+      font-size: .7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 9px;
       border-radius: 3px;
-      margin-right: 5px;
     }
     .ticker-wrap { flex: 1; overflow: hidden; }
     .ticker {
       display: inline-block;
       white-space: nowrap;
-      animation: ticker 30s linear infinite;
+      animation: ticker 38s linear infinite;
     }
+    .ticker:hover { animation-play-state: paused; }
     @keyframes ticker {
-      0% { transform: translateX(100%); }
+      0% { transform: translateX(65vw); }
       100% { transform: translateX(-100%); }
     }
     .dot {
-      width: 9px; height: 9px;
-      background: #fff;
+      width: 7px; height: 7px;
+      background: #FFFFFF;
       border-radius: 50%;
       flex-shrink: 0;
-      animation: pulse 1.5s infinite;
+      animation: pulse 2s infinite;
     }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); }
-      70% { box-shadow: 0 0 0 9px rgba(255,255,255,0); }
+      0% { box-shadow: 0 0 0 0 rgba(255,255,255,.75); }
+      70% { box-shadow: 0 0 0 8px rgba(255,255,255,0); }
       100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
     }
 
     /* ── HEADER ── */
     header {
-      background: linear-gradient(180deg, var(--dark2) 0%, var(--dark) 100%);
-      border-bottom: 3px solid var(--fire);
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: var(--surface-header);
+      border-bottom: 2px solid var(--brand);
+      padding: 12px 24px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 6px 30px rgba(0,0,0,.7);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
     }
     .brand { display: flex; align-items: center; gap: 14px; }
+    .brand picture { display: flex; align-items: center; flex-shrink: 0; }
     .brand img {
       height: 52px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,.08);
-      box-shadow: 0 0 20px rgba(232,93,4,.25);
+      width: auto;
+      object-fit: contain;
     }
     .brand-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2rem;
-      color: var(--steel);
-      letter-spacing: 2px;
-      line-height: 1;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+      line-height: 1.05;
     }
-    .brand-name span { color: var(--fire); }
+    .brand-name span { color: var(--accent); }
     .brand-sub {
-      font-size: .65rem;
+      font-size: .68rem;
+      font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-top: 3px;
+      letter-spacing: 1.8px;
+      margin-top: 2px;
     }
-    .header-right { display: flex; gap: 12px; align-items: center; }
-    .mme-btn {
-      background: linear-gradient(135deg, #1d4ed8, #2563eb);
-      color: #fff;
+    .header-right { display: flex; gap: 10px; align-items: center; }
+    .header-cta {
+      background: var(--brand);
+      color: #FFFFFF;
       font-size: .78rem;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 9px 16px;
       border-radius: 6px;
       white-space: nowrap;
-      transition: transform .2s;
+      letter-spacing: .2px;
+      transition: background .2s, transform .2s;
     }
-    .mme-btn:hover { transform: translateY(-2px); }
+    .header-cta:hover { background: var(--brand-deep); transform: translateY(-1px); }
 
     /* ── CATEGORY NAV ── */
     .cat-nav {
-      background: var(--dark2);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 0 24px;
+    }
+    .cat-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
       display: flex;
       gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .cat-nav::-webkit-scrollbar { display: none; }
+    .cat-nav-inner::-webkit-scrollbar { display: none; }
     .cat-btn {
-      padding: 12px 18px;
-      font-size: .82rem;
+      padding: 13px 16px;
+      font-size: .78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: .5px;
+      letter-spacing: .8px;
       color: var(--muted);
       cursor: pointer;
-      border-bottom: 3px solid transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
       white-space: nowrap;
       transition: color .2s, border-color .2s;
       background: none;
-      border-top: none;
-      border-left: none;
-      border-right: none;
     }
-    .cat-btn:hover, .cat-btn.active {
-      color: var(--fire);
-      border-bottom-color: var(--fire);
+    .cat-btn:hover { color: var(--ink); }
+    .cat-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
     }
 
     /* ── LAYOUT ── */
     .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
-    /* ── DEDICATED AD SLOTS (clean, non-invasive, collapsed when empty) ── */
+    /* ── AD SLOTS (monochrome native + dynamic Adcash banners, auto-collapsed when empty) ── */
     .gns-ad-slot {
       width: 100%;
       margin: 22px auto;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       overflow: hidden;
     }
-    .gns-ad-slot:empty { display: none; margin: 0; }
-    .gns-ad-infeed { grid-column: 1 / -1; margin: 8px 0; }
+    .gns-ad-slot.is-collapsed,
+    .gns-ad-slot:empty { display: none !important; margin: 0 !important; }
+    .gns-ad-label {
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
     .gns-ad-sidebar { margin: 0 0 24px; }
+    .gns-ad-box {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+    }
     .gns-native-ad {
       width: 100%;
       display: flex;
@@ -229,78 +325,114 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 18px;
-      background: linear-gradient(135deg, #101726, #182235);
-      border: 1px solid rgba(252, 163, 17, 0.35);
-      border-radius: 12px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--brand);
+      border-radius: 10px;
       text-align: left;
-      transition: border-color .2s, transform .2s;
+      box-shadow: var(--shadow-sm);
+      transition: border-color .2s, transform .2s, box-shadow .2s;
     }
-    .gns-native-ad:hover { border-color: var(--amber); transform: translateY(-2px); }
+    .gns-native-ad:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
     .gns-native-ad-badge {
-      font-size: .65rem;
+      font-size: .64rem;
       font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--amber);
+      letter-spacing: 1.2px;
+      color: var(--accent);
       text-transform: uppercase;
       display: block;
       margin-bottom: 3px;
     }
-    .gns-native-ad-text { font-size: .92rem; font-weight: 700; color: #f1f5f9; }
-    .gns-native-ad-btn {
-      background: var(--amber);
-      color: #06090f;
-      font-size: .78rem;
-      font-weight: 900;
-      padding: 7px 14px;
-      border-radius: 8px;
-      white-space: nowrap;
+    .gns-native-ad-text {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--ink);
     }
+    .gns-native-ad-btn {
+      background: var(--brand);
+      color: #FFFFFF;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      padding: 9px 16px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+    .gns-native-ad:hover .gns-native-ad-btn { background: var(--brand-deep); }
 
     /* ── HERO ── */
-    .hero { margin: 36px 0 30px; }
+    .hero { margin: 32px 0 26px; }
     .hero-card {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 0;
-      background: var(--dark2);
-      border-radius: 16px;
+      grid-template-columns: 1.2fr 1fr;
+      background: var(--surface);
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
-      transition: transform .3s, box-shadow .3s;
+      box-shadow: var(--shadow-sm);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
     }
-    .hero-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(193,18,31,.2); }
+    .hero-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .hero-img-wrap {
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
     .hero-card img {
       width: 100%;
       height: 100%;
       aspect-ratio: 1200 / 630;
       object-fit: cover;
       min-height: 320px;
+      transition: transform .45s ease;
     }
+    .hero-card:hover img { transform: scale(1.03); }
     .hero-content {
-      padding: 40px;
+      padding: 36px 40px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
-    .hero-content .tag { margin-bottom: 18px; align-self: flex-start; }
+    .hero-content .tag { margin-bottom: 16px; align-self: flex-start; }
     .hero-content h2 {
-      font-size: 2rem;
-      font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 16px;
-      color: #fff;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 14px;
+      color: var(--ink);
+      letter-spacing: -0.3px;
     }
-    .hero-content h2:hover { color: var(--fire); }
+    .hero-card:hover .hero-content h2 { color: var(--accent); }
+    .hero-desc {
+      font-size: .95rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
     .hero-meta {
       color: var(--muted);
-      font-size: .82rem;
+      font-size: .8rem;
+      font-weight: 500;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px 18px;
       margin-top: auto;
       border-top: 1px solid var(--border);
-      padding-top: 16px;
+      padding-top: 14px;
     }
 
     /* ── SECTION HEADER ── */
@@ -308,211 +440,279 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      margin: 40px 0 20px;
+      margin: 8px 0 20px;
     }
     .section-header h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.6rem;
-      letter-spacing: 2px;
-      color: var(--steel);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      white-space: nowrap;
     }
-    .section-line { flex: 1; height: 1px; background: var(--border); }
+    .section-line { flex: 1; height: 2px; background: var(--border); }
+    .section-line.accent {
+      flex: 0 0 36px;
+      height: 3px;
+      background: var(--brand);
+    }
+
+    .viral-divider {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 22px 0 4px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .viral-divider span {
+      font-size: .74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .viral-divider-line { flex: 1; height: 1px; background: var(--border); }
 
     /* ── NEWS GRID ── */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 32px;
+      margin-top: 32px;
+      align-items: start;
+    }
     .news-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
     }
 
     /* ── CARD ── */
     .card {
-      background: var(--dark2);
-      border-radius: 12px;
+      background: var(--surface);
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
-      transition: transform .3s, box-shadow .3s, border-color .3s;
+      box-shadow: var(--shadow-sm);
+      transition: transform .22s, box-shadow .22s, border-color .22s;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      position: relative;
-      z-index: 1;
       color: inherit;
       text-decoration: none;
     }
     .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 35px rgba(232,93,4,.12);
-      border-color: rgba(232,93,4,.25);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
     }
-    .card-img-wrap { position: relative; overflow: hidden; }
+    .card-img-wrap {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-muted);
+    }
     .card-img-wrap img {
       width: 100%;
-      aspect-ratio: 16/9;
+      aspect-ratio: 16 / 9;
       object-fit: cover;
-      transition: transform .4s;
+      transition: transform .4s ease;
     }
     .card:hover .card-img-wrap img { transform: scale(1.04); }
     .card-overlay {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      padding: 10px 14px;
-      background: linear-gradient(to top, rgba(6,9,15,.9), transparent);
+      padding: 18px 12px 10px;
+      background: var(--overlay-grad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .card-content { padding: 18px; flex-grow: 1; display: flex; flex-direction: column; }
+    .card-content { padding: 16px 18px; flex-grow: 1; display: flex; flex-direction: column; }
     .card-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1.3;
-      color: var(--text);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink);
       margin-bottom: 12px;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .card-title:hover { color: var(--amber); }
+    .card:hover .card-title { color: var(--accent); }
     .card-meta {
       margin-top: auto;
       color: var(--muted);
-      font-size: .78rem;
+      font-size: .75rem;
+      font-weight: 500;
       display: flex;
       justify-content: space-between;
+      gap: 8px;
       border-top: 1px solid var(--border);
-      padding-top: 12px;
+      padding-top: 10px;
     }
 
-    /* ── TAG ── */
+    /* ── MONOCHROMATIC TAGS ── */
     .tag {
       display: inline-block;
-      background: var(--red);
-      color: #fff;
-      padding: 3px 10px;
-      border-radius: 4px;
-      font-size: .7rem;
-      font-weight: 900;
+      background: var(--brand);
+      color: #FFFFFF;
+      padding: 3px 9px;
+      border-radius: 3px;
+      font-size: .64rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: .5px;
+      letter-spacing: .8px;
     }
-    .tag.economy { background: #059669; }
-    .tag.politics { background: #7c3aed; }
-    .tag.world { background: #0284c7; }
-    .tag.scandal { background: var(--fire); }
-    .tag.exclusive { background: #b45309; }
+    .tag.economy { background: #264B75; }
+    .tag.politics { background: #132F52; }
+    .tag.world { background: #2E5F96; }
+    .tag.scandal { background: #1A3E6B; }
+    .tag.exclusive { background: #0D233D; }
+    .tag.viral {
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-strong);
+    }
 
     /* ── SIDEBAR ── */
-    .main-layout {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 30px;
-      margin-top: 40px;
-    }
     .widget {
-      background: var(--dark2);
-      border-radius: 12px;
+      background: var(--surface);
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
       margin-bottom: 24px;
     }
     .widget-header {
-      padding: 14px 18px;
+      padding: 13px 18px;
       border-bottom: 1px solid var(--border);
-      font-size: .8rem;
-      font-weight: 900;
+      font-size: .74rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--steel);
+      letter-spacing: 1.2px;
+      color: var(--ink);
       display: flex;
       align-items: center;
       gap: 8px;
     }
+    .widget-header::before {
+      content: '';
+      width: 4px;
+      height: 14px;
+      background: var(--brand);
+      border-radius: 2px;
+    }
     .mme-widget-body {
       padding: 20px;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
+      background: var(--widget-bg);
+      color: var(--widget-ink);
     }
     .mme-widget-body p {
-      font-size: .95rem;
-      color: #94a3b8;
-      margin-bottom: 15px;
+      font-size: .92rem;
+      color: var(--widget-muted);
+      margin-bottom: 16px;
       line-height: 1.6;
     }
     .mme-cta {
       display: block;
-      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
-      color: #fff;
+      background: #FFFFFF;
+      color: #153A66;
       font-weight: 800;
-      padding: 12px 20px;
-      border-radius: 8px;
+      padding: 11px 18px;
+      border-radius: 6px;
       text-align: center;
-      font-size: .9rem;
-      transition: transform .2s;
+      font-size: .84rem;
+      letter-spacing: .2px;
+      transition: transform .2s, opacity .2s;
     }
-    .mme-cta:hover { transform: translateY(-2px); }
+    .mme-cta:hover { transform: translateY(-1px); opacity: .94; }
 
     /* ── TREND LIST ── */
     .trend-item {
-      padding: 14px 18px;
+      padding: 13px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       gap: 12px;
       align-items: flex-start;
-      transition: background .2s;
+      transition: background .18s;
     }
-    .trend-item:hover { background: rgba(255,255,255,.02); }
+    .trend-item:last-child { border-bottom: none; }
+    .trend-item:hover { background: var(--brand-tint); }
     .trend-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.4rem;
-      color: var(--red);
-      line-height: 1;
-      min-width: 24px;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.05;
+      min-width: 26px;
     }
     .trend-title {
       font-size: .88rem;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--text);
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink);
     }
-    .trend-title:hover { color: var(--fire); }
+    .trend-item:hover .trend-title { color: var(--accent); }
 
     /* ── FOOTER ── */
     footer {
-      margin-top: 64px;
-      border-top: 1px solid var(--border);
-      padding: 30px 24px;
+      margin-top: 56px;
+      background: var(--surface);
+      border-top: 2px solid var(--brand);
+      padding: 32px 24px;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 15px;
+      gap: 18px;
     }
-    footer .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--steel); }
-    footer .footer-brand span { color: var(--fire); }
-    footer p { color: var(--muted); font-size: .82rem; }
-    footer a { color: var(--fire); font-weight: 600; }
+    .footer-brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-brand-wrap img { height: 42px; width: auto; }
+    .footer-brand {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .footer-brand span { color: var(--accent); }
+    footer p { color: var(--muted); font-size: .8rem; }
+    footer a { color: var(--accent); font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: .82rem;
+    }
+    .footer-nav a { color: var(--ink-secondary); font-weight: 500; }
+    .footer-nav a:hover { color: var(--accent); }
 
     /* ── LOADING ── */
-    .loading { text-align: center; padding: 60px; color: var(--muted); }
+    .loading { text-align: center; padding: 60px 20px; color: var(--muted); }
     .spinner {
-      width: 40px; height: 40px;
+      width: 36px; height: 36px;
       border: 3px solid var(--border);
-      border-top-color: var(--fire);
+      border-top-color: var(--brand);
       border-radius: 50%;
       animation: spin .8s linear infinite;
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* ── STICKY BOTTOM BANNER (collapsed when empty so it never blocks navigation) ── */
-    .sticky-ad {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      z-index: 9999;
-      background: rgba(6,9,15,.97);
-      border-top: 1px solid var(--red);
-      padding: 6px 0;
-      text-align: center;
-    }
-    .sticky-ad:empty { display: none; }
 
     /* ── EDITORIAL TRIGGER (+ circle placed cleanly inside footer) ── */
     #gns-admin-trigger {
@@ -520,49 +720,42 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(232, 93, 4, 0.24);
-      border: 1.5px solid rgba(252, 163, 17, 0.78);
+      background: var(--brand-tint-strong);
+      border: 1.5px solid var(--accent);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       padding: 0;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 10px rgba(232, 93, 4, 0.3);
-      transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
-      opacity: 0.92;
+      transition: transform .2s, background .2s, border-color .2s;
       -webkit-tap-highlight-color: transparent;
     }
     #gns-admin-trigger::after {
       content: '+';
-      color: #fca311;
+      color: var(--accent);
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1;
       margin-top: -1px;
-      transition: color .2s, transform .2s;
     }
     #gns-admin-trigger:hover,
     #gns-admin-trigger:focus-visible {
-      opacity: 1;
-      transform: scale(1.12);
-      background: rgba(232, 93, 4, 0.85);
-      border-color: #fff;
-      box-shadow: 0 6px 22px rgba(232, 93, 4, 0.55);
+      transform: scale(1.1);
+      background: var(--brand);
+      border-color: var(--brand);
       outline: none;
     }
     #gns-admin-trigger:hover::after,
-    #gns-admin-trigger:focus-visible::after {
-      color: #fff;
-    }
+    #gns-admin-trigger:focus-visible::after { color: #FFFFFF; }
 
     /* ── EDITORIAL MODALS (Auth + Crear nueva publicación) ── */
     .gns-modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 20000;
-      background: rgba(3, 6, 12, 0.86);
-      backdrop-filter: blur(8px);
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -574,13 +767,13 @@
     .gns-modal-card {
       width: 100%;
       max-width: 420px;
-      background: #0d1220;
+      background: var(--surface-elevated);
       border: 1px solid var(--border-strong);
-      border-top: 3px solid var(--fire);
-      border-radius: 16px;
-      padding: 28px 24px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
-      color: var(--text);
+      border-top: 3px solid var(--brand);
+      border-radius: 14px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow-lg);
+      color: var(--ink);
       position: relative;
       margin: auto;
     }
@@ -592,46 +785,45 @@
       padding: 0;
       overflow: hidden;
     }
-
     .gns-modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 18px 24px;
-      background: #090d16;
-      border-bottom: 1px solid var(--border-strong);
+      padding: 16px 24px;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
       flex-shrink: 0;
     }
     .gns-modal-title {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
       display: flex;
       align-items: center;
       gap: 10px;
     }
     .gns-modal-title .badge {
-      background: rgba(232, 93, 4, 0.18);
-      color: var(--amber);
-      border: 1px solid rgba(232, 93, 4, 0.4);
-      font-size: .68rem;
+      background: var(--brand-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      font-size: .66rem;
       padding: 3px 9px;
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: .8px;
     }
     .gns-close-btn {
-      background: rgba(255,255,255,.06);
+      background: var(--surface);
       border: 1px solid var(--border-strong);
-      color: var(--steel);
+      color: var(--ink-secondary);
       width: 34px; height: 34px;
       border-radius: 8px;
       font-size: 1.15rem;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
-    .gns-close-btn:hover { background: rgba(193,18,31,.25); color: #fff; border-color: var(--red); }
+    .gns-close-btn:hover { background: var(--brand); color: #FFFFFF; border-color: var(--brand); }
 
     .gns-modal-body {
       padding: 22px 24px;
@@ -640,8 +832,8 @@
     }
     .gns-modal-footer {
       padding: 14px 24px;
-      background: #090d16;
-      border-top: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -658,44 +850,35 @@
       gap: 8px;
       font-size: .82rem;
       font-weight: 700;
-      color: #e2e8f0;
-      margin-bottom: 7px;
-      letter-spacing: .2px;
+      color: var(--ink);
+      margin-bottom: 6px;
     }
     .gns-label small { color: var(--muted); font-weight: 500; }
     .gns-input, .gns-select, .gns-textarea {
       width: 100%;
-      background: #06090f;
-      border: 1px solid #263144;
-      border-radius: 10px;
-      color: #fff;
-      padding: 11px 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      color: var(--ink);
+      padding: 10px 13px;
       font-family: inherit;
-      font-size: .94rem;
+      font-size: .92rem;
       outline: none;
       transition: border-color .2s, box-shadow .2s;
     }
     .gns-input:focus, .gns-select:focus, .gns-textarea:focus {
-      border-color: var(--fire);
-      box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.16);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-tint-strong);
     }
     .gns-textarea.code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: .84rem;
+      font-size: .83rem;
       line-height: 1.55;
-      min-height: 230px;
+      min-height: 220px;
       resize: vertical;
     }
-    .gns-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .gns-grid-3 {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 12px;
-    }
+    .gns-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .gns-grid-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
     .gns-slug-preview {
       margin-top: 6px;
       font-size: .74rem;
@@ -703,59 +886,139 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       word-break: break-all;
     }
-    .gns-slug-preview span { color: var(--amber); }
+    .gns-slug-preview span { color: var(--accent); font-weight: 600; }
 
-    /* Tabs for HTML code vs live preview */
-    .gns-tabs {
+    /* ── TOGGLE SWITCH: PUBLICACIÓN VIRAL / ANUNCIOS AGRESIVOS ── */
+    .gns-mode-toggle-card {
       display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 18px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--brand);
+      border-radius: 10px;
+      margin-bottom: 18px;
+      transition: border-color .2s, background .2s;
     }
+    .gns-mode-toggle-card.aggressive-on {
+      background: var(--brand-tint-strong);
+      border-color: var(--accent);
+      border-left-color: var(--accent);
+    }
+    .gns-mode-copy { flex: 1; }
+    .gns-mode-title {
+      font-size: .9rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gns-mode-pill {
+      font-size: .64rem;
+      font-weight: 800;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border-strong);
+    }
+    .gns-mode-toggle-card.aggressive-on .gns-mode-pill {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-color: var(--brand);
+    }
+    .gns-mode-desc {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+    .gns-switch {
+      position: relative;
+      display: inline-block;
+      width: 54px;
+      height: 30px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .gns-switch input { opacity: 0; width: 0; height: 0; }
+    .gns-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border-strong);
+      border-radius: 999px;
+      transition: background .22s;
+    }
+    .gns-slider::before {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      left: 3px;
+      top: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform .22s;
+    }
+    .gns-switch input:checked + .gns-slider { background: var(--brand); }
+    .gns-switch input:checked + .gns-slider::before { transform: translateX(24px); }
+    .gns-switch input:focus-visible + .gns-slider { box-shadow: 0 0 0 3px var(--brand-tint-strong); }
+
+    /* Tabs */
+    .gns-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
     .gns-tab {
       padding: 6px 14px;
       font-size: .78rem;
       font-weight: 700;
-      border-radius: 8px;
+      border-radius: 6px;
       border: 1px solid var(--border-strong);
-      background: #06090f;
+      background: var(--surface);
       color: var(--muted);
       cursor: pointer;
     }
     .gns-tab.active {
-      background: var(--fire);
-      border-color: var(--fire);
-      color: #fff;
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
     }
     .gns-html-preview {
-      min-height: 230px;
-      max-height: 420px;
+      min-height: 220px;
+      max-height: 400px;
       overflow-y: auto;
-      background: #06090f;
-      border: 1px solid #263144;
-      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
       padding: 20px;
-      color: #dde3ec;
+      color: var(--ink-secondary);
       line-height: 1.7;
-      font-size: .96rem;
+      font-size: .95rem;
     }
     .gns-html-preview h1, .gns-html-preview h2 {
-      font-size: 1.3rem; font-weight: 800; color: #fff;
-      margin: 20px 0 10px; border-left: 4px solid var(--fire); padding-left: 12px;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.28rem; font-weight: 700; color: var(--ink);
+      margin: 18px 0 10px; border-left: 3px solid var(--brand); padding-left: 12px;
     }
-    .gns-html-preview h3 { font-size: 1.08rem; color: var(--amber); margin: 16px 0 8px; }
+    .gns-html-preview h3 { font-size: 1.05rem; color: var(--accent); margin: 14px 0 8px; }
     .gns-html-preview p { margin-bottom: 12px; }
     .gns-html-preview ul, .gns-html-preview ol { margin: 0 0 14px 20px; }
     .gns-html-preview blockquote {
-      border-left: 4px solid var(--red); padding: 12px 16px;
-      background: #0d1117; margin: 14px 0; font-style: italic; color: #cbd5e1;
+      border-left: 3px solid var(--brand); padding: 12px 16px;
+      background: var(--surface-muted); margin: 14px 0; font-style: italic;
     }
 
-    /* Image Upload Boxes */
+    /* Image Upload Panels */
     .gns-img-panel {
-      background: #080c14;
-      border: 1px solid #222e42;
-      border-radius: 12px;
-      padding: 16px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
     }
     .gns-img-panel-head {
       display: flex;
@@ -764,91 +1027,83 @@
       gap: 10px;
       margin-bottom: 10px;
     }
-    .gns-img-panel-title { font-size: .88rem; font-weight: 800; color: #fff; }
+    .gns-img-panel-title { font-size: .88rem; font-weight: 800; color: var(--ink); }
     .gns-img-panel-sub { font-size: .74rem; color: var(--muted); margin-top: 2px; }
     .gns-pill {
-      font-size: .68rem;
+      font-size: .66rem;
       font-weight: 800;
-      background: rgba(16, 185, 129, 0.14);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: var(--brand-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
       padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .gns-pill.amber {
-      background: rgba(252, 163, 17, 0.14);
-      color: var(--amber);
-      border-color: rgba(252, 163, 17, 0.35);
-    }
     .gns-dropzone {
-      border: 2px dashed #334155;
-      border-radius: 10px;
-      padding: 18px 12px;
+      border: 2px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 16px 12px;
       text-align: center;
       cursor: pointer;
-      background: rgba(255,255,255,.015);
+      background: var(--surface);
       transition: border-color .2s, background .2s;
       font-size: .82rem;
-      color: #94a3b8;
+      color: var(--ink-secondary);
     }
     .gns-dropzone:hover, .gns-dropzone.drag {
-      border-color: var(--fire);
-      background: rgba(232, 93, 4, 0.08);
-      color: #fff;
+      border-color: var(--brand);
+      background: var(--brand-tint);
+      color: var(--ink);
     }
     .gns-preview-wrap {
       margin-top: 12px;
       position: relative;
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,.12);
-      background: #06090f;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
     }
     .gns-preview-wrap.og img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
-    .gns-preview-wrap.sq { max-width: 240px; margin-left: auto; margin-right: auto; }
-    .gns-preview-wrap.sq img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .gns-preview-wrap.portrait { max-width: 190px; margin-left: auto; margin-right: auto; }
+    .gns-preview-wrap.portrait img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
     .gns-preview-meta {
-      padding: 8px 10px;
-      font-size: .72rem;
-      color: #cbd5e1;
-      background: #0b1220;
+      padding: 7px 10px;
+      font-size: .71rem;
+      color: var(--ink-secondary);
+      background: var(--surface-muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .gns-remove-img {
-      background: rgba(193,18,31,.25);
-      border: 1px solid rgba(193,18,31,.55);
-      color: #fca5a5;
-      font-size: .72rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: .7rem;
       font-weight: 700;
       padding: 3px 8px;
-      border-radius: 6px;
+      border-radius: 5px;
       cursor: pointer;
     }
+    .gns-remove-img:hover { background: var(--brand); color: #FFFFFF; border-color: var(--brand); }
 
-    .gns-fit-toggle {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .gns-fit-toggle { display: flex; gap: 6px; margin-top: 8px; }
     .gns-fit-btn {
       flex: 1;
-      padding: 5px 8px;
+      padding: 6px 8px;
       font-size: .72rem;
       font-weight: 700;
       border-radius: 6px;
-      background: #06090f;
-      border: 1px solid #2a364b;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       color: var(--muted);
       cursor: pointer;
     }
     .gns-fit-btn.active {
-      background: rgba(252,163,17,.16);
-      border-color: var(--amber);
-      color: var(--amber);
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
     }
 
     .gns-pw-wrap { position: relative; }
@@ -861,18 +1116,17 @@
       border: none;
       color: var(--muted);
       cursor: pointer;
-      font-size: .88rem;
+      font-size: .9rem;
       padding: 4px;
     }
 
     /* Buttons */
     .gns-btn {
-      padding: 11px 20px;
-      border-radius: 10px;
+      padding: 10px 18px;
+      border-radius: 8px;
       border: none;
-      font-family: inherit;
-      font-size: .9rem;
-      font-weight: 800;
+      font-size: .88rem;
+      font-weight: 700;
       cursor: pointer;
       transition: transform .15s, opacity .15s, background .2s;
       display: inline-flex;
@@ -883,27 +1137,28 @@
     .gns-btn:hover:not(:disabled) { transform: translateY(-1px); }
     .gns-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .gns-btn-primary {
-      background: linear-gradient(135deg, var(--fire), var(--red));
-      color: #fff;
-      box-shadow: 0 8px 22px rgba(232, 93, 4, 0.3);
+      background: var(--brand);
+      color: #FFFFFF;
     }
+    .gns-btn-primary:hover:not(:disabled) { background: var(--brand-deep); }
     .gns-btn-secondary {
-      background: rgba(255,255,255,.06);
+      background: var(--surface);
       border: 1px solid var(--border-strong);
-      color: #e2e8f0;
+      color: var(--ink);
     }
+    .gns-btn-secondary:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
     .gns-btn-ghost {
       background: transparent;
       color: var(--muted);
       padding: 8px 12px;
       font-size: .8rem;
     }
-    .gns-btn-ghost:hover { color: #fff; }
+    .gns-btn-ghost:hover { color: var(--ink); }
 
     /* Alerts & Success Result */
     .gns-alert {
       padding: 12px 14px;
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: .84rem;
       margin-bottom: 14px;
       display: none;
@@ -911,35 +1166,33 @@
     }
     .gns-alert.show { display: block; }
     .gns-alert.error {
-      background: rgba(193, 18, 31, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
+      background: rgba(153, 27, 27, 0.12);
+      border: 1px solid rgba(185, 28, 28, 0.4);
+      color: #991B1B;
+    }
+    @media (prefers-color-scheme: dark) {
+      .gns-alert.error { color: #FCA5A5; }
     }
     .gns-alert.info {
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #bfdbfe;
-    }
-    .gns-alert.success {
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #a7f3d0;
+      background: var(--brand-tint);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
     }
     .gns-result-box {
-      background: #071312;
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 14px;
-      padding: 22px;
+      background: var(--surface-muted);
+      border: 1px solid var(--brand);
+      border-radius: 12px;
+      padding: 24px;
       text-align: center;
     }
-    .gns-result-box h3 { color: #34d399; font-size: 1.25rem; margin-bottom: 8px; }
+    .gns-result-box h3 { color: var(--accent); font-size: 1.2rem; margin-bottom: 8px; }
     .gns-result-url {
       display: block;
-      background: #06090f;
-      border: 1px solid #1f3d37;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       padding: 10px 14px;
       border-radius: 8px;
-      color: var(--amber);
+      color: var(--accent);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: .82rem;
       word-break: break-all;
@@ -954,33 +1207,38 @@
     }
 
     .gns-ad-info {
-      background: rgba(255,255,255,.025);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 10px 14px;
       font-size: .76rem;
       color: var(--muted);
       margin-top: 10px;
     }
-    .gns-ad-info summary { cursor: pointer; color: #cbd5e1; font-weight: 700; }
+    .gns-ad-info summary { cursor: pointer; color: var(--ink); font-weight: 700; }
     .gns-ad-info ul { margin: 8px 0 0 18px; line-height: 1.65; }
-    .gns-ad-info code { color: var(--amber); font-size: .72rem; }
+    .gns-ad-info code { color: var(--accent); font-size: .73rem; }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .main-layout { grid-template-columns: 1fr; }
-      .sidebar { order: -1; }
+      .sidebar { order: 2; }
       .hero-card { grid-template-columns: 1fr; }
       .hero-card img { min-height: 220px; }
       .hero-content { padding: 24px; }
-      .hero-content h2 { font-size: 1.5rem; }
       .gns-grid-2, .gns-grid-3 { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      .brand-name { font-size: 1.5rem; }
-      .brand img { height: 40px; }
-      .header-right .mme-btn { display: none; }
+      header { padding: 10px 14px; }
+      .brand { gap: 10px; }
+      .brand img { height: 42px; }
+      .brand-name { font-size: 1.25rem; }
+      .brand-sub { font-size: .6rem; letter-spacing: 1.2px; }
+      .header-right .header-cta { display: none; }
+      .cat-nav { padding: 0 12px; }
+      .cat-btn { padding: 11px 12px; font-size: .74rem; }
       .gns-modal-header, .gns-modal-body, .gns-modal-footer { padding-left: 16px; padding-right: 16px; }
+      .gns-mode-toggle-card { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -989,55 +1247,59 @@
   <!-- Breaking News Ticker -->
   <div class="breaking-bar">
     <div class="dot"></div>
-    <span class="breaking-label">🔴 BREAKING</span>
+    <span class="breaking-label">LIVE</span>
     <div class="ticker-wrap">
-      <span class="ticker" id="ticker-text">Loading latest headlines... Stay tuned.</span>
+      <span class="ticker" id="ticker-text">Loading latest headlines...</span>
     </div>
   </div>
 
   <!-- Header -->
   <header>
-    <a href="/" class="brand">
-      <img src="logo.png" alt="Global News Hots Logo">
-      <div>
-        <div class="brand-name">GLOBAL<span>NEWS</span>HOTS</div>
-        <div class="brand-sub">Premium Sensational Reporting</div>
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <picture>
+          <source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="/logo.png" alt="Global News Hots — GNH" width="52" height="52">
+        </picture>
+        <div>
+          <div class="brand-name">Global <span>News</span> Hots</div>
+          <div class="brand-sub">Independent World Reporting</div>
+        </div>
+      </a>
+      <div class="header-right">
+        <a href="https://moneymindelite.com" target="_blank" rel="noopener noreferrer" class="header-cta">Financial Intel →</a>
       </div>
-    </a>
-    <div class="header-right">
-      <a href="https://moneymindelite.com" target="_blank" rel="noopener noreferrer" class="mme-btn">💰 Financial Intel →</a>
     </div>
   </header>
 
   <!-- Category Nav -->
-  <nav class="cat-nav">
-    <button class="cat-btn active" data-cat="all">🌍 All</button>
-    <button class="cat-btn" data-cat="BREAKING">🔴 Breaking</button>
-    <button class="cat-btn" data-cat="POLITICS">🏛️ Politics</button>
-    <button class="cat-btn" data-cat="ECONOMY">💹 Economy</button>
-    <button class="cat-btn" data-cat="SCANDAL">🔥 Scandal</button>
-    <button class="cat-btn" data-cat="WORLD">🌐 World</button>
-    <button class="cat-btn" data-cat="EXCLUSIVE">⚡ Exclusive</button>
+  <nav class="cat-nav" aria-label="Categories">
+    <div class="cat-nav-inner">
+      <button class="cat-btn active" data-cat="all">All</button>
+      <button class="cat-btn" data-cat="BREAKING">Breaking</button>
+      <button class="cat-btn" data-cat="POLITICS">Politics</button>
+      <button class="cat-btn" data-cat="ECONOMY">Economy</button>
+      <button class="cat-btn" data-cat="SCANDAL">Investigations</button>
+      <button class="cat-btn" data-cat="WORLD">World</button>
+      <button class="cat-btn" data-cat="EXCLUSIVE">Exclusive</button>
+    </div>
   </nav>
 
   <div class="container">
 
-    <!-- AD SLOT: HOME TOP LEADERBOARD (728x90 Desktop / 320x50 Mobile) -->
-    <div class="gns-ad-slot" id="GNS_AD_SLOT_HOME_TOP" data-ad-slot="home_top"></div>
-
     <!-- Hero -->
     <section class="hero" id="hero-section">
-      <div class="loading"><div class="spinner"></div><p>Loading breaking news...</p></div>
+      <div class="loading"><div class="spinner"></div><p>Loading latest reports...</p></div>
     </section>
 
-    <!-- AD SLOT: HOME MID LEADERBOARD (Non-invasive Sponsored Banner - Adsterra Smart Link) -->
+    <!-- AD SLOT: HOME MID NATIVE SPONSOR (Adsterra Smart Link — Clean Monochrome Card) -->
     <div class="gns-ad-slot" id="GNS_AD_SLOT_HOME_MID" data-ad-slot="home_mid">
       <a href="https://asiafilm.org/4/b2f5aee925fb49578ab9853c09279b53" target="_blank" rel="noopener noreferrer sponsored" class="gns-native-ad">
         <div>
-          <span class="gns-native-ad-badge">SPONSORED PARTNER • ADVERTISEMENT</span>
-          <span class="gns-native-ad-text">Explore Featured Offers &amp; Content from Our Advertising Partner</span>
+          <span class="gns-native-ad-badge">Sponsored Partner • Advertisement</span>
+          <span class="gns-native-ad-text">Explore Featured Briefings &amp; Offers from Our Advertising Partner</span>
         </div>
-        <span class="gns-native-ad-btn">LEARN MORE →</span>
+        <span class="gns-native-ad-btn">Learn More →</span>
       </a>
     </div>
 
@@ -1046,93 +1308,90 @@
       <!-- Main Feed -->
       <main>
         <div class="section-header">
+          <div class="section-line accent"></div>
           <h2>Latest Reports</h2>
           <div class="section-line"></div>
         </div>
         <div class="news-grid" id="news-grid">
-          <div class="loading" style="grid-column:1/-1"><div class="spinner"></div><p>Connecting to global feeds...</p></div>
+          <div class="loading" style="grid-column:1/-1"><div class="spinner"></div><p>Loading articles...</p></div>
         </div>
       </main>
 
       <!-- Sidebar -->
       <aside class="sidebar">
 
-        <!-- AD SLOT: HOME SIDEBAR TOP (Adcash Display Banner 12593934) -->
-        <div class="gns-ad-slot gns-ad-sidebar" id="GNS_AD_SLOT_HOME_SIDEBAR_TOP" data-ad-slot="home_sidebar_top">
-          <div>
-            <script type="text/javascript">
-              if (window.aclib && typeof window.aclib.runBanner === 'function') {
-                aclib.runBanner({ zoneId: '12593934' });
-              }
-            </script>
+        <!-- AD SLOT: HOME SIDEBAR (Adcash Display Banner 12593934 — auto-collapses if unfilled) -->
+        <div class="gns-ad-slot gns-ad-sidebar gns-ad-dynamic" id="GNS_AD_SLOT_HOME_SIDEBAR_TOP" data-ad-slot="home_sidebar_top">
+          <div class="gns-ad-box">
+            <div class="gns-ad-label">Advertisement</div>
+            <div id="gns-zone-12593934-home"></div>
           </div>
         </div>
 
         <!-- MME Widget -->
         <div class="widget">
-          <div class="widget-header">💰 Financial Intelligence</div>
+          <div class="widget-header">Financial Intelligence</div>
           <div class="mme-widget-body">
-            <p>While the world is in chaos, <strong style="color:#fff">elite investors are making their move</strong>. Are you positioned correctly?</p>
-            <a href="https://moneymindelite.com" target="_blank" rel="noopener noreferrer" class="mme-cta">Reveal The Strategy →</a>
+            <p>Global markets move on verified policy shifts and geopolitical risk. Stay briefed with institutional-grade analysis.</p>
+            <a href="https://moneymindelite.com" target="_blank" rel="noopener noreferrer" class="mme-cta">Explore Strategy →</a>
           </div>
         </div>
 
         <!-- Trending -->
         <div class="widget">
-          <div class="widget-header">🔥 Trending Stories</div>
+          <div class="widget-header">Top Briefings</div>
           <div id="trending-list">
             <div class="loading" style="padding:20px"><div class="spinner" style="width:24px;height:24px;margin-bottom:8px"></div><p>Loading...</p></div>
           </div>
         </div>
 
-        <!-- AD SLOT: HOME SIDEBAR BOTTOM (300x600 Half Page / 300x250) -->
-        <div class="gns-ad-slot gns-ad-sidebar" id="GNS_AD_SLOT_HOME_SIDEBAR_BOTTOM" data-ad-slot="home_sidebar_bottom"></div>
-
       </aside>
     </div>
 
-    <!-- AD SLOT: HOME FOOTER BANNER (Adcash Display Banner 12593946) -->
-    <div class="gns-ad-slot" id="GNS_AD_SLOT_HOME_FOOTER" data-ad-slot="home_footer">
-      <div>
-        <script type="text/javascript">
-          if (window.aclib && typeof window.aclib.runBanner === 'function') {
-            aclib.runBanner({ zoneId: '12593946' });
-          }
-        </script>
+    <!-- AD SLOT: HOME FOOTER BANNER (Adcash Display Banner 12593946 — active fill) -->
+    <div class="gns-ad-slot gns-ad-dynamic" id="GNS_AD_SLOT_HOME_FOOTER" data-ad-slot="home_footer">
+      <div class="gns-ad-box">
+        <div class="gns-ad-label">Advertisement</div>
+        <div id="gns-zone-12593946-home"></div>
       </div>
     </div>
 
   </div>
 
   <!-- Footer -->
-  <footer class="container">
-    <div>
-      <div class="footer-brand">GLOBAL<span>NEWS</span>HOTS</div>
-      <p style="margin-top:4px;">© 2026 Global News Hots — <em>Independent World Reporting</em></p>
-    </div>
-    <nav aria-label="Legal and trust links" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.82rem;">
-      <a href="/about.html" style="color:var(--steel);">About</a>
-      <a href="/privacy.html" style="color:var(--steel);">Privacy Policy</a>
-      <a href="/terms.html" style="color:var(--steel);">Terms</a>
-      <a href="/contact.html" style="color:var(--steel);">Contact</a>
-    </nav>
-    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-      <p>Partner: <a href="https://moneymindelite.com" target="_blank" rel="noopener noreferrer">MoneyMindElite.com</a></p>
-      <button type="button" id="gns-admin-trigger" aria-label="Crear nueva publicación" title="Crear nueva publicación"></button>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand-wrap">
+        <picture>
+          <source srcset="/logo-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="/logo.png" alt="GNH Logo" width="42" height="42">
+        </picture>
+        <div>
+          <div class="footer-brand">Global <span>News</span> Hots</div>
+          <p>© 2026 Global News Hots — Independent World Reporting</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Legal and trust links">
+        <a href="/about.html">About</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <p>Partner: <a href="https://moneymindelite.com" target="_blank" rel="noopener noreferrer">MoneyMindElite.com</a></p>
+        <button type="button" id="gns-admin-trigger" aria-label="Crear nueva publicación" title="Crear nueva publicación"></button>
+      </div>
     </div>
   </footer>
-
-  <!-- Sticky Banner Slot (empty to keep browsing clean and unobstructed) -->
-  <div class="sticky-ad" id="GNS_AD_SLOT_HOME_STICKY_BOTTOM" data-ad-slot="home_sticky_bottom"></div>
 
   <!-- Modal 1: Password Gate -->
   <div class="gns-modal-backdrop" id="gns-auth-modal" role="dialog" aria-modal="true" aria-labelledby="gns-auth-title">
     <div class="gns-modal-card" id="gns-auth-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h2 id="gns-auth-title" style="font-size:1.15rem;font-weight:900;color:#fff;">🔒 Acceso Editorial</h2>
+        <h2 id="gns-auth-title" style="font-size:1.15rem;font-weight:800;">Acceso Editorial</h2>
         <button type="button" class="gns-close-btn" id="gns-auth-close" aria-label="Cerrar">×</button>
       </div>
-      <p style="font-size:.84rem;color:var(--muted);margin-bottom:16px;">Ingresa la contraseña para abrir el menú <strong style="color:#fff;">Crear nueva publicación</strong>.</p>
+      <p style="font-size:.84rem;color:var(--muted);margin-bottom:16px;">Ingresa la contraseña para abrir el panel <strong style="color:var(--ink);">Crear nueva publicación</strong>.</p>
       <div class="gns-alert error" id="gns-auth-error"></div>
       <form id="gns-auth-form">
         <div class="gns-field">
@@ -1152,8 +1411,8 @@
     <div class="gns-modal-card wide" id="gns-publish-card">
       <div class="gns-modal-header">
         <div class="gns-modal-title" id="gns-pub-title">
-          📰 Crear nueva publicación
-          <span class="badge">Directo</span>
+          Crear nueva publicación
+          <span class="badge">Editorial GNH</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <button type="button" class="gns-btn gns-btn-ghost" id="gns-logout-btn">Cerrar sesión</button>
@@ -1168,8 +1427,8 @@
         <!-- Published Success View -->
         <div id="gns-pub-success" style="display:none;">
           <div class="gns-result-box">
-            <h3 id="gns-res-heading">✅ ¡Publicación guardada en GitHub!</h3>
-            <p id="gns-res-deploy-msg" style="font-size:.88rem;color:#cbd5e1;">⏳ Esperando que GitHub Pages active tu página en vivo para evitar error 404...</p>
+            <h3 id="gns-res-heading">Publicación guardada en GitHub</h3>
+            <p id="gns-res-deploy-msg" style="font-size:.88rem;color:var(--ink-secondary);">Verificando que GitHub Pages active tu página en vivo...</p>
             <a href="#" target="_blank" rel="noopener" class="gns-result-url" id="gns-res-url"></a>
             <div class="gns-result-actions">
               <a href="#" target="_blank" rel="noopener" class="gns-btn gns-btn-primary" id="gns-res-open">Ver publicación</a>
@@ -1187,7 +1446,7 @@
               <span>Título de la publicación *</span>
               <small id="gns-title-count">0 caracteres</small>
             </label>
-            <input type="text" id="gns-title-input" class="gns-input" placeholder="Ej: Breaking: Exclusive Investigation Reveals..." required>
+            <input type="text" id="gns-title-input" class="gns-input" placeholder="Ej: Exclusive Analysis: Key Shifts in Global Trade Policy" required>
             <div class="gns-slug-preview">URL estimada: <span id="gns-slug-preview">https://globalnewshots.com/articles/tu-titulo.html</span></div>
           </div>
 
@@ -1202,18 +1461,35 @@
             <div>
               <label class="gns-label" for="gns-cat-input">Categoría</label>
               <select id="gns-cat-input" class="gns-select">
-                <option value="BREAKING">🔴 BREAKING</option>
-                <option value="POLITICS">🏛️ POLITICS</option>
-                <option value="ECONOMY">💹 ECONOMY</option>
-                <option value="SCANDAL">🔥 SCANDAL</option>
-                <option value="WORLD">🌐 WORLD</option>
-                <option value="EXCLUSIVE">⚡ EXCLUSIVE</option>
+                <option value="BREAKING">BREAKING</option>
+                <option value="POLITICS">POLITICS</option>
+                <option value="ECONOMY">ECONOMY</option>
+                <option value="SCANDAL">INVESTIGATIONS / SCANDAL</option>
+                <option value="WORLD">WORLD</option>
+                <option value="EXCLUSIVE">EXCLUSIVE</option>
               </select>
             </div>
             <div>
               <label class="gns-label" for="gns-author-input">Firma / Autor</label>
               <input type="text" id="gns-author-input" class="gns-input" value="The Global News Hots Desk">
             </div>
+          </div>
+
+          <!-- Toggle Switch: Serious vs Viral / Aggressive Ads -->
+          <div class="gns-mode-toggle-card" id="gns-mode-toggle-card">
+            <div class="gns-mode-copy">
+              <div class="gns-mode-title">
+                <span>Publicación Viral / Anuncios Intensivos</span>
+                <span class="gns-mode-pill" id="gns-mode-pill">Modo serio</span>
+              </div>
+              <p class="gns-mode-desc" id="gns-mode-desc">
+                Desactivado: publicación seria con prioridad principal y solo banners limpios no invasivos.
+              </p>
+            </div>
+            <label class="gns-switch" aria-label="Activar modo viral con anuncios intensivos">
+              <input type="checkbox" id="gns-aggressive-toggle">
+              <span class="gns-slider"></span>
+            </label>
           </div>
 
           <!-- Dual Image Uploaders -->
@@ -1223,12 +1499,12 @@
               <div class="gns-img-panel-head">
                 <div>
                   <div class="gns-img-panel-title">Imagen principal de publicación</div>
-                  <div class="gns-img-panel-sub">Optimizada a <strong>1200×630 px JPEG</strong> (Open Graph / Twitter Large / Reddit)</div>
+                  <div class="gns-img-panel-sub">Optimizada a <strong>1200×630 px JPEG</strong> (Open Graph / X / Reddit)</div>
                 </div>
-                <span class="gns-pill">FB • X • Reddit</span>
+                <span class="gns-pill">16:9 Social</span>
               </div>
               <div class="gns-dropzone" id="gns-cover-drop">
-                <div>📷 Haz clic o arrastra la imagen principal aquí</div>
+                <div>Haz clic o arrastra la imagen principal aquí</div>
                 <small style="color:var(--muted);">Se recorta y optimiza automáticamente a 1200×630</small>
                 <input type="file" id="gns-cover-file" accept="image/*" hidden>
               </div>
@@ -1242,30 +1518,30 @@
               </div>
             </div>
 
-            <!-- 1:1 Satirical Cartoon Image -->
+            <!-- 9:16 Satirical Cartoon Image -->
             <div class="gns-img-panel">
               <div class="gns-img-panel-head">
                 <div>
-                  <div class="gns-img-panel-title">Caricatura satírica (1:1 al final)</div>
-                  <div class="gns-img-panel-sub">Optimizada a <strong>1080×1080 px cuadrado</strong> al cierre del artículo</div>
+                  <div class="gns-img-panel-title">Caricatura editorial (9:16 vertical)</div>
+                  <div class="gns-img-panel-sub">Optimizada a <strong>1080×1920 px vertical</strong> al cierre del artículo</div>
                 </div>
-                <span class="gns-pill amber">1:1 Cuadrada</span>
+                <span class="gns-pill">9:16 Vertical</span>
               </div>
               <div class="gns-dropzone" id="gns-cartoon-drop">
-                <div>🎨 Haz clic o arrastra la caricatura 1:1 aquí</div>
-                <small style="color:var(--muted);">Se ajusta automáticamente a formato cuadrado 1080×1080</small>
+                <div>Haz clic o arrastra la caricatura 9:16 aquí</div>
+                <small style="color:var(--muted);">Se ajusta automáticamente a formato vertical 1080×1920</small>
                 <input type="file" id="gns-cartoon-file" accept="image/*" hidden>
               </div>
-              <div class="gns-fit-toggle" title="Elige cómo encajar la caricatura en 1:1">
-                <button type="button" class="gns-fit-btn active" data-fit="cover" id="gns-fit-cover">Llenar 1:1 (Recorte)</button>
+              <div class="gns-fit-toggle" title="Elige cómo encajar la caricatura en 9:16">
+                <button type="button" class="gns-fit-btn active" data-fit="cover" id="gns-fit-cover">Llenar 9:16 (Recorte)</button>
                 <button type="button" class="gns-fit-btn" data-fit="contain" id="gns-fit-contain">Encajar completa</button>
               </div>
-              <input type="url" id="gns-cartoon-url" class="gns-input" placeholder="O pega una URL https:// de caricatura 1:1" style="margin-top:8px;padding:8px 12px;font-size:.82rem;">
-              <input type="text" id="gns-cartoon-caption" class="gns-input" placeholder="Pie de imagen opcional (ej: Caricatura editorial)" value="Satirical Editorial Cartoon" style="margin-top:6px;padding:8px 12px;font-size:.82rem;">
-              <div class="gns-preview-wrap sq" id="gns-cartoon-preview-wrap" style="display:none;">
-                <img id="gns-cartoon-preview" alt="Vista previa caricatura 1:1">
+              <input type="url" id="gns-cartoon-url" class="gns-input" placeholder="O pega una URL https:// de caricatura 9:16" style="margin-top:8px;padding:8px 12px;font-size:.82rem;">
+              <input type="text" id="gns-cartoon-caption" class="gns-input" placeholder="Pie de imagen opcional (ej: Editorial Cartoon)" value="Editorial Cartoon" style="margin-top:6px;padding:8px 12px;font-size:.82rem;">
+              <div class="gns-preview-wrap portrait" id="gns-cartoon-preview-wrap" style="display:none;">
+                <img id="gns-cartoon-preview" alt="Vista previa caricatura 9:16">
                 <div class="gns-preview-meta">
-                  <span id="gns-cartoon-info">1080×1080 px</span>
+                  <span id="gns-cartoon-info">1080×1920 px</span>
                   <button type="button" class="gns-remove-img" id="gns-cartoon-remove">Quitar</button>
                 </div>
               </div>
@@ -1282,37 +1558,100 @@
               <button type="button" class="gns-tab active" id="gns-tab-code">Código HTML</button>
               <button type="button" class="gns-tab" id="gns-tab-preview">Vista previa</button>
             </div>
-            <textarea id="gns-html-input" class="gns-textarea code" placeholder="<h2>Subtítulo de la noticia</h2>&#10;<p>Pega aquí tu código <strong>HTML formateado</strong> y se publicará tal cual...</p>" required></textarea>
+            <textarea id="gns-html-input" class="gns-textarea code" placeholder="<h2>Subtítulo de la noticia</h2>&#10;<p>Pega aquí tu código <strong>HTML formateado</strong>...</p>" required></textarea>
             <div id="gns-html-preview" class="gns-html-preview" style="display:none;"></div>
           </div>
 
           <details class="gns-ad-info">
-            <summary>💰 Espacios de publicidad incluidos automáticamente (1 por agencia, distribuidos en el texto)</summary>
-            <ul>
-              <li><code>Adsterra Smart Link</code> — Banner nativo no invasivo (~20% del texto)</li>
-              <li><code>Infolinks</code> — Espacio patrocinado integrado (~45% del texto)</li>
-              <li><code>Adcash (12593934)</code> — Banner gráfico distribuido en el texto (~70%)</li>
-              <li><code>Adcash (12593946)</code> — Banner gráfico al final (debajo de caricatura 1:1)</li>
-              <li><code>Monetag</code> — Desactivado temporalmente (solo banners no invasivos activos)</li>
+            <summary id="gns-ad-summary">Configuración de anuncios: Modo Serio (no invasivo)</summary>
+            <ul id="gns-ad-list">
+              <li><code>Adsterra Smart Link</code> — Tarjeta patrocinada nativa en el texto</li>
+              <li><code>Adcash Display (12593946)</code> — Banner gráfico activo al final del artículo</li>
+              <li><code>Adcash Display (12593934)</code> — Banner gráfico en cuerpo (se oculta si no hay inventario)</li>
+              <li><code>Infolinks (3450985)</code> — Script pasivo en página (sin cajas vacías)</li>
             </ul>
           </details>
         </form>
       </div>
 
       <div class="gns-modal-footer" id="gns-pub-footer">
-        <span style="font-size:.76rem;color:var(--muted);">Se guarda y publica directamente en <strong style="color:#cbd5e1;">globalnewshots.com</strong></span>
+        <span style="font-size:.76rem;color:var(--muted);">Publicación directa en <strong style="color:var(--ink);">globalnewshots.com</strong></span>
         <div style="display:flex;gap:10px;">
           <button type="button" class="gns-btn gns-btn-secondary" id="gns-pub-cancel">Cancelar</button>
-          <button type="submit" form="gns-publish-form" class="gns-btn gns-btn-primary" id="gns-pub-submit">🚀 Guardar y Publicar</button>
+          <button type="submit" form="gns-publish-form" class="gns-btn gns-btn-primary" id="gns-pub-submit">Guardar y Publicar</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // ── FEED & HOMEPAGE LOGIC ──
+    // ── ADCASH BANNER LOADER & AUTO-COLLAPSE (never leaves empty boxes) ──
+    function gnsMountBanner(zoneId, targetId) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const slot = target.closest('.gns-ad-dynamic');
+
+      let attempts = 0;
+      function tryRun() {
+        if (window.aclib && typeof window.aclib.runBanner === 'function') {
+          try {
+            // Adcash renders inside the script's parent container
+            const origWrite = document.write;
+            const prevFocus = target;
+            // Create inline container and invoke runBanner scoped cleanly
+            const mount = document.createElement('div');
+            prevFocus.innerHTML = '';
+            prevFocus.appendChild(mount);
+            // Execute aclib.runBanner using a script element attached inside mount so currentScript resolves inside target
+            const sc = document.createElement('script');
+            sc.type = 'text/javascript';
+            sc.text = "try{if(window.aclib&&aclib.runBanner){aclib.runBanner({zoneId:'" + zoneId + "'});}}catch(e){}";
+            mount.appendChild(sc);
+            void origWrite;
+          } catch (e) {}
+          // Collapse box cleanly if Adcash delivers no creative after 3.8s
+          setTimeout(() => {
+            if (!slot) return;
+            const hasMedia = target.querySelector('img, iframe, video, ins, a');
+            const rect = target.getBoundingClientRect();
+            if (!hasMedia && rect.height < 24) {
+              slot.classList.add('is-collapsed');
+            }
+          }, 3800);
+          return;
+        }
+        attempts++;
+        if (attempts < 12) {
+          setTimeout(tryRun, 300);
+        } else if (slot) {
+          slot.classList.add('is-collapsed');
+        }
+      }
+      tryRun();
+    }
+
+    // Mount active Adcash display banners
+    gnsMountBanner('12593934', 'gns-zone-12593934-home');
+    gnsMountBanner('12593946', 'gns-zone-12593946-home');
+
+    // ── FEED & TIERED ORDERING LOGIC ──
     let allArticles = [];
     let activeCategory = 'all';
+
+    function isViralArticle(a) {
+      if (!a) return false;
+      const tier = String(a.tier || '').toLowerCase();
+      return Boolean(a.isAggressive === true || a.isAggressive === 'true' || tier === 'viral' || tier === 'aggressive');
+    }
+
+    function sortArticlesTiered(list) {
+      return [...(Array.isArray(list) ? list : [])].sort((a, b) => {
+        const av = isViralArticle(a) ? 1 : 0;
+        const bv = isViralArticle(b) ? 1 : 0;
+        if (av !== bv) return av - bv; // Serious (0) strictly BEFORE Viral/Aggressive (1)
+        return new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime();
+      });
+    }
 
     function escapeHtml(str) {
       return String(str || '')
@@ -1324,7 +1663,7 @@
     }
 
     function resolveCover(coverImage) {
-      if (!coverImage) return '/logo.png';
+      if (!coverImage || coverImage === 'placeholder_cover.svg') return '/logo.jpg';
       if (/^https?:\/\//i.test(coverImage) || coverImage.startsWith('/')) return coverImage;
       return '/articles/' + coverImage;
     }
@@ -1341,29 +1680,31 @@
 
     function formatDate(iso) {
       try {
-        return new Date(iso).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+        return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
       } catch { return ''; }
     }
 
     function renderHero(article) {
-      if (!article) return;
+      const el = document.getElementById('hero-section');
+      if (!article) { el.innerHTML = ''; return; }
       const catClass = getCategoryClass(article.category);
       const coverSrc = resolveCover(article.coverImage);
       const safeTitle = escapeHtml(article.title);
       const safeUrl = escapeHtml(article.url);
       const safeCat = escapeHtml(article.category || 'BREAKING');
-      document.getElementById('hero-section').innerHTML = `
-        <a href="${safeUrl}" class="hero-card"
-           onmousedown="if(event.button === 0) { window.location.href='${safeUrl}'; }"
-           style="display: grid; text-decoration: none; color: inherit; position: relative; z-index: 10;">
-          <img src="${escapeHtml(coverSrc)}" alt="${safeTitle}" loading="eager" onerror="this.onerror=null;this.src='/logo.png';">
+      const desc = article.description && article.description !== article.title ? escapeHtml(article.description) : '';
+      el.innerHTML = `
+        <a href="${safeUrl}" class="hero-card">
+          <div class="hero-img-wrap">
+            <img src="${escapeHtml(coverSrc)}" alt="${safeTitle}" loading="eager" onerror="this.onerror=null;this.src='/logo.jpg';">
+          </div>
           <div class="hero-content">
             <span class="tag ${catClass}">${safeCat}</span>
             <h2>${safeTitle}</h2>
+            ${desc ? `<p class="hero-desc">${desc}</p>` : ''}
             <div class="hero-meta">
-              <span>By The Global News Hots Desk</span>
+              <span>Global News Hots Desk</span>
               <span>${formatDate(article.date)}</span>
-              <span>⚡ Exclusive</span>
             </div>
           </div>
         </a>`;
@@ -1372,76 +1713,87 @@
     function renderGrid(articles) {
       const grid = document.getElementById('news-grid');
       if (!articles.length) {
-        grid.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px;grid-column:1/-1">No stories in this category yet. Check back soon.</p>';
+        grid.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px;grid-column:1/-1">No reports in this category yet. Check back soon.</p>';
         return;
       }
+      const ordered = sortArticlesTiered(articles);
       const htmlParts = [];
-      articles.forEach((a, idx) => {
+      let dividerAdded = false;
+
+      ordered.forEach((a) => {
+        const viral = isViralArticle(a);
+        if (viral && !dividerAdded && htmlParts.length > 0) {
+          dividerAdded = true;
+          htmlParts.push(`
+            <div class="viral-divider">
+              <span>More Coverage &amp; Featured Stories</span>
+              <div class="viral-divider-line"></div>
+            </div>`);
+        }
         const catClass = getCategoryClass(a.category);
         const coverSrc = resolveCover(a.coverImage);
         const safeTitle = escapeHtml(a.title);
         const safeUrl = escapeHtml(a.url);
         const safeCat = escapeHtml(a.category || 'BREAKING');
         htmlParts.push(`
-          <a href="${safeUrl}" class="card"
-             onmousedown="if(event.button === 0) { window.location.href='${safeUrl}'; }"
-             style="position: relative; z-index: 10;">
+          <a href="${safeUrl}" class="card">
             <div class="card-img-wrap">
-              <img src="${escapeHtml(coverSrc)}" alt="${safeTitle}" loading="lazy" onerror="this.onerror=null;this.src='/logo.png';">
-              <div class="card-overlay"><span class="tag ${catClass}">${safeCat}</span></div>
+              <img src="${escapeHtml(coverSrc)}" alt="${safeTitle}" loading="lazy" onerror="this.onerror=null;this.src='/logo.jpg';">
+              <div class="card-overlay">
+                <span class="tag ${catClass}">${safeCat}</span>
+                ${viral ? '<span class="tag viral">Featured</span>' : ''}
+              </div>
             </div>
             <div class="card-content">
               <h3 class="card-title">${safeTitle}</h3>
               <div class="card-meta">
-                <span>Global News Hots Desk</span>
+                <span>Global News Hots</span>
                 <span>${formatDate(a.date)}</span>
               </div>
             </div>
           </a>`);
-        if (idx === 5) {
-          htmlParts.push(`<!-- AD SLOT: HOME IN-FEED BANNER (Responsive / Native) -->
-          <div class="gns-ad-slot gns-ad-infeed" id="GNS_AD_SLOT_HOME_INFEED" data-ad-slot="home_infeed"></div>`);
-        }
       });
       grid.innerHTML = htmlParts.join('');
     }
 
     function renderTrending(articles) {
       const el = document.getElementById('trending-list');
-      el.innerHTML = articles.slice(0, 6).map((a, i) => `
-        <a href="${escapeHtml(a.url)}" class="trend-item"
-           onmousedown="if(event.button === 0) { window.location.href='${escapeHtml(a.url)}'; }"
-           style="position: relative; z-index: 10;">
-          <span class="trend-num">${String(i+1).padStart(2,'0')}</span>
+      const seriousFirst = sortArticlesTiered(articles).slice(0, 6);
+      el.innerHTML = seriousFirst.map((a, i) => `
+        <a href="${escapeHtml(a.url)}" class="trend-item">
+          <span class="trend-num">${String(i + 1).padStart(2, '0')}</span>
           <span class="trend-title">${escapeHtml(a.title)}</span>
         </a>`).join('');
     }
 
     function filterAndRender() {
+      const sorted = sortArticlesTiered(allArticles);
       const filtered = activeCategory === 'all'
-        ? allArticles.slice(1)
-        : allArticles.filter(a => String(a.category || '').toUpperCase().includes(activeCategory));
+        ? sorted.slice(1)
+        : sorted.filter(a => String(a.category || '').toUpperCase().includes(activeCategory));
       renderGrid(filtered);
     }
 
     function updateTicker(articles) {
-      const headlines = articles.slice(0, 5).map(a => `🔴 ${a.title}`).join('   •   ');
-      document.getElementById('ticker-text').textContent = headlines || 'Global News Hots — Breaking News From Around The World';
+      const seriousFirst = sortArticlesTiered(articles).filter(a => !isViralArticle(a));
+      const source = seriousFirst.length ? seriousFirst : articles;
+      const headlines = source.slice(0, 5).map(a => a.title).join('   •   ');
+      document.getElementById('ticker-text').textContent = headlines || 'Global News Hots — Independent World Reporting';
     }
 
     fetch('/public/articles.json?t=' + Date.now())
       .then(r => r.json())
       .then(data => {
-        if (!data || !data.length) throw new Error('no articles');
-        allArticles = data;
-        renderHero(data[0]);
-        renderGrid(data.slice(1));
-        renderTrending(data);
-        updateTicker(data);
+        if (!Array.isArray(data) || !data.length) throw new Error('no articles');
+        allArticles = sortArticlesTiered(data);
+        renderHero(allArticles[0]);
+        renderGrid(allArticles.slice(1));
+        renderTrending(allArticles);
+        updateTicker(allArticles);
       })
       .catch(() => {
-        document.getElementById('hero-section').innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px">Breaking news incoming. Refresh soon.</p>';
-        document.getElementById('news-grid').innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px;grid-column:1/-1">First reports loading...</p>';
+        document.getElementById('hero-section').innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px">Reports loading. Please refresh shortly.</p>';
+        document.getElementById('news-grid').innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px;grid-column:1/-1">Reports unavailable right now.</p>';
       });
 
     document.querySelectorAll('.cat-btn').forEach(btn => {
@@ -1492,6 +1844,43 @@
       const tabCode = document.getElementById('gns-tab-code');
       const tabPreview = document.getElementById('gns-tab-preview');
 
+      // Aggressive / Viral Toggle elements
+      const aggressiveToggle = document.getElementById('gns-aggressive-toggle');
+      const modeToggleCard = document.getElementById('gns-mode-toggle-card');
+      const modePill = document.getElementById('gns-mode-pill');
+      const modeDesc = document.getElementById('gns-mode-desc');
+      const adSummary = document.getElementById('gns-ad-summary');
+      const adList = document.getElementById('gns-ad-list');
+
+      function updateModeUI() {
+        const isAgg = Boolean(aggressiveToggle.checked);
+        modeToggleCard.classList.toggle('aggressive-on', isAgg);
+        if (isAgg) {
+          modePill.textContent = 'Modo viral / intensivo';
+          modeDesc.textContent = 'Activado: este artículo se ubicará SIEMPRE al final de las publicaciones serias y activará anuncios de alta monetización (popunder, AutoTag, Social Bar y push).';
+          adSummary.textContent = 'Configuración de anuncios: Modo Intensivo (Viral)';
+          adList.innerHTML = [
+            '<li><code>Adcash AutoTag (y1rh5vzgv0)</code> — Popunder / multi-formato</li>',
+            '<li><code>Adcash Display (12593946 / 12593934)</code> — Banners gráficos</li>',
+            '<li><code>Adsterra Popunder + Social Bar</code> — Monetización intensiva</li>',
+            '<li><code>Adsterra Smart Link (asiafilm.org)</code> — Doble banner patrocinado</li>',
+            '<li><code>Monetag Push / In-Page (12557351 / 10994737)</code> — Notificaciones y overlay</li>',
+            '<li><code>Infolinks (3450985)</code> — In-text global</li>'
+          ].join('');
+        } else {
+          modePill.textContent = 'Modo serio';
+          modeDesc.textContent = 'Desactivado: publicación seria con prioridad principal y solo banners limpios no invasivos.';
+          adSummary.textContent = 'Configuración de anuncios: Modo Serio (no invasivo)';
+          adList.innerHTML = [
+            '<li><code>Adsterra Smart Link</code> — Tarjeta patrocinada nativa en el texto</li>',
+            '<li><code>Adcash Display (12593946)</code> — Banner gráfico activo al final del artículo</li>',
+            '<li><code>Adcash Display (12593934)</code> — Banner gráfico en cuerpo (se oculta si no hay inventario)</li>',
+            '<li><code>Infolinks (3450985)</code> — Script pasivo en página (sin cajas vacías)</li>'
+          ].join('');
+        }
+      }
+      aggressiveToggle.addEventListener('change', updateModeUI);
+
       // Image elements
       const coverDrop = document.getElementById('gns-cover-drop');
       const coverFile = document.getElementById('gns-cover-file');
@@ -1525,11 +1914,11 @@
       function stopDeployPoll() {
         if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
       }
-      function startDeployPoll(articlePath, articleUrl) {
+      function startDeployPoll(articlePath) {
         stopDeployPoll();
         const started = Date.now();
-        resHeading.textContent = '⏳ Publicando en vivo...';
-        resDeployMsg.innerHTML = 'Tu artículo ya se guardó en <strong>1 commit único</strong>. Estamos verificando que GitHub Pages lo active en vivo (suele tardar 30–90 s)...';
+        resHeading.textContent = 'Publicando en vivo...';
+        resDeployMsg.innerHTML = 'Tu artículo ya se guardó en <strong>1 commit único</strong>. Verificando activación en GitHub Pages...';
         resOpen.textContent = 'Esperando...';
         resOpen.style.opacity = '0.6';
         resOpen.style.pointerEvents = 'none';
@@ -1540,9 +1929,9 @@
             const r = await fetch(articlePath + '?check=' + Date.now(), { method: 'HEAD', cache: 'no-store' });
             if (r.ok) {
               stopDeployPoll();
-              resHeading.textContent = '✅ ¡Tu publicación ya está EN VIVO!';
-              resDeployMsg.innerHTML = 'Lista en <strong>' + secs + ' segundos</strong>. Ya puedes abrirla y compartirla en Facebook, X o Reddit sin error 404.';
-              resOpen.textContent = '🚀 Abrir publicación';
+              resHeading.textContent = 'Publicación EN VIVO';
+              resDeployMsg.innerHTML = 'Lista en <strong>' + secs + ' segundos</strong>. Ya puedes abrirla y compartirla.';
+              resOpen.textContent = 'Abrir publicación';
               resOpen.style.opacity = '1';
               resOpen.style.pointerEvents = 'auto';
               return;
@@ -1550,8 +1939,8 @@
           } catch (e) {}
           if (secs >= 180) {
             stopDeployPoll();
-            resHeading.textContent = '✅ Guardada — propagándose';
-            resDeployMsg.innerHTML = 'El archivo ya está en el repositorio. GitHub Pages está tardando un poco más de lo normal; haz clic en <strong>Ver publicación</strong> en unos segundos.';
+            resHeading.textContent = 'Guardada — propagándose';
+            resDeployMsg.innerHTML = 'El archivo ya está en el repositorio. GitHub Pages está terminando de activarlo.';
             resOpen.textContent = 'Ver publicación';
             resOpen.style.opacity = '1';
             resOpen.style.pointerEvents = 'auto';
@@ -1559,7 +1948,6 @@
             resOpen.textContent = 'Preparando... (' + secs + 's)';
           }
         };
-
         checkLive();
         pollTimer = setInterval(checkLive, 4000);
       }
@@ -1569,20 +1957,14 @@
       let lastCartoonFile = null;
       let cartoonFit = 'cover';
 
-      function getSavedPassword() {
-        return sessionStorage.getItem(SESSION_KEY) || '';
-      }
-
+      function getSavedPassword() { return sessionStorage.getItem(SESSION_KEY) || ''; }
       function showAlert(el, msg) {
         if (!msg) { el.classList.remove('show'); el.textContent = ''; return; }
         el.textContent = msg;
         el.classList.add('show');
       }
-
       function stopAdHijack(el) {
-        ['click', 'mousedown', 'touchstart'].forEach(evt => {
-          el.addEventListener(evt, e => e.stopPropagation());
-        });
+        ['click', 'mousedown', 'touchstart'].forEach(evt => el.addEventListener(evt, e => e.stopPropagation()));
       }
       stopAdHijack(trigger);
       stopAdHijack(authCard);
@@ -1594,16 +1976,14 @@
         authModal.classList.add('open');
         setTimeout(() => pwInput.focus(), 80);
       }
-
       function closeAuthModal() { authModal.classList.remove('open'); }
-
       function openPublishModal() {
         showAlert(pubError, '');
         showAlert(pubStatus, '');
+        updateModeUI();
         pubModal.classList.add('open');
         document.body.style.overflow = 'hidden';
       }
-
       function closePublishModal() {
         pubModal.classList.remove('open');
         document.body.style.overflow = '';
@@ -1612,30 +1992,18 @@
       trigger.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        if (getSavedPassword()) {
-          openPublishModal();
-        } else {
-          openAuthModal();
-        }
+        if (getSavedPassword()) openPublishModal();
+        else openAuthModal();
       });
 
       authClose.addEventListener('click', closeAuthModal);
       pubClose.addEventListener('click', closePublishModal);
       pubCancel.addEventListener('click', closePublishModal);
-
       authModal.addEventListener('click', (e) => { if (e.target === authModal) closeAuthModal(); });
       pubModal.addEventListener('click', (e) => { if (e.target === pubModal) closePublishModal(); });
+      pwToggle.addEventListener('click', () => { pwInput.type = pwInput.type === 'password' ? 'text' : 'password'; });
+      logoutBtn.addEventListener('click', () => { sessionStorage.removeItem(SESSION_KEY); closePublishModal(); });
 
-      pwToggle.addEventListener('click', () => {
-        pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
-      });
-
-      logoutBtn.addEventListener('click', () => {
-        sessionStorage.removeItem(SESSION_KEY);
-        closePublishModal();
-      });
-
-      // Server-side password verification
       authForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const password = pwInput.value.trim();
@@ -1650,9 +2018,7 @@
             body: JSON.stringify({ action: 'verify', password })
           });
           const data = await resp.json().catch(() => ({}));
-          if (!resp.ok || !data.authorized) {
-            throw new Error(data.error || 'Contraseña incorrecta.');
-          }
+          if (!resp.ok || !data.authorized) throw new Error(data.error || 'Contraseña incorrecta.');
           sessionStorage.setItem(SESSION_KEY, password);
           closeAuthModal();
           openPublishModal();
@@ -1664,7 +2030,6 @@
         }
       });
 
-      // Slug & counters
       function makeSlug(str) {
         return String(str || 'tu-titulo')
           .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -1675,11 +2040,8 @@
         const d = new Date().toISOString().slice(0, 10).replace(/-/g, '');
         slugPreview.textContent = `https://globalnewshots.com/articles/${d}_${makeSlug(titleInput.value)}_xxxx.html`;
       });
-      descInput.addEventListener('input', () => {
-        descCount.textContent = descInput.value.length + '/155';
-      });
+      descInput.addEventListener('input', () => { descCount.textContent = descInput.value.length + '/155'; });
 
-      // HTML Code / Preview tabs
       tabCode.addEventListener('click', () => {
         tabCode.classList.add('active');
         tabPreview.classList.remove('active');
@@ -1690,11 +2052,10 @@
         tabPreview.classList.add('active');
         tabCode.classList.remove('active');
         htmlInput.style.display = 'none';
-        htmlPreview.innerHTML = htmlInput.value || '<p style="color:#6b7280;font-style:italic;">Pega código HTML en la pestaña "Código HTML" para ver la vista previa.</p>';
+        htmlPreview.innerHTML = htmlInput.value || '<p style="color:var(--muted);font-style:italic;">Pega código HTML en la pestaña "Código HTML" para ver la vista previa.</p>';
         htmlPreview.style.display = 'block';
       });
 
-      // Client-side Canvas Image Optimizer
       function optimizeImageFile(file, targetW, targetH, fitMode) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -1707,41 +2068,27 @@
               canvas.width = targetW;
               canvas.height = targetH;
               const ctx = canvas.getContext('2d');
-              ctx.fillStyle = '#06090f';
+              ctx.fillStyle = '#07111F';
               ctx.fillRect(0, 0, targetW, targetH);
 
               const imgRatio = img.width / img.height;
               const targetRatio = targetW / targetH;
-              let drawW, drawH, offsetX, offsetY;
-
               if (fitMode === 'contain') {
-                if (imgRatio > targetRatio) {
-                  drawW = targetW;
-                  drawH = targetW / imgRatio;
-                } else {
-                  drawH = targetH;
-                  drawW = targetH * imgRatio;
-                }
-                offsetX = (targetW - drawW) / 2;
-                offsetY = (targetH - drawH) / 2;
-                ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+                let drawW, drawH;
+                if (imgRatio > targetRatio) { drawW = targetW; drawH = targetW / imgRatio; }
+                else { drawH = targetH; drawW = targetH * imgRatio; }
+                ctx.drawImage(img, (targetW - drawW) / 2, (targetH - drawH) / 2, drawW, drawH);
               } else {
-                // center-crop cover
                 let sx = 0, sy = 0, sw = img.width, sh = img.height;
-                if (imgRatio > targetRatio) {
-                  sw = img.height * targetRatio;
-                  sx = (img.width - sw) / 2;
-                } else {
-                  sh = img.width / targetRatio;
-                  sy = (img.height - sh) / 2;
-                }
+                if (imgRatio > targetRatio) { sw = img.height * targetRatio; sx = (img.width - sw) / 2; }
+                else { sh = img.width / targetRatio; sy = (img.height - sh) / 2; }
                 ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
               }
 
               let quality = 0.82;
               let dataUrl = canvas.toDataURL('image/jpeg', quality);
-              // Keep payload compact (~260KB binary) for fast publishing on mobile & desktop
-              while (dataUrl.length > 360000 && quality > 0.52) {
+              const maxLen = targetH > targetW ? 480000 : 360000;
+              while (dataUrl.length > maxLen && quality > 0.50) {
                 quality -= 0.08;
                 dataUrl = canvas.toDataURL('image/jpeg', quality);
               }
@@ -1763,7 +2110,7 @@
           mainImageData = out.dataUrl;
           coverUrl.value = '';
           coverPreview.src = out.dataUrl;
-          coverInfo.textContent = `1200×630 px • JPEG • ${out.kb} KB (FB / X / Reddit)`;
+          coverInfo.textContent = `1200×630 px • JPEG • ${out.kb} KB`;
         } catch (err) {
           showAlert(pubError, err.message);
           coverPreviewWrap.style.display = 'none';
@@ -1774,13 +2121,13 @@
         if (!file || !file.type.startsWith('image/')) return;
         lastCartoonFile = file;
         try {
-          cartoonInfo.textContent = 'Optimizando 1080×1080...';
+          cartoonInfo.textContent = 'Optimizando 1080×1920...';
           cartoonPreviewWrap.style.display = 'block';
-          const out = await optimizeImageFile(file, 1080, 1080, cartoonFit);
+          const out = await optimizeImageFile(file, 1080, 1920, cartoonFit);
           cartoonImageData = out.dataUrl;
           cartoonUrl.value = '';
           cartoonPreview.src = out.dataUrl;
-          cartoonInfo.textContent = `1080×1080 px (1:1) • JPEG • ${out.kb} KB`;
+          cartoonInfo.textContent = `1080×1920 px (9:16) • JPEG • ${out.kb} KB`;
         } catch (err) {
           showAlert(pubError, err.message);
           cartoonPreviewWrap.style.display = 'none';
@@ -1806,53 +2153,33 @@
       coverUrl.addEventListener('input', () => {
         const u = coverUrl.value.trim();
         if (/^https?:\/\//i.test(u)) {
-          mainImageData = '';
-          coverFile.value = '';
-          coverPreview.src = u;
-          coverInfo.textContent = 'URL externa';
-          coverPreviewWrap.style.display = 'block';
-        } else if (!mainImageData) {
-          coverPreviewWrap.style.display = 'none';
-        }
+          mainImageData = ''; coverFile.value = ''; coverPreview.src = u;
+          coverInfo.textContent = 'URL externa'; coverPreviewWrap.style.display = 'block';
+        } else if (!mainImageData) coverPreviewWrap.style.display = 'none';
       });
-
       cartoonUrl.addEventListener('input', () => {
         const u = cartoonUrl.value.trim();
         if (/^https?:\/\//i.test(u)) {
-          cartoonImageData = '';
-          lastCartoonFile = null;
-          cartoonFile.value = '';
-          cartoonPreview.src = u;
-          cartoonInfo.textContent = 'URL externa (1:1)';
-          cartoonPreviewWrap.style.display = 'block';
-        } else if (!cartoonImageData) {
-          cartoonPreviewWrap.style.display = 'none';
-        }
+          cartoonImageData = ''; lastCartoonFile = null; cartoonFile.value = ''; cartoonPreview.src = u;
+          cartoonInfo.textContent = 'URL externa (9:16)'; cartoonPreviewWrap.style.display = 'block';
+        } else if (!cartoonImageData) cartoonPreviewWrap.style.display = 'none';
       });
-
       coverRemove.addEventListener('click', () => {
-        mainImageData = ''; coverFile.value = ''; coverUrl.value = '';
-        coverPreviewWrap.style.display = 'none';
+        mainImageData = ''; coverFile.value = ''; coverUrl.value = ''; coverPreviewWrap.style.display = 'none';
       });
       cartoonRemove.addEventListener('click', () => {
-        cartoonImageData = ''; lastCartoonFile = null; cartoonFile.value = ''; cartoonUrl.value = '';
-        cartoonPreviewWrap.style.display = 'none';
+        cartoonImageData = ''; lastCartoonFile = null; cartoonFile.value = ''; cartoonUrl.value = ''; cartoonPreviewWrap.style.display = 'none';
       });
 
       fitCoverBtn.addEventListener('click', () => {
-        cartoonFit = 'cover';
-        fitCoverBtn.classList.add('active');
-        fitContainBtn.classList.remove('active');
+        cartoonFit = 'cover'; fitCoverBtn.classList.add('active'); fitContainBtn.classList.remove('active');
         if (lastCartoonFile) handleCartoonFile(lastCartoonFile);
       });
       fitContainBtn.addEventListener('click', () => {
-        cartoonFit = 'contain';
-        fitContainBtn.classList.add('active');
-        fitCoverBtn.classList.remove('active');
+        cartoonFit = 'contain'; fitContainBtn.classList.add('active'); fitCoverBtn.classList.remove('active');
         if (lastCartoonFile) handleCartoonFile(lastCartoonFile);
       });
 
-      // Reset form for a new post
       resNew.addEventListener('click', () => {
         stopDeployPoll();
         pubForm.reset();
@@ -1860,7 +2187,9 @@
         coverPreviewWrap.style.display = 'none';
         cartoonPreviewWrap.style.display = 'none';
         authorInput.value = 'The Global News Hots Desk';
-        cartoonCaption.value = 'Satirical Editorial Cartoon';
+        cartoonCaption.value = 'Editorial Cartoon';
+        aggressiveToggle.checked = false;
+        updateModeUI();
         titleCount.textContent = '0 caracteres';
         descCount.textContent = '0/155';
         slugPreview.textContent = 'https://globalnewshots.com/articles/tu-titulo.html';
@@ -1876,22 +2205,17 @@
         const url = resUrl.textContent;
         if (!url) return;
         navigator.clipboard.writeText(url).then(() => {
-          resCopy.textContent = '¡Copiado!';
+          resCopy.textContent = 'Copiado';
           setTimeout(() => { resCopy.textContent = 'Copiar enlace'; }, 2000);
         });
       });
 
-      // Publish handler
       pubForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         showAlert(pubError, '');
 
         const password = getSavedPassword();
-        if (!password) {
-          closePublishModal();
-          openAuthModal();
-          return;
-        }
+        if (!password) { closePublishModal(); openAuthModal(); return; }
 
         const title = titleInput.value.trim();
         const htmlContent = htmlInput.value.trim();
@@ -1904,9 +2228,12 @@
           return;
         }
 
+        const isAggressive = Boolean(aggressiveToggle.checked);
         pubSubmit.disabled = true;
         pubSubmit.textContent = 'Publicando...';
-        showAlert(pubStatus, '⏳ Subiendo imágenes optimizadas, creando el artículo HTML y actualizando la portada...');
+        showAlert(pubStatus, isAggressive
+          ? 'Subiendo imágenes (caricatura 9:16), inyectando anuncios intensivos y enviando al final de la portada...'
+          : 'Subiendo imágenes (caricatura 9:16), creando el artículo serio y actualizando la portada...');
 
         const payload = {
           action: 'publish',
@@ -1922,7 +2249,11 @@
           mainImageHeight: 630,
           cartoonImageBase64: cartoonImageData || '',
           cartoonImageUrl: cartoonImageData ? '' : cartoonUrl.value.trim(),
-          cartoonCaption: cartoonCaption.value.trim()
+          cartoonWidth: 1080,
+          cartoonHeight: 1920,
+          cartoonCaption: cartoonCaption.value.trim(),
+          isAggressive,
+          tier: isAggressive ? 'viral' : 'serious'
         };
 
         try {
@@ -1950,17 +2281,19 @@
           pubForm.style.display = 'none';
           pubFooter.style.display = 'none';
           pubSuccess.style.display = 'block';
-          startDeployPoll(data.articlePath, data.articleUrl);
+          startDeployPoll(data.articlePath);
 
-          // Immediately reflect the new article in the live DOM feed
           const optimisticEntry = {
             title: data.title,
             url: data.articlePath,
-            coverImage: data.coverUrl || '/logo.png',
+            coverImage: data.coverUrl || '/logo.jpg',
             category: data.category || catInput.value,
-            date: data.publishedAt || new Date().toISOString()
+            date: data.publishedAt || new Date().toISOString(),
+            description: data.seoDescription || '',
+            isAggressive: Boolean(data.isAggressive ?? isAggressive),
+            tier: data.tier || (isAggressive ? 'viral' : 'serious')
           };
-          allArticles = [optimisticEntry, ...allArticles.filter(a => a && a.url !== optimisticEntry.url)];
+          allArticles = sortArticlesTiered([optimisticEntry, ...allArticles.filter(a => a && a.url !== optimisticEntry.url)]);
           renderHero(allArticles[0]);
           filterAndRender();
           renderTrending(allArticles);
@@ -1970,11 +2303,10 @@
           showAlert(pubError, err.message || 'Ocurrió un error al guardar la publicación.');
         } finally {
           pubSubmit.disabled = false;
-          pubSubmit.textContent = '🚀 Guardar y Publicar';
+          pubSubmit.textContent = 'Guardar y Publicar';
         }
       });
 
-      // ESC key closes modals
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (authModal.classList.contains('open')) closeAuthModal();
@@ -1983,8 +2315,7 @@
       });
     })();
 
-    // Clean homepage: navigation between posts is unobstructed (no popunder/push/vignette hijackers)
-    // Auto-unregister any previously cached ad service worker
+    // Auto-unregister any previously cached ad service worker on homepage
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
     }
