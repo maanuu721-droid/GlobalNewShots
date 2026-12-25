@@ -488,6 +488,39 @@
     .share-fb, .share-x, .share-rd, .share-wa, .share-cp { background: #1D4C84 !important; border: none !important; }
     .gns-ad-unit.is-collapsed { display: none !important; margin: 0 !important; }
   </style>
+  <style id="gns-mobile-ad-css">
+    .gns-ad-unit, .gns-ad-slot { max-width: 100%; overflow: hidden; box-sizing: border-box; }
+    .gns-ad-unit.is-collapsed, .gns-ad-slot.is-collapsed { display: none !important; margin: 0 !important; padding: 0 !important; }
+    .gns-ad-frame, .gns-ad-inner { display: flex; justify-content: center; align-items: center; width: 100%; max-width: 100%; overflow: hidden; }
+    .gns-ad-frame img, .gns-ad-frame iframe, .gns-ad-frame video, .gns-ad-frame a,
+    .gns-ad-inner img, .gns-ad-inner iframe, .gns-ad-inner video, .gns-ad-inner a,
+    .gns-ad-inner > div, .gns-ad-frame > div {
+      max-width: 100% !important;
+      height: auto !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .gns-ad-frame a, .gns-ad-inner a { display: inline-block !important; width: auto !important; }
+    .gns-passive-mob-ad {
+      margin: 26px auto;
+      padding: 12px 10px;
+      background: rgba(29, 76, 132, 0.06);
+      border: 1px solid rgba(155, 184, 217, 0.25);
+      border-radius: 10px;
+      text-align: center;
+      clear: both;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .gns-passive-mob-ad .gns-ad-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 8px;
+    }
+  </style>
 </head>
 <body>
   <div class="breaking-bar"><div class="dot"></div><span>BREAKING — GLOBAL NEWS HOTS</span></div>
@@ -567,13 +600,13 @@
   <p>From a public-interest standpoint, taxpayers on both sides bear the cost of performative escalation. Domestic constituencies in Argentina face inflation and restructuring pressures where export credibility matters, while British officials must balance alliance management in Washington against credible defense and legal commitments to residents of the South Atlantic. [VERIFY: Exact text of the <em>Newsweek</em> item at URL <code>12867536</code> could not be directly retrieved in search results; framing above relies on corroborated reporting from <em>Nacionale</em>, <em>The Independent</em>, <em>Daily Express</em>, and <em>Ground News</em>.]</p>
 
     <!-- AGENCY 3 / 4: ADCASH DISPLAY BANNER (zoneId 12593934 — no AutoTag popunder) -->
-    <div class="gns-ad-unit" id="GNS_AD_SLOT_ADCASH" data-ad-agency="adcash">
+    <div class="gns-ad-unit gns-ad-dynamic" id="GNS_AD_SLOT_ADCASH" data-ad-agency="adcash-250">
       <div class="gns-ad-label">ADVERTISEMENT</div>
       <div class="gns-ad-frame">
         <div>
           <script type="text/javascript">
             if (window.aclib && typeof window.aclib.runBanner === 'function') {
-              aclib.runBanner({ zoneId: '12593934' });
+              aclib.runBanner({ zoneId: '12596898' });
             }
           </script>
         </div>
@@ -595,7 +628,7 @@
     </section>
 
     <!-- AD SLOT: ARTICLE AFTER CARTOON (Adcash Display Banner 12593946) -->
-    <div class="gns-ad-unit" id="GNS_AD_SLOT_ARTICLE_AFTER_CARTOON" data-ad-agency="adcash-banner-2" data-ad-slot="article_after_cartoon">
+    <div class="gns-ad-unit gns-ad-dynamic" id="GNS_AD_SLOT_ARTICLE_AFTER_CARTOON" data-ad-agency="adcash-banner-2" data-ad-slot="article_after_cartoon">
       <div class="gns-ad-label">ADVERTISEMENT</div>
       <div class="gns-ad-frame">
         <div>
@@ -684,6 +717,19 @@
           }
         });
       }, 3800);
+    })();
+  </script>
+  <script id="gns-mobile-ad-collapse">
+    (function(){
+      function check(){
+        document.querySelectorAll('.gns-ad-dynamic').forEach(function(s){
+          var i = s.querySelector('.gns-ad-inner') || s.querySelector('.gns-ad-frame') || s;
+          if (!i.querySelector('img,iframe,video,a,canvas,svg') && i.getBoundingClientRect().height < 24) s.classList.add('is-collapsed');
+          else s.classList.remove('is-collapsed');
+        });
+      }
+      setTimeout(check, 4500);
+      setTimeout(check, 9000);
     })();
   </script>
 </body>

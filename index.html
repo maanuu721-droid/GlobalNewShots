@@ -317,7 +317,27 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       box-shadow: var(--shadow-sm);
+      overflow: hidden;
     }
+    .gns-ad-inner {
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .gns-ad-inner img,
+    .gns-ad-inner iframe,
+    .gns-ad-inner video,
+    .gns-ad-inner a,
+    .gns-ad-inner > div {
+      max-width: 100% !important;
+      height: auto !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .gns-ad-inner a { display: inline-block !important; width: auto !important; }
     .gns-native-ad {
       width: 100%;
       display: flex;
@@ -1514,11 +1534,17 @@
       <!-- Sidebar -->
       <aside class="sidebar">
 
-        <!-- AD SLOT: HOME SIDEBAR (Adcash Display Banner 12593934 — auto-collapses if unfilled) -->
+        <!-- AD SLOT: HOME SIDEBAR (Adcash Display Banner 250x250 — zoneId 12596898) -->
         <div class="gns-ad-slot gns-ad-sidebar gns-ad-dynamic" id="GNS_AD_SLOT_HOME_SIDEBAR_TOP" data-ad-slot="home_sidebar_top">
           <div class="gns-ad-box">
             <div class="gns-ad-label">Advertisement</div>
-            <div id="gns-zone-12593934-home"></div>
+            <div class="gns-ad-inner">
+              <script type="text/javascript">
+                if (window.aclib && typeof window.aclib.runBanner === 'function') {
+                  aclib.runBanner({ zoneId: '12596898' });
+                }
+              </script>
+            </div>
           </div>
         </div>
 
@@ -1542,11 +1568,17 @@
       </aside>
     </div>
 
-    <!-- AD SLOT: HOME FOOTER BANNER (Adcash Display Banner 12593946 — active fill) -->
+    <!-- AD SLOT: HOME FOOTER BANNER (Adcash Display Banner 12593946 — mobile-responsive) -->
     <div class="gns-ad-slot gns-ad-dynamic" id="GNS_AD_SLOT_HOME_FOOTER" data-ad-slot="home_footer">
       <div class="gns-ad-box">
         <div class="gns-ad-label">Advertisement</div>
-        <div id="gns-zone-12593946-home"></div>
+        <div class="gns-ad-inner">
+          <script type="text/javascript">
+            if (window.aclib && typeof window.aclib.runBanner === 'function') {
+              aclib.runBanner({ zoneId: '12593946' });
+            }
+          </script>
+        </div>
       </div>
     </div>
 
@@ -1790,11 +1822,11 @@
           </div>
 
           <details class="gns-ad-info">
-            <summary id="gns-ad-summary">Configuración de anuncios: Modo Serio (no invasivo)</summary>
+            <summary id="gns-ad-summary">Configuración de anuncios: Modo Serio (banners pasivos móviles)</summary>
             <ul id="gns-ad-list">
+              <li><code>Adcash Banner 250×250 (12596898)</code> — Banner cuadrado pasivo en cuerpo (ideal móvil)</li>
+              <li><code>Adcash Banner (12593946)</code> — Banner gráfico responsivo al cierre del artículo</li>
               <li><code>Adsterra Smart Link</code> — Tarjeta patrocinada nativa en el texto</li>
-              <li><code>Adcash Display (12593946)</code> — Banner gráfico activo al final del artículo</li>
-              <li><code>Adcash Display (12593934)</code> — Banner gráfico en cuerpo (se oculta si no hay inventario)</li>
               <li><code>Infolinks (3450985)</code> — Script pasivo en página (sin cajas vacías)</li>
             </ul>
           </details>
@@ -1828,54 +1860,20 @@
   </div>
 
   <script>
-    // ── ADCASH BANNER LOADER & AUTO-COLLAPSE (never leaves empty boxes) ──
-    function gnsMountBanner(zoneId, targetId) {
-      const target = document.getElementById(targetId);
-      if (!target) return;
-      const slot = target.closest('.gns-ad-dynamic');
-
-      let attempts = 0;
-      function tryRun() {
-        if (window.aclib && typeof window.aclib.runBanner === 'function') {
-          try {
-            // Adcash renders inside the script's parent container
-            const origWrite = document.write;
-            const prevFocus = target;
-            // Create inline container and invoke runBanner scoped cleanly
-            const mount = document.createElement('div');
-            prevFocus.innerHTML = '';
-            prevFocus.appendChild(mount);
-            // Execute aclib.runBanner using a script element attached inside mount so currentScript resolves inside target
-            const sc = document.createElement('script');
-            sc.type = 'text/javascript';
-            sc.text = "try{if(window.aclib&&aclib.runBanner){aclib.runBanner({zoneId:'" + zoneId + "'});}}catch(e){}";
-            mount.appendChild(sc);
-            void origWrite;
-          } catch (e) {}
-          // Collapse box cleanly if Adcash delivers no creative after 3.8s
-          setTimeout(() => {
-            if (!slot) return;
-            const hasMedia = target.querySelector('img, iframe, video, ins, a');
-            const rect = target.getBoundingClientRect();
-            if (!hasMedia && rect.height < 24) {
-              slot.classList.add('is-collapsed');
-            }
-          }, 3800);
-          return;
-        }
-        attempts++;
-        if (attempts < 12) {
-          setTimeout(tryRun, 300);
-        } else if (slot) {
-          slot.classList.add('is-collapsed');
-        }
+    // ── AUTO-COLLAPSE UNFILLED DYNAMIC BANNERS (never leaves empty boxes) ──
+    (function () {
+      function checkAdSlots() {
+        document.querySelectorAll('.gns-ad-dynamic').forEach(function (slot) {
+          var inner = slot.querySelector('.gns-ad-inner') || slot;
+          var hasMedia = inner.querySelector('img, iframe, video, ins, a, canvas, svg');
+          var rect = inner.getBoundingClientRect();
+          if (!hasMedia && rect.height < 24) slot.classList.add('is-collapsed');
+          else slot.classList.remove('is-collapsed');
+        });
       }
-      tryRun();
-    }
-
-    // Mount active Adcash display banners
-    gnsMountBanner('12593934', 'gns-zone-12593934-home');
-    gnsMountBanner('12593946', 'gns-zone-12593946-home');
+      setTimeout(checkAdSlots, 4500);
+      setTimeout(checkAdSlots, 9000);
+    })();
 
     // ── FEED & TIERED ORDERING LOGIC ──
     let allArticles = [];
@@ -2103,21 +2101,23 @@
           modeDesc.textContent = 'Activado: este artículo se ubicará SIEMPRE al final de las publicaciones serias y activará anuncios de alta monetización (popunder, AutoTag, Social Bar y push).';
           adSummary.textContent = 'Configuración de anuncios: Modo Intensivo (Viral)';
           adList.innerHTML = [
-            '<li><code>Adcash AutoTag (y1rh5vzgv0)</code> — Popunder / multi-formato</li>',
-            '<li><code>Adcash Display (12593946 / 12593934)</code> — Banners gráficos</li>',
-            '<li><code>Adsterra Popunder + Social Bar</code> — Monetización intensiva</li>',
-            '<li><code>Adsterra Smart Link (asiafilm.org)</code> — Doble banner patrocinado</li>',
-            '<li><code>Monetag Push / In-Page (12557351 / 10994737)</code> — Notificaciones y overlay</li>',
-            '<li><code>Infolinks (3450985)</code> — In-text global</li>'
+            '<li><code>Adcash Interstitial (12596870)</code> — Intersticial pantalla completa</li>',
+            '<li><code>Adcash Popunder (12596878)</code> — Popunder</li>',
+            '<li><code>Adcash Video Slider (12596886)</code> — Video flotante</li>',
+            '<li><code>Monetag Vignette (12563831)</code> — Banner intersticial (n6wxm.com)</li>',
+            '<li><code>Monetag In-Page (12563834)</code> — Banner nativo flotante (nap5k.com)</li>',
+            '<li><code>Monetag Popunder (12563835)</code> — Popunder (al5sm.com)</li>',
+            '<li><code>Monetag Push (12563836)</code> — Notificaciones Push (5gvci.com)</li>',
+            '<li><code>+ Banners pasivos móviles</code> (Adcash 12596898 / 12593946, Adsterra, Infolinks)</li>'
           ].join('');
         } else {
           modePill.textContent = 'Modo serio';
           modeDesc.textContent = 'Desactivado: publicación seria con prioridad principal y solo banners limpios no invasivos.';
-          adSummary.textContent = 'Configuración de anuncios: Modo Serio (no invasivo)';
+          adSummary.textContent = 'Configuración de anuncios: Modo Serio (banners pasivos móviles)';
           adList.innerHTML = [
+            '<li><code>Adcash Banner 250×250 (12596898)</code> — Banner cuadrado pasivo en cuerpo (ideal móvil)</li>',
+            '<li><code>Adcash Banner (12593946)</code> — Banner gráfico responsivo al cierre del artículo</li>',
             '<li><code>Adsterra Smart Link</code> — Tarjeta patrocinada nativa en el texto</li>',
-            '<li><code>Adcash Display (12593946)</code> — Banner gráfico activo al final del artículo</li>',
-            '<li><code>Adcash Display (12593934)</code> — Banner gráfico en cuerpo (se oculta si no hay inventario)</li>',
             '<li><code>Infolinks (3450985)</code> — Script pasivo en página (sin cajas vacías)</li>'
           ].join('');
         }
@@ -2384,7 +2384,7 @@
           const existingCaption = cartoonCapEl ? cartoonCapEl.textContent.trim() : 'Editorial Cartoon';
 
           // Detect viral/aggressive mode
-          const hasAggressiveMarker = /pl29499295|y1rh5vzgv0|12557351|quge5\.com|al5sm\.com/i.test(htmlText);
+          const hasAggressiveMarker = /12596870|12596878|12596886|12563831|12563834|12563835|12563836|pl29499295|y1rh5vzgv0|12557351|quge5\.com|al5sm\.com/i.test(htmlText);
           const isAgg = isViralArticle(entry) || hasAggressiveMarker;
 
           // Extract clean article body without injected ad blocks or scripts
