@@ -1219,6 +1219,196 @@
     .gns-ad-info ul { margin: 8px 0 0 18px; line-height: 1.65; }
     .gns-ad-info code { color: var(--accent); font-size: .73rem; }
 
+    /* ── STUDIO MODE TABS (Nueva publicación / Panel de Control) ── */
+    .gns-studio-nav {
+      display: flex;
+      gap: 6px;
+      padding: 10px 24px 0;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .gns-studio-tab {
+      padding: 10px 16px;
+      font-size: .82rem;
+      font-weight: 700;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color .18s, border-color .18s;
+    }
+    .gns-studio-tab:hover { color: var(--ink); }
+    .gns-studio-tab.active { color: var(--accent); border-bottom-color: var(--brand); }
+    .gns-count-badge {
+      font-size: .68rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* ── EDIT BANNER ── */
+    .gns-edit-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      background: var(--brand-tint-strong);
+      border: 1px solid var(--accent);
+      border-left: 4px solid var(--brand);
+      font-size: .82rem;
+      color: var(--ink);
+    }
+    .gns-edit-banner.show { display: flex; }
+    .gns-edit-banner code { font-size: .74rem; color: var(--accent); word-break: break-all; }
+
+    /* ── CONTROL PANEL LIST ── */
+    .gns-panel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .gns-panel-search {
+      flex: 1 1 220px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: .86rem;
+      outline: none;
+    }
+    .gns-panel-search:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-tint-strong); }
+    .gns-filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .gns-filter-btn {
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: .76rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .gns-filter-btn.active { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+
+    .gns-manage-list { display: flex; flex-direction: column; gap: 10px; }
+    .gns-manage-item {
+      display: grid;
+      grid-template-columns: 96px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color .18s;
+    }
+    .gns-manage-item:hover { border-color: var(--border-strong); }
+    .gns-manage-thumb {
+      width: 96px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .gns-manage-info { min-width: 0; }
+    .gns-manage-title {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-bottom: 5px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .gns-manage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: .72rem;
+      color: var(--muted);
+    }
+    .gns-manage-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .gns-btn-xs {
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: .74rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .gns-btn-xs:hover { border-color: var(--brand); color: var(--accent); text-decoration: none; }
+    .gns-btn-xs.edit { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+    .gns-btn-xs.edit:hover { background: var(--brand-deep); color: #FFFFFF; }
+    .gns-btn-xs.danger { color: #991B1B; border-color: rgba(185, 28, 28, 0.4); }
+    .gns-btn-xs.danger:hover { background: #991B1B; border-color: #991B1B; color: #FFFFFF; }
+    @media (prefers-color-scheme: dark) {
+      .gns-btn-xs.danger { color: #FCA5A5; border-color: rgba(248, 113, 113, 0.45); }
+      .gns-btn-xs.danger:hover { background: #991B1B; color: #FFFFFF; }
+    }
+
+    /* ── DELETE CONFIRM BOX ── */
+    .gns-confirm-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 21000;
+      background: rgba(3, 8, 16, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .gns-confirm-overlay.open { display: flex; }
+    .gns-confirm-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid #991B1B;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+    .gns-confirm-card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--ink); }
+    .gns-confirm-card p { font-size: .84rem; color: var(--ink-secondary); margin-bottom: 12px; line-height: 1.5; }
+    .gns-confirm-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+    .gns-btn-danger { background: #991B1B; color: #FFFFFF; }
+    .gns-btn-danger:hover:not(:disabled) { background: #7F1D1D; }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .main-layout { grid-template-columns: 1fr; }
@@ -1239,6 +1429,10 @@
       .cat-btn { padding: 11px 12px; font-size: .74rem; }
       .gns-modal-header, .gns-modal-body, .gns-modal-footer { padding-left: 16px; padding-right: 16px; }
       .gns-mode-toggle-card { flex-direction: column; align-items: flex-start; }
+      .gns-studio-nav { padding: 8px 14px 0; }
+      .gns-manage-item { grid-template-columns: 1fr; gap: 10px; }
+      .gns-manage-thumb { width: 100%; height: 140px; }
+      .gns-manage-actions { justify-content: flex-start; }
     }
   </style>
 </head>
@@ -1411,8 +1605,8 @@
     <div class="gns-modal-card wide" id="gns-publish-card">
       <div class="gns-modal-header">
         <div class="gns-modal-title" id="gns-pub-title">
-          Crear nueva publicación
-          <span class="badge">Editorial GNH</span>
+          Estudio Editorial GNH
+          <span class="badge" id="gns-header-badge">Directo</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <button type="button" class="gns-btn gns-btn-ghost" id="gns-logout-btn">Cerrar sesión</button>
@@ -1420,9 +1614,35 @@
         </div>
       </div>
 
+      <div class="gns-studio-nav" role="tablist">
+        <button type="button" class="gns-studio-tab active" id="gns-nav-editor" role="tab" aria-selected="true">
+          <span id="gns-nav-editor-label">Nueva publicación</span>
+        </button>
+        <button type="button" class="gns-studio-tab" id="gns-nav-panel" role="tab" aria-selected="false">
+          Panel de Control
+          <span class="gns-count-badge" id="gns-panel-count">0</span>
+        </button>
+      </div>
+
       <div class="gns-modal-body">
         <div class="gns-alert error" id="gns-pub-error"></div>
         <div class="gns-alert info" id="gns-pub-status"></div>
+
+        <!-- Panel de Control View -->
+        <div id="gns-panel-view" style="display:none;">
+          <div class="gns-panel-toolbar">
+            <input type="search" id="gns-panel-search" class="gns-panel-search" placeholder="Buscar por título, categoría o URL...">
+            <div class="gns-filter-group">
+              <button type="button" class="gns-filter-btn active" data-pfilter="all">Todas</button>
+              <button type="button" class="gns-filter-btn" data-pfilter="serious">Serias</button>
+              <button type="button" class="gns-filter-btn" data-pfilter="viral">Virales</button>
+            </div>
+            <button type="button" class="gns-btn-xs" id="gns-panel-refresh">↻ Actualizar</button>
+          </div>
+          <div class="gns-manage-list" id="gns-manage-list">
+            <p style="color:var(--muted);text-align:center;padding:30px;">Cargando publicaciones...</p>
+          </div>
+        </div>
 
         <!-- Published Success View -->
         <div id="gns-pub-success" style="display:none;">
@@ -1434,6 +1654,7 @@
               <a href="#" target="_blank" rel="noopener" class="gns-btn gns-btn-primary" id="gns-res-open">Ver publicación</a>
               <button type="button" class="gns-btn gns-btn-secondary" id="gns-res-copy">Copiar enlace</button>
               <a href="#" target="_blank" rel="noopener" class="gns-btn gns-btn-secondary" id="gns-res-fb-debug">Validar en FB Debugger</a>
+              <button type="button" class="gns-btn gns-btn-secondary" id="gns-res-to-panel">Ir al Panel de Control</button>
               <button type="button" class="gns-btn gns-btn-secondary" id="gns-res-new">Crear otra publicación</button>
             </div>
           </div>
@@ -1441,6 +1662,12 @@
 
         <!-- Editor Form -->
         <form id="gns-publish-form">
+          <div class="gns-edit-banner" id="gns-edit-banner">
+            <div>
+              <strong>Modo Edición:</strong> se conservará la URL original <code id="gns-edit-url-text"></code>
+            </div>
+            <button type="button" class="gns-btn-xs" id="gns-cancel-edit-btn">Cancelar edición</button>
+          </div>
           <div class="gns-field">
             <label class="gns-label" for="gns-title-input">
               <span>Título de la publicación *</span>
@@ -1580,6 +1807,22 @@
           <button type="button" class="gns-btn gns-btn-secondary" id="gns-pub-cancel">Cancelar</button>
           <button type="submit" form="gns-publish-form" class="gns-btn gns-btn-primary" id="gns-pub-submit">Guardar y Publicar</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Confirmación para eliminar publicación -->
+  <div class="gns-confirm-overlay" id="gns-confirm-delete" role="dialog" aria-modal="true" aria-labelledby="gns-confirm-title">
+    <div class="gns-confirm-card" id="gns-confirm-card">
+      <h3 id="gns-confirm-title">Eliminar publicación</h3>
+      <p id="gns-confirm-msg">¿Seguro que deseas eliminar esta publicación permanentemente de globalnewshots.com?</p>
+      <label class="gns-confirm-check">
+        <input type="checkbox" id="gns-confirm-del-imgs" checked>
+        También eliminar sus imágenes asociadas (portada y caricatura) si no se usan en otro artículo.
+      </label>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="gns-btn gns-btn-secondary" id="gns-confirm-cancel">Cancelar</button>
+        <button type="button" class="gns-btn gns-btn-danger" id="gns-confirm-yes">Sí, eliminar</button>
       </div>
     </div>
   </div>
@@ -1909,6 +2152,35 @@
       const resCopy = document.getElementById('gns-res-copy');
       const resFbDebug = document.getElementById('gns-res-fb-debug');
       const resNew = document.getElementById('gns-res-new');
+      const resToPanel = document.getElementById('gns-res-to-panel');
+
+      // Studio tabs & Control Panel elements
+      const headerBadge = document.getElementById('gns-header-badge');
+      const navEditor = document.getElementById('gns-nav-editor');
+      const navEditorLabel = document.getElementById('gns-nav-editor-label');
+      const navPanel = document.getElementById('gns-nav-panel');
+      const panelCount = document.getElementById('gns-panel-count');
+      const panelView = document.getElementById('gns-panel-view');
+      const panelSearch = document.getElementById('gns-panel-search');
+      const panelRefresh = document.getElementById('gns-panel-refresh');
+      const manageList = document.getElementById('gns-manage-list');
+      const editBanner = document.getElementById('gns-edit-banner');
+      const editUrlText = document.getElementById('gns-edit-url-text');
+      const cancelEditBtn = document.getElementById('gns-cancel-edit-btn');
+
+      // Delete confirmation modal
+      const confirmOverlay = document.getElementById('gns-confirm-delete');
+      const confirmCard = document.getElementById('gns-confirm-card');
+      const confirmMsg = document.getElementById('gns-confirm-msg');
+      const confirmDelImgs = document.getElementById('gns-confirm-del-imgs');
+      const confirmCancel = document.getElementById('gns-confirm-cancel');
+      const confirmYes = document.getElementById('gns-confirm-yes');
+
+      let panelFilter = 'all';
+      let editingArticle = null; // { url, originalDate, existingCoverUrl, existingCartoonUrl }
+      let removeExistingCartoon = false;
+      let keepExistingCover = true;
+      let pendingDelete = null;
 
       let pollTimer = null;
       function stopDeployPoll() {
@@ -1969,6 +2241,306 @@
       stopAdHijack(trigger);
       stopAdHijack(authCard);
       stopAdHijack(pubCard);
+      stopAdHijack(confirmCard);
+
+      function switchStudioTab(tab) {
+        showAlert(pubError, '');
+        showAlert(pubStatus, '');
+        if (tab === 'panel') {
+          navPanel.classList.add('active');
+          navPanel.setAttribute('aria-selected', 'true');
+          navEditor.classList.remove('active');
+          navEditor.setAttribute('aria-selected', 'false');
+          pubForm.style.display = 'none';
+          pubSuccess.style.display = 'none';
+          pubFooter.style.display = 'none';
+          panelView.style.display = 'block';
+          renderPanelList();
+        } else {
+          navEditor.classList.add('active');
+          navEditor.setAttribute('aria-selected', 'true');
+          navPanel.classList.remove('active');
+          navPanel.setAttribute('aria-selected', 'false');
+          panelView.style.display = 'none';
+          pubSuccess.style.display = 'none';
+          pubForm.style.display = 'block';
+          pubFooter.style.display = 'flex';
+        }
+      }
+
+      function exitEditMode() {
+        editingArticle = null;
+        removeExistingCartoon = false;
+        keepExistingCover = true;
+        editBanner.classList.remove('show');
+        editUrlText.textContent = '';
+        navEditorLabel.textContent = 'Nueva publicación';
+        headerBadge.textContent = 'Directo';
+        pubSubmit.textContent = 'Guardar y Publicar';
+      }
+
+      function resetEditorForm() {
+        stopDeployPoll();
+        exitEditMode();
+        pubForm.reset();
+        mainImageData = ''; cartoonImageData = ''; lastCartoonFile = null;
+        coverPreviewWrap.style.display = 'none';
+        cartoonPreviewWrap.style.display = 'none';
+        authorInput.value = 'The Global News Hots Desk';
+        cartoonCaption.value = 'Editorial Cartoon';
+        aggressiveToggle.checked = false;
+        updateModeUI();
+        titleCount.textContent = '0 caracteres';
+        descCount.textContent = '0/155';
+        slugPreview.textContent = 'https://globalnewshots.com/articles/tu-titulo.html';
+        tabCode.click();
+      }
+
+      async function refreshArticlesCatalog() {
+        try {
+          const resp = await fetch('/public/articles.json?t=' + Date.now(), { cache: 'no-store' });
+          const data = await resp.json();
+          if (Array.isArray(data)) {
+            allArticles = sortArticlesTiered(data);
+            renderHero(allArticles[0]);
+            filterAndRender();
+            renderTrending(allArticles);
+            updateTicker(allArticles);
+            renderPanelList();
+          }
+        } catch (e) {}
+      }
+
+      function renderPanelList() {
+        panelCount.textContent = allArticles.length;
+        const q = String(panelSearch.value || '').trim().toLowerCase();
+        const filtered = sortArticlesTiered(allArticles).filter(a => {
+          if (!a) return false;
+          const viral = isViralArticle(a);
+          if (panelFilter === 'serious' && viral) return false;
+          if (panelFilter === 'viral' && !viral) return false;
+          if (!q) return true;
+          return String(a.title || '').toLowerCase().includes(q)
+            || String(a.category || '').toLowerCase().includes(q)
+            || String(a.url || '').toLowerCase().includes(q);
+        });
+
+        if (!filtered.length) {
+          manageList.innerHTML = '<p style="color:var(--muted);text-align:center;padding:30px;">No se encontraron publicaciones con ese filtro.</p>';
+          return;
+        }
+
+        manageList.innerHTML = filtered.map(a => {
+          const viral = isViralArticle(a);
+          const safeUrl = escapeHtml(a.url);
+          const safeTitle = escapeHtml(a.title);
+          const safeCat = escapeHtml(a.category || 'BREAKING');
+          const thumb = escapeHtml(resolveCover(a.coverImage));
+          return `
+            <div class="gns-manage-item" data-url="${safeUrl}">
+              <img class="gns-manage-thumb" src="${thumb}" alt="${safeTitle}" loading="lazy" onerror="this.onerror=null;this.src='/logo.jpg';">
+              <div class="gns-manage-info">
+                <div class="gns-manage-title">${safeTitle}</div>
+                <div class="gns-manage-meta">
+                  <span class="tag ${getCategoryClass(a.category)}">${safeCat}</span>
+                  <span class="tag ${viral ? 'viral' : ''}" style="${viral ? '' : 'opacity:.72;'}">${viral ? 'Viral' : 'Seria'}</span>
+                  <span>${formatDate(a.date)}</span>
+                </div>
+              </div>
+              <div class="gns-manage-actions">
+                <a href="${safeUrl}" target="_blank" rel="noopener" class="gns-btn-xs">Ver</a>
+                <button type="button" class="gns-btn-xs edit" data-action="edit" data-url="${safeUrl}">Editar</button>
+                <button type="button" class="gns-btn-xs danger" data-action="delete" data-url="${safeUrl}">Eliminar</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      async function loadArticleForEdit(articleUrl) {
+        const entry = allArticles.find(a => a && a.url === articleUrl);
+        if (!entry) return;
+        showAlert(pubError, '');
+        showAlert(pubStatus, 'Cargando contenido actual del artículo para editar...');
+
+        try {
+          const resp = await fetch(articleUrl + '?edit=' + Date.now(), { cache: 'no-store' });
+          if (!resp.ok) throw new Error('No se pudo leer el archivo HTML actual del artículo.');
+          const htmlText = await resp.text();
+          const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+
+          // Extract clean metadata
+          const h1Text = doc.querySelector('h1') ? doc.querySelector('h1').textContent.trim() : entry.title;
+          const descMeta = doc.querySelector('meta[name="description"]');
+          const metaDesc = descMeta ? (descMeta.getAttribute('content') || '') : (entry.description || '');
+          const bylineSpan = doc.querySelector('.byline span');
+          const authorVal = bylineSpan ? bylineSpan.textContent.replace(/^By\s+/i, '').trim() : 'The Global News Hots Desk';
+
+          // Extract images
+          const heroImg = doc.querySelector('.hero-img');
+          const existingCover = heroImg ? (heroImg.getAttribute('src') || '') : (entry.coverImage ? resolveCover(entry.coverImage) : '');
+          const cartoonImg = doc.querySelector('.cartoon-frame img');
+          const existingCartoon = cartoonImg ? (cartoonImg.getAttribute('src') || '') : '';
+          const cartoonCapEl = doc.querySelector('.cartoon-caption');
+          const existingCaption = cartoonCapEl ? cartoonCapEl.textContent.trim() : 'Editorial Cartoon';
+
+          // Detect viral/aggressive mode
+          const hasAggressiveMarker = /pl29499295|y1rh5vzgv0|12557351|quge5\.com|al5sm\.com/i.test(htmlText);
+          const isAgg = isViralArticle(entry) || hasAggressiveMarker;
+
+          // Extract clean article body without injected ad blocks or scripts
+          const bodyEl = doc.querySelector('.art-body') || doc.querySelector('article');
+          let cleanBody = '';
+          if (bodyEl) {
+            const clone = bodyEl.cloneNode(true);
+            clone.querySelectorAll('.gns-ad-unit, .gns-ad-slot, .mnt-banner, .v-ban, script, style').forEach(n => n.remove());
+            // Strip HTML comments inside
+            cleanBody = clone.innerHTML
+              .replace(/<!--[\s\S]*?-->/g, '')
+              .trim();
+          }
+
+          // Switch form into Edit Mode
+          resetEditorForm();
+          editingArticle = {
+            url: entry.url,
+            originalDate: entry.date || '',
+            existingCoverUrl: existingCover,
+            existingCartoonUrl: existingCartoon
+          };
+          keepExistingCover = Boolean(existingCover && !/\/logo\.(jpg|png)$/i.test(existingCover));
+          removeExistingCartoon = false;
+
+          titleInput.value = h1Text || entry.title;
+          titleCount.textContent = titleInput.value.length + ' caracteres';
+          slugPreview.textContent = 'https://globalnewshots.com' + entry.url;
+          descInput.value = metaDesc.slice(0, 155);
+          descCount.textContent = descInput.value.length + '/155';
+          const catMatch = String(entry.category || 'BREAKING').toUpperCase();
+          for (const opt of catInput.options) {
+            if (catMatch.includes(opt.value)) { catInput.value = opt.value; break; }
+          }
+          authorInput.value = authorVal || 'The Global News Hots Desk';
+          aggressiveToggle.checked = isAgg;
+          updateModeUI();
+          htmlInput.value = cleanBody;
+          cartoonCaption.value = existingCaption || 'Editorial Cartoon';
+
+          if (keepExistingCover) {
+            coverPreview.src = existingCover;
+            coverInfo.textContent = 'Portada actual (sube otra para reemplazar)';
+            coverPreviewWrap.style.display = 'block';
+          }
+          if (existingCartoon) {
+            cartoonPreview.src = existingCartoon;
+            cartoonInfo.textContent = 'Caricatura actual (sube otra para pasar a 9:16 o quítala)';
+            cartoonPreviewWrap.style.display = 'block';
+          }
+
+          editBanner.classList.add('show');
+          editUrlText.textContent = entry.url;
+          navEditorLabel.textContent = 'Editando publicación';
+          headerBadge.textContent = 'Edición';
+          pubSubmit.textContent = 'Guardar Cambios';
+          switchStudioTab('editor');
+        } catch (err) {
+          showAlert(pubStatus, '');
+          showAlert(pubError, err.message || 'No se pudo cargar el artículo para editar.');
+        }
+      }
+
+      function promptDeleteArticle(articleUrl) {
+        const entry = allArticles.find(a => a && a.url === articleUrl);
+        if (!entry) return;
+        pendingDelete = entry;
+        confirmMsg.innerHTML = '¿Eliminar definitivamente <strong>"' + escapeHtml(entry.title) + '"</strong>?<br><span style="font-size:.76rem;color:var(--muted);">' + escapeHtml(entry.url) + '</span>';
+        confirmDelImgs.checked = true;
+        confirmOverlay.classList.add('open');
+      }
+
+      function closeDeleteConfirm() {
+        pendingDelete = null;
+        confirmOverlay.classList.remove('open');
+      }
+
+      navEditor.addEventListener('click', () => switchStudioTab('editor'));
+      navPanel.addEventListener('click', () => switchStudioTab('panel'));
+      resToPanel.addEventListener('click', () => switchStudioTab('panel'));
+      cancelEditBtn.addEventListener('click', () => { resetEditorForm(); switchStudioTab('panel'); });
+      panelSearch.addEventListener('input', renderPanelList);
+      panelRefresh.addEventListener('click', () => {
+        manageList.innerHTML = '<p style="color:var(--muted);text-align:center;padding:30px;">Actualizando...</p>';
+        refreshArticlesCatalog();
+      });
+      document.querySelectorAll('.gns-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.gns-filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          panelFilter = btn.dataset.pfilter;
+          renderPanelList();
+        });
+      });
+
+      manageList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const url = btn.dataset.url;
+        if (action === 'edit') loadArticleForEdit(url);
+        else if (action === 'delete') promptDeleteArticle(url);
+      });
+
+      confirmCancel.addEventListener('click', closeDeleteConfirm);
+      confirmOverlay.addEventListener('click', (e) => { if (e.target === confirmOverlay) closeDeleteConfirm(); });
+
+      confirmYes.addEventListener('click', async () => {
+        if (!pendingDelete) return;
+        const password = getSavedPassword();
+        if (!password) { closeDeleteConfirm(); closePublishModal(); openAuthModal(); return; }
+
+        const target = pendingDelete;
+        const deleteImages = Boolean(confirmDelImgs.checked);
+        confirmYes.disabled = true;
+        confirmYes.textContent = 'Eliminando...';
+
+        try {
+          const resp = await fetch(PUBLISH_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'delete',
+              password,
+              articlePath: target.url,
+              title: target.title,
+              coverImage: target.coverImage || '',
+              deleteImages
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.status === 401) {
+            sessionStorage.removeItem(SESSION_KEY);
+            throw new Error(data.error || 'Sesión expirada.');
+          }
+          if (!resp.ok || !data.success) {
+            throw new Error(data.error || 'Error al eliminar la publicación.');
+          }
+
+          allArticles = sortArticlesTiered(allArticles.filter(a => a && a.url !== target.url));
+          renderHero(allArticles[0]);
+          filterAndRender();
+          renderTrending(allArticles);
+          updateTicker(allArticles);
+          renderPanelList();
+          closeDeleteConfirm();
+          showAlert(pubError, '');
+          showAlert(pubStatus, 'Publicación eliminada correctamente de GitHub Pages: "' + target.title + '".');
+        } catch (err) {
+          closeDeleteConfirm();
+          showAlert(pubError, err.message || 'No se pudo eliminar la publicación.');
+        } finally {
+          confirmYes.disabled = false;
+          confirmYes.textContent = 'Sí, eliminar';
+        }
+      });
 
       function openAuthModal() {
         showAlert(authError, '');
@@ -1981,6 +2553,7 @@
         showAlert(pubError, '');
         showAlert(pubStatus, '');
         updateModeUI();
+        renderPanelList();
         pubModal.classList.add('open');
         document.body.style.overflow = 'hidden';
       }
@@ -2125,6 +2698,7 @@
           cartoonPreviewWrap.style.display = 'block';
           const out = await optimizeImageFile(file, 1080, 1920, cartoonFit);
           cartoonImageData = out.dataUrl;
+          removeExistingCartoon = false;
           cartoonUrl.value = '';
           cartoonPreview.src = out.dataUrl;
           cartoonInfo.textContent = `1080×1920 px (9:16) • JPEG • ${out.kb} KB`;
@@ -2161,14 +2735,19 @@
         const u = cartoonUrl.value.trim();
         if (/^https?:\/\//i.test(u)) {
           cartoonImageData = ''; lastCartoonFile = null; cartoonFile.value = ''; cartoonPreview.src = u;
+          removeExistingCartoon = false;
           cartoonInfo.textContent = 'URL externa (9:16)'; cartoonPreviewWrap.style.display = 'block';
         } else if (!cartoonImageData) cartoonPreviewWrap.style.display = 'none';
       });
       coverRemove.addEventListener('click', () => {
-        mainImageData = ''; coverFile.value = ''; coverUrl.value = ''; coverPreviewWrap.style.display = 'none';
+        mainImageData = ''; coverFile.value = ''; coverUrl.value = '';
+        keepExistingCover = false;
+        coverPreviewWrap.style.display = 'none';
       });
       cartoonRemove.addEventListener('click', () => {
-        cartoonImageData = ''; lastCartoonFile = null; cartoonFile.value = ''; cartoonUrl.value = ''; cartoonPreviewWrap.style.display = 'none';
+        cartoonImageData = ''; lastCartoonFile = null; cartoonFile.value = ''; cartoonUrl.value = '';
+        removeExistingCartoon = true;
+        cartoonPreviewWrap.style.display = 'none';
       });
 
       fitCoverBtn.addEventListener('click', () => {
@@ -2181,24 +2760,8 @@
       });
 
       resNew.addEventListener('click', () => {
-        stopDeployPoll();
-        pubForm.reset();
-        mainImageData = ''; cartoonImageData = ''; lastCartoonFile = null;
-        coverPreviewWrap.style.display = 'none';
-        cartoonPreviewWrap.style.display = 'none';
-        authorInput.value = 'The Global News Hots Desk';
-        cartoonCaption.value = 'Editorial Cartoon';
-        aggressiveToggle.checked = false;
-        updateModeUI();
-        titleCount.textContent = '0 caracteres';
-        descCount.textContent = '0/155';
-        slugPreview.textContent = 'https://globalnewshots.com/articles/tu-titulo.html';
-        tabCode.click();
-        pubSuccess.style.display = 'none';
-        pubForm.style.display = 'block';
-        pubFooter.style.display = 'flex';
-        showAlert(pubError, '');
-        showAlert(pubStatus, '');
+        resetEditorForm();
+        switchStudioTab('editor');
       });
 
       resCopy.addEventListener('click', () => {
@@ -2229,14 +2792,17 @@
         }
 
         const isAggressive = Boolean(aggressiveToggle.checked);
+        const isEditing = Boolean(editingArticle && editingArticle.url);
         pubSubmit.disabled = true;
-        pubSubmit.textContent = 'Publicando...';
-        showAlert(pubStatus, isAggressive
-          ? 'Subiendo imágenes (caricatura 9:16), inyectando anuncios intensivos y enviando al final de la portada...'
-          : 'Subiendo imágenes (caricatura 9:16), creando el artículo serio y actualizando la portada...');
+        pubSubmit.textContent = isEditing ? 'Guardando cambios...' : 'Publicando...';
+        showAlert(pubStatus, isEditing
+          ? 'Actualizando publicación, imágenes y orden en portada...'
+          : (isAggressive
+            ? 'Subiendo imágenes (caricatura 9:16), inyectando anuncios intensivos y enviando al final de la portada...'
+            : 'Subiendo imágenes (caricatura 9:16), creando el artículo serio y actualizando la portada...'));
 
         const payload = {
-          action: 'publish',
+          action: isEditing ? 'edit' : 'publish',
           password,
           title,
           category: catInput.value,
@@ -2255,6 +2821,14 @@
           isAggressive,
           tier: isAggressive ? 'viral' : 'serious'
         };
+        if (isEditing) {
+          payload.articlePath = editingArticle.url;
+          payload.originalDate = editingArticle.originalDate;
+          payload.keepExistingCover = keepExistingCover;
+          payload.existingCoverUrl = editingArticle.existingCoverUrl;
+          payload.removeCartoon = removeExistingCartoon;
+          payload.existingCartoonUrl = editingArticle.existingCartoonUrl;
+        }
 
         try {
           const resp = await fetch(PUBLISH_ENDPOINT, {
@@ -2298,19 +2872,22 @@
           filterAndRender();
           renderTrending(allArticles);
           updateTicker(allArticles);
+          renderPanelList();
+          exitEditMode();
         } catch (err) {
           showAlert(pubStatus, '');
           showAlert(pubError, err.message || 'Ocurrió un error al guardar la publicación.');
         } finally {
           pubSubmit.disabled = false;
-          pubSubmit.textContent = 'Guardar y Publicar';
+          pubSubmit.textContent = editingArticle ? 'Guardar Cambios' : 'Guardar y Publicar';
         }
       });
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          if (authModal.classList.contains('open')) closeAuthModal();
-          if (pubModal.classList.contains('open')) closePublishModal();
+          if (confirmOverlay.classList.contains('open')) closeDeleteConfirm();
+          else if (authModal.classList.contains('open')) closeAuthModal();
+          else if (pubModal.classList.contains('open')) closePublishModal();
         }
       });
     })();
