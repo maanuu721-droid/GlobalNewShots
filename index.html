@@ -1822,10 +1822,12 @@
           </div>
 
           <details class="gns-ad-info">
-            <summary id="gns-ad-summary">Configuración de anuncios: Modo Serio (banners pasivos móviles)</summary>
+            <summary id="gns-ad-summary">Configuración de anuncios: Modo Serio (todos los banners)</summary>
             <ul id="gns-ad-list">
-              <li><code>Adcash Banner 250×250 (12596898)</code> — Banner cuadrado pasivo en cuerpo (ideal móvil)</li>
+              <li><code>Adcash Banner 250×250 (12596898)</code> — Banner cuadrado en cuerpo (ideal móvil)</li>
               <li><code>Adcash Banner (12593946)</code> — Banner gráfico responsivo al cierre del artículo</li>
+              <li><code>Monetag Banner (12563831)</code> — Banner vignette (n6wxm.com)</li>
+              <li><code>Monetag Banner Nativo (12563834)</code> — Banner nativo (nap5k.com)</li>
               <li><code>Adsterra Smart Link</code> — Tarjeta patrocinada nativa en el texto</li>
               <li><code>Infolinks (3450985)</code> — Script pasivo en página (sin cajas vacías)</li>
             </ul>
@@ -2103,20 +2105,20 @@
           adList.innerHTML = [
             '<li><code>Adcash Interstitial (12596870)</code> — Intersticial pantalla completa</li>',
             '<li><code>Adcash Popunder (12596878)</code> — Popunder</li>',
-            '<li><code>Adcash Video Slider (12596886)</code> — Video flotante</li>',
-            '<li><code>Monetag Vignette (12563831)</code> — Banner intersticial (n6wxm.com)</li>',
-            '<li><code>Monetag In-Page (12563834)</code> — Banner nativo flotante (nap5k.com)</li>',
+            '<li><code>Adcash Video Slider (12596886)</code> — Video deslizante</li>',
             '<li><code>Monetag Popunder (12563835)</code> — Popunder (al5sm.com)</li>',
             '<li><code>Monetag Push (12563836)</code> — Notificaciones Push (5gvci.com)</li>',
-            '<li><code>+ Banners pasivos móviles</code> (Adcash 12596898 / 12593946, Adsterra, Infolinks)</li>'
+            '<li><code>+ Todos los banners</code> (Adcash 12596898 / 12593946, Monetag 12563831 / 12563834, Adsterra, Infolinks)</li>'
           ].join('');
         } else {
           modePill.textContent = 'Modo serio';
-          modeDesc.textContent = 'Desactivado: publicación seria con prioridad principal y solo banners limpios no invasivos.';
-          adSummary.textContent = 'Configuración de anuncios: Modo Serio (banners pasivos móviles)';
+          modeDesc.textContent = 'Desactivado: publicación seria con prioridad principal y todos los banners (sin popunders, push, interstitial ni video).';
+          adSummary.textContent = 'Configuración de anuncios: Modo Serio (todos los banners)';
           adList.innerHTML = [
-            '<li><code>Adcash Banner 250×250 (12596898)</code> — Banner cuadrado pasivo en cuerpo (ideal móvil)</li>',
+            '<li><code>Adcash Banner 250×250 (12596898)</code> — Banner cuadrado en cuerpo (ideal móvil)</li>',
             '<li><code>Adcash Banner (12593946)</code> — Banner gráfico responsivo al cierre del artículo</li>',
+            '<li><code>Monetag Banner (12563831)</code> — Banner vignette (n6wxm.com)</li>',
+            '<li><code>Monetag Banner Nativo (12563834)</code> — Banner nativo (nap5k.com)</li>',
             '<li><code>Adsterra Smart Link</code> — Tarjeta patrocinada nativa en el texto</li>',
             '<li><code>Infolinks (3450985)</code> — Script pasivo en página (sin cajas vacías)</li>'
           ].join('');
@@ -2383,8 +2385,8 @@
           const cartoonCapEl = doc.querySelector('.cartoon-caption');
           const existingCaption = cartoonCapEl ? cartoonCapEl.textContent.trim() : 'Editorial Cartoon';
 
-          // Detect viral/aggressive mode
-          const hasAggressiveMarker = /12596870|12596878|12596886|12563831|12563834|12563835|12563836|pl29499295|y1rh5vzgv0|12557351|quge5\.com|al5sm\.com/i.test(htmlText);
+          // Detect viral/aggressive mode (exclude all-posts banners 12563831 / 12563834)
+          const hasAggressiveMarker = /12596870|12596878|12596886|12563835|12563836|pl29499295|y1rh5vzgv0|12557351|quge5\.com|al5sm\.com/i.test(htmlText);
           const isAgg = isViralArticle(entry) || hasAggressiveMarker;
 
           // Extract clean article body without injected ad blocks or scripts
