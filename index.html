@@ -1239,6 +1239,135 @@
     .gns-ad-info ul { margin: 8px 0 0 18px; line-height: 1.65; }
     .gns-ad-info code { color: var(--accent); font-size: .73rem; }
 
+    /* ── UNIFIED HTML + SEO EDITOR ── */
+    .gns-tabs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .gns-tabs-row .gns-tabs { margin-bottom: 0; }
+    .gns-template-btn {
+      padding: 6px 12px;
+      font-size: .74rem;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px dashed var(--brand);
+      background: var(--brand-tint);
+      color: var(--accent);
+      cursor: pointer;
+      transition: background .18s, color .18s;
+    }
+    .gns-template-btn:hover {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-style: solid;
+    }
+    #gns-html-input { min-height: 360px; }
+    .gns-seo-detect {
+      margin-top: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--brand);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: .78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gns-seo-detect-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gns-seo-detect-label {
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: .66rem;
+      letter-spacing: .6px;
+      margin-right: 6px;
+    }
+    .gns-seo-detect-val {
+      color: var(--ink);
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .gns-seo-detect-val.missing {
+      color: var(--muted);
+      font-style: italic;
+      font-weight: 500;
+    }
+    .gns-seo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: .68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .gns-seo-badge.ok {
+      background: rgba(22, 163, 74, 0.14);
+      border-color: rgba(22, 163, 74, 0.45);
+      color: #166534;
+    }
+    .gns-seo-badge.warn {
+      background: rgba(217, 119, 6, 0.14);
+      border-color: rgba(217, 119, 6, 0.45);
+      color: #92400E;
+    }
+    @media (prefers-color-scheme: dark) {
+      .gns-seo-badge.ok { color: #86EFAC; }
+      .gns-seo-badge.warn { color: #FCD34D; }
+    }
+    .gns-serp-preview {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .gns-serp-kicker {
+      font-size: .64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .gns-serp-url {
+      font-size: .74rem;
+      color: var(--muted);
+      word-break: break-all;
+      margin-bottom: 2px;
+    }
+    .gns-serp-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .gns-serp-desc {
+      font-size: .82rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
     /* ── STUDIO MODE TABS (Nueva publicación / Panel de Control) ── */
     .gns-studio-nav {
       display: flex;
@@ -1700,23 +1829,7 @@
             </div>
             <button type="button" class="gns-btn-xs" id="gns-cancel-edit-btn">Cancelar edición</button>
           </div>
-          <div class="gns-field">
-            <label class="gns-label" for="gns-title-input">
-              <span>Título de la publicación *</span>
-              <small id="gns-title-count">0 caracteres</small>
-            </label>
-            <input type="text" id="gns-title-input" class="gns-input" placeholder="Ej: Exclusive Analysis: Key Shifts in Global Trade Policy" required>
-            <div class="gns-slug-preview">URL estimada: <span id="gns-slug-preview">https://globalnewshots.com/articles/tu-titulo.html</span></div>
-          </div>
-
-          <div class="gns-grid-3 gns-field">
-            <div>
-              <label class="gns-label" for="gns-desc-input">
-                <span>Resumen SEO / Redes</span>
-                <small id="gns-desc-count">0/155</small>
-              </label>
-              <input type="text" id="gns-desc-input" class="gns-input" maxlength="155" placeholder="Opcional (se genera automático del HTML si lo dejas vacío)">
-            </div>
+          <div class="gns-grid-2 gns-field">
             <div>
               <label class="gns-label" for="gns-cat-input">Categoría</label>
               <select id="gns-cat-input" class="gns-select">
@@ -1807,18 +1920,35 @@
             </div>
           </div>
 
-          <!-- Formatted HTML Content -->
+          <!-- Unified HTML Content (Title + SEO Indexing Tags + Article Body) -->
           <div class="gns-field">
-            <label class="gns-label">
-              <span>Contenido HTML formateado *</span>
-              <small>Pega tu código HTML completo (p, h2, h3, strong, blockquote, ul, li, etc.)</small>
+            <label class="gns-label" for="gns-html-input">
+              <span>HTML unificado (Título + SEO + Artículo) *</span>
+              <small>Un solo espacio: incluye &lt;title&gt;, etiquetas SEO de indexación y el artículo HTML</small>
             </label>
-            <div class="gns-tabs">
-              <button type="button" class="gns-tab active" id="gns-tab-code">Código HTML</button>
-              <button type="button" class="gns-tab" id="gns-tab-preview">Vista previa</button>
+            <div class="gns-tabs-row">
+              <div class="gns-tabs">
+                <button type="button" class="gns-tab active" id="gns-tab-code">Código HTML</button>
+                <button type="button" class="gns-tab" id="gns-tab-preview">Vista previa</button>
+              </div>
+              <button type="button" class="gns-template-btn" id="gns-insert-template" title="Inserta la estructura HTML con etiquetas SEO listas para indexar en buscadores">+ Insertar plantilla HTML + SEO</button>
             </div>
-            <textarea id="gns-html-input" class="gns-textarea code" placeholder="<h2>Subtítulo de la noticia</h2>&#10;<p>Pega aquí tu código <strong>HTML formateado</strong>...</p>" required></textarea>
+            <textarea id="gns-html-input" class="gns-textarea code" placeholder="&lt;!-- ===== ÁREA SEO (INDEXACIÓN EN BUSCADORES) ===== --&gt;&#10;&lt;title&gt;Título SEO de tu publicación&lt;/title&gt;&#10;&lt;meta name=&quot;description&quot; content=&quot;Resumen SEO (máx. 155 caracteres) para Google y redes sociales.&quot;&gt;&#10;&lt;meta name=&quot;keywords&quot; content=&quot;palabra clave 1, palabra clave 2, noticia global&quot;&gt;&#10;&lt;meta name=&quot;news_keywords&quot; content=&quot;noticia, análisis, mundo&quot;&gt;&#10;&lt;meta name=&quot;robots&quot; content=&quot;index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1&quot;&gt;&#10;&lt;meta name=&quot;googlebot&quot; content=&quot;index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1&quot;&gt;&#10;&lt;meta name=&quot;googlebot-news&quot; content=&quot;index, follow&quot;&gt;&#10;&lt;meta name=&quot;bingbot&quot; content=&quot;index, follow&quot;&gt;&#10;&lt;!-- ===== FIN ÁREA SEO ===== --&gt;&#10;&#10;&lt;!-- ===== TÍTULO PRINCIPAL Y ARTÍCULO HTML ===== --&gt;&#10;&lt;h1&gt;Título visible de la publicación&lt;/h1&gt;&#10;&lt;p&gt;Pega aquí tu código &lt;strong&gt;HTML formateado&lt;/strong&gt;...&lt;/p&gt;" required></textarea>
             <div id="gns-html-preview" class="gns-html-preview" style="display:none;"></div>
+            <div class="gns-seo-detect" id="gns-seo-detect" aria-live="polite">
+              <div class="gns-seo-detect-row">
+                <div><span class="gns-seo-detect-label">Título detectado:</span><span class="gns-seo-detect-val missing" id="gns-det-title">Incluye &lt;title&gt; o &lt;h1&gt; en el HTML</span></div>
+                <span class="gns-seo-badge ok" id="gns-det-robots">✓ Indexación: index, follow (por defecto)</span>
+              </div>
+              <div class="gns-seo-detect-row">
+                <div><span class="gns-seo-detect-label">SEO Description:</span><span class="gns-seo-detect-val missing" id="gns-det-desc">Se generará automáticamente del texto si no incluyes &lt;meta name="description"&gt;</span></div>
+                <small id="gns-det-desc-count" style="color:var(--muted);font-weight:600;">0/155</small>
+              </div>
+              <div class="gns-seo-detect-row" id="gns-det-keywords-row" style="display:none;">
+                <div><span class="gns-seo-detect-label">Keywords SEO:</span><span class="gns-seo-detect-val" id="gns-det-keywords"></span></div>
+              </div>
+              <div class="gns-slug-preview" style="margin-top:2px;">URL estimada: <span id="gns-slug-preview">https://globalnewshots.com/articles/tu-titulo.html</span></div>
+            </div>
           </div>
 
           <details class="gns-ad-info">
@@ -2075,17 +2205,181 @@
       const pubStatus = document.getElementById('gns-pub-status');
       const pubSuccess = document.getElementById('gns-pub-success');
 
-      const titleInput = document.getElementById('gns-title-input');
-      const titleCount = document.getElementById('gns-title-count');
       const slugPreview = document.getElementById('gns-slug-preview');
-      const descInput = document.getElementById('gns-desc-input');
-      const descCount = document.getElementById('gns-desc-count');
+      const detTitle = document.getElementById('gns-det-title');
+      const detDesc = document.getElementById('gns-det-desc');
+      const detDescCount = document.getElementById('gns-det-desc-count');
+      const detRobots = document.getElementById('gns-det-robots');
+      const detKeywordsRow = document.getElementById('gns-det-keywords-row');
+      const detKeywords = document.getElementById('gns-det-keywords');
       const catInput = document.getElementById('gns-cat-input');
       const authorInput = document.getElementById('gns-author-input');
       const htmlInput = document.getElementById('gns-html-input');
       const htmlPreview = document.getElementById('gns-html-preview');
       const tabCode = document.getElementById('gns-tab-code');
       const tabPreview = document.getElementById('gns-tab-preview');
+      const insertTemplateBtn = document.getElementById('gns-insert-template');
+
+      const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+      const DEFAULT_GOOGLEBOT_NEWS = 'index, follow';
+      const DEFAULT_BINGBOT = 'index, follow';
+
+      function cleanBrandSuffix(str) {
+        return String(str || '').replace(/\s*[|\-—–]\s*Global\s*News\s*Hots\s*$/i, '').trim();
+      }
+
+      function stripPlainText(html) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = String(html || '');
+        tmp.querySelectorAll('script, style').forEach(n => n.remove());
+        return (tmp.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function buildUnifiedTemplate(opts = {}) {
+        const seoTitle = cleanBrandSuffix(opts.seoTitle || opts.title || 'Título SEO de tu publicación');
+        const h1Title = cleanBrandSuffix(opts.title || opts.seoTitle || 'Título visible de la publicación');
+        const desc = String(opts.description || 'Descripción breve SEO (máx. 155 caracteres) para Google y redes sociales.').trim();
+        const keywords = String(opts.keywords || 'palabra clave 1, palabra clave 2, noticia global').trim();
+        const newsKeywords = String(opts.newsKeywords || 'noticia, análisis, mundo').trim();
+        const robots = String(opts.robots || DEFAULT_ROBOTS).trim();
+        const googlebot = String(opts.googlebot || robots).trim();
+        const googlebotNews = String(opts.googlebotNews || DEFAULT_GOOGLEBOT_NEWS).trim();
+        const bingbot = String(opts.bingbot || DEFAULT_BINGBOT).trim();
+        const ogTitle = String(opts.ogTitle || '').trim();
+        const ogDesc = String(opts.ogDescription || '').trim();
+        const bodyHtml = String(opts.bodyHtml || '<h2>Subtítulo de la noticia</h2>\n<p>Escribe o pega aquí el contenido <strong>HTML formateado</strong> de tu artículo...</p>').trim();
+
+        const seoLines = [
+          '<!-- ===== ÁREA SEO (INDEXACIÓN EN BUSCADORES) ===== -->',
+          `<title>${escapeHtml(seoTitle)}</title>`,
+          `<meta name="description" content="${escapeHtml(desc)}">`,
+          keywords ? `<meta name="keywords" content="${escapeHtml(keywords)}">` : '',
+          newsKeywords ? `<meta name="news_keywords" content="${escapeHtml(newsKeywords)}">` : '',
+          `<meta name="robots" content="${escapeHtml(robots)}">`,
+          `<meta name="googlebot" content="${escapeHtml(googlebot)}">`,
+          `<meta name="googlebot-news" content="${escapeHtml(googlebotNews)}">`,
+          `<meta name="bingbot" content="${escapeHtml(bingbot)}">`,
+          ogTitle ? `<meta property="og:title" content="${escapeHtml(ogTitle)}">` : '',
+          ogDesc ? `<meta property="og:description" content="${escapeHtml(ogDesc)}">` : '',
+          '<!-- ===== FIN ÁREA SEO ===== -->'
+        ].filter(Boolean).join('\n');
+
+        return `${seoLines}\n\n<!-- ===== TÍTULO PRINCIPAL Y ARTÍCULO HTML ===== -->\n<h1>${escapeHtml(h1Title)}</h1>\n${bodyHtml}`;
+      }
+
+      function parseUnifiedHtml(raw) {
+        const src = String(raw || '').trim();
+        const doc = new DOMParser().parseFromString(src, 'text/html');
+
+        const getMeta = (selector) => {
+          const el = doc.querySelector(selector);
+          return el ? String(el.getAttribute('content') || '').trim() : '';
+        };
+
+        const titleTag = doc.querySelector('title');
+        const seoTitleRaw = titleTag ? cleanBrandSuffix(titleTag.textContent.trim()) : '';
+
+        const h1El = doc.querySelector('body h1') || doc.querySelector('h1');
+        const h1Text = h1El ? cleanBrandSuffix(h1El.textContent.trim()) : '';
+
+        const ogTitle = cleanBrandSuffix(getMeta('meta[property="og:title"], meta[name="og:title"]'));
+        const ogDescription = getMeta('meta[property="og:description"], meta[name="og:description"]');
+        const metaDescription = getMeta('meta[name="description"]');
+        const keywords = getMeta('meta[name="keywords"]');
+        const newsKeywords = getMeta('meta[name="news_keywords"]');
+        const robots = getMeta('meta[name="robots"]');
+        const googlebot = getMeta('meta[name="googlebot"]');
+        const googlebotNews = getMeta('meta[name="googlebot-news"]');
+        const bingbot = getMeta('meta[name="bingbot"]');
+        const articleSection = getMeta('meta[property="article:section"]');
+        const metaAuthor = getMeta('meta[name="author"]');
+
+        // Build clean body HTML (remove SEO head/meta/title/link/script tags and the first extracted h1)
+        const bodyClone = doc.body.cloneNode(true);
+        bodyClone.querySelectorAll('title, meta, link, base, head, script, style').forEach(n => n.remove());
+        const cloneH1 = bodyClone.querySelector('h1');
+        if (cloneH1 && h1Text) cloneH1.remove();
+        const bodyHtml = bodyClone.innerHTML.replace(/<!--[\s\S]*?-->/g, '').trim();
+
+        const title = h1Text || seoTitleRaw || ogTitle || '';
+        const seoTitle = seoTitleRaw || title;
+        const autoDesc = stripPlainText(bodyHtml);
+        const description = (metaDescription || ogDescription || autoDesc || '').slice(0, 155);
+        const hasExplicitDesc = Boolean(metaDescription || ogDescription);
+        const hasExplicitRobots = Boolean(robots);
+        const effectiveRobots = robots || DEFAULT_ROBOTS;
+        const isNoIndex = /\bnoindex\b/i.test(effectiveRobots);
+
+        return {
+          title,
+          seoTitle,
+          description,
+          hasExplicitDesc,
+          keywords,
+          newsKeywords,
+          robots: effectiveRobots,
+          hasExplicitRobots,
+          isNoIndex,
+          googlebot: googlebot || effectiveRobots,
+          googlebotNews: googlebotNews || DEFAULT_GOOGLEBOT_NEWS,
+          bingbot: bingbot || DEFAULT_BINGBOT,
+          ogTitle,
+          ogDescription,
+          articleSection,
+          metaAuthor,
+          bodyHtml
+        };
+      }
+
+      function updateUnifiedDetection() {
+        const raw = htmlInput.value.trim();
+        const parsed = parseUnifiedHtml(raw);
+
+        if (parsed.title) {
+          detTitle.textContent = parsed.title;
+          detTitle.classList.remove('missing');
+          if (editingArticle && editingArticle.url) {
+            slugPreview.textContent = 'https://globalnewshots.com' + editingArticle.url;
+          } else {
+            const d = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+            slugPreview.textContent = `https://globalnewshots.com/articles/${d}_${makeSlug(parsed.title)}_xxxx.html`;
+          }
+        } else {
+          detTitle.textContent = 'Incluye <title> o <h1> en el HTML';
+          detTitle.classList.add('missing');
+          slugPreview.textContent = (editingArticle && editingArticle.url)
+            ? 'https://globalnewshots.com' + editingArticle.url
+            : 'https://globalnewshots.com/articles/tu-titulo.html';
+        }
+
+        if (parsed.description) {
+          detDesc.textContent = parsed.description;
+          detDesc.classList.toggle('missing', !parsed.hasExplicitDesc);
+          detDescCount.textContent = parsed.description.length + '/155';
+        } else {
+          detDesc.textContent = 'Se generará automáticamente del texto si no incluyes <meta name="description">';
+          detDesc.classList.add('missing');
+          detDescCount.textContent = '0/155';
+        }
+
+        if (parsed.isNoIndex) {
+          detRobots.textContent = '⚠ ' + parsed.robots;
+          detRobots.className = 'gns-seo-badge warn';
+        } else {
+          detRobots.textContent = parsed.hasExplicitRobots
+            ? '✓ Indexación: ' + parsed.robots.split(',').slice(0, 2).join(',').trim()
+            : '✓ Indexación: index, follow (por defecto)';
+          detRobots.className = 'gns-seo-badge ok';
+        }
+
+        const kwCombined = [parsed.keywords, parsed.newsKeywords].filter(Boolean).join(' • ');
+        if (kwCombined) {
+          detKeywords.textContent = kwCombined;
+          detKeywordsRow.style.display = 'flex';
+        } else {
+          detKeywordsRow.style.display = 'none';
+        }
+      }
 
       // Aggressive / Viral Toggle elements
       const aggressiveToggle = document.getElementById('gns-aggressive-toggle');
@@ -2292,9 +2586,8 @@
         cartoonCaption.value = 'Editorial Cartoon';
         aggressiveToggle.checked = false;
         updateModeUI();
-        titleCount.textContent = '0 caracteres';
-        descCount.textContent = '0/155';
-        slugPreview.textContent = 'https://globalnewshots.com/articles/tu-titulo.html';
+        htmlInput.value = '';
+        updateUnifiedDetection();
         tabCode.click();
       }
 
@@ -2371,9 +2664,20 @@
           const doc = new DOMParser().parseFromString(htmlText, 'text/html');
 
           // Extract clean metadata
-          const h1Text = doc.querySelector('h1') ? doc.querySelector('h1').textContent.trim() : entry.title;
-          const descMeta = doc.querySelector('meta[name="description"]');
-          const metaDesc = descMeta ? (descMeta.getAttribute('content') || '') : (entry.description || '');
+          const titleTag = doc.querySelector('title');
+          const seoTitle = titleTag ? cleanBrandSuffix(titleTag.textContent.trim()) : entry.title;
+          const h1Text = doc.querySelector('h1') ? cleanBrandSuffix(doc.querySelector('h1').textContent.trim()) : entry.title;
+          const getDocMeta = (sel) => {
+            const el = doc.querySelector(sel);
+            return el ? String(el.getAttribute('content') || '').trim() : '';
+          };
+          const metaDesc = getDocMeta('meta[name="description"]') || (entry.description || '');
+          const metaKeywords = getDocMeta('meta[name="keywords"]');
+          const metaNewsKeywords = getDocMeta('meta[name="news_keywords"]');
+          const metaRobots = getDocMeta('meta[name="robots"]') || DEFAULT_ROBOTS;
+          const metaGooglebot = getDocMeta('meta[name="googlebot"]') || metaRobots;
+          const metaGooglebotNews = getDocMeta('meta[name="googlebot-news"]') || DEFAULT_GOOGLEBOT_NEWS;
+          const metaBingbot = getDocMeta('meta[name="bingbot"]') || DEFAULT_BINGBOT;
           const bylineSpan = doc.querySelector('.byline span');
           const authorVal = bylineSpan ? bylineSpan.textContent.replace(/^By\s+/i, '').trim() : 'The Global News Hots Desk';
 
@@ -2412,11 +2716,6 @@
           keepExistingCover = Boolean(existingCover && !/\/logo\.(jpg|png)$/i.test(existingCover));
           removeExistingCartoon = false;
 
-          titleInput.value = h1Text || entry.title;
-          titleCount.textContent = titleInput.value.length + ' caracteres';
-          slugPreview.textContent = 'https://globalnewshots.com' + entry.url;
-          descInput.value = metaDesc.slice(0, 155);
-          descCount.textContent = descInput.value.length + '/155';
           const catMatch = String(entry.category || 'BREAKING').toUpperCase();
           for (const opt of catInput.options) {
             if (catMatch.includes(opt.value)) { catInput.value = opt.value; break; }
@@ -2424,7 +2723,19 @@
           authorInput.value = authorVal || 'The Global News Hots Desk';
           aggressiveToggle.checked = isAgg;
           updateModeUI();
-          htmlInput.value = cleanBody;
+          htmlInput.value = buildUnifiedTemplate({
+            seoTitle: seoTitle || h1Text || entry.title,
+            title: h1Text || entry.title,
+            description: metaDesc.slice(0, 155),
+            keywords: metaKeywords,
+            newsKeywords: metaNewsKeywords,
+            robots: metaRobots,
+            googlebot: metaGooglebot,
+            googlebotNews: metaGooglebotNews,
+            bingbot: metaBingbot,
+            bodyHtml: cleanBody
+          });
+          updateUnifiedDetection();
           cartoonCaption.value = existingCaption || 'Editorial Cartoon';
 
           if (keepExistingCover) {
@@ -2610,12 +2921,32 @@
           .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
           .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'report';
       }
-      titleInput.addEventListener('input', () => {
-        titleCount.textContent = titleInput.value.length + ' caracteres';
-        const d = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-        slugPreview.textContent = `https://globalnewshots.com/articles/${d}_${makeSlug(titleInput.value)}_xxxx.html`;
+      htmlInput.addEventListener('input', updateUnifiedDetection);
+      insertTemplateBtn.addEventListener('click', () => {
+        const current = htmlInput.value.trim();
+        if (current) {
+          const parsed = parseUnifiedHtml(current);
+          htmlInput.value = buildUnifiedTemplate({
+            seoTitle: parsed.seoTitle || parsed.title || 'Título SEO de tu publicación',
+            title: parsed.title || parsed.seoTitle || 'Título visible de la publicación',
+            description: parsed.description || 'Descripción breve SEO (máx. 155 caracteres) para Google y redes sociales.',
+            keywords: parsed.keywords,
+            newsKeywords: parsed.newsKeywords,
+            robots: parsed.robots,
+            googlebot: parsed.googlebot,
+            googlebotNews: parsed.googlebotNews,
+            bingbot: parsed.bingbot,
+            ogTitle: parsed.ogTitle,
+            ogDescription: parsed.ogDescription,
+            bodyHtml: parsed.bodyHtml || current
+          });
+        } else {
+          htmlInput.value = buildUnifiedTemplate();
+        }
+        tabCode.click();
+        updateUnifiedDetection();
+        htmlInput.focus();
       });
-      descInput.addEventListener('input', () => { descCount.textContent = descInput.value.length + '/155'; });
 
       tabCode.addEventListener('click', () => {
         tabCode.classList.add('active');
@@ -2627,7 +2958,27 @@
         tabPreview.classList.add('active');
         tabCode.classList.remove('active');
         htmlInput.style.display = 'none';
-        htmlPreview.innerHTML = htmlInput.value || '<p style="color:var(--muted);font-style:italic;">Pega código HTML en la pestaña "Código HTML" para ver la vista previa.</p>';
+        const raw = htmlInput.value.trim();
+        if (!raw) {
+          htmlPreview.innerHTML = '<p style="color:var(--muted);font-style:italic;">Pega tu código HTML unificado (Título + SEO + Artículo) en la pestaña "Código HTML" para ver la vista previa.</p>';
+        } else {
+          const parsed = parseUnifiedHtml(raw);
+          const previewUrl = (editingArticle && editingArticle.url)
+            ? 'https://globalnewshots.com' + editingArticle.url
+            : `https://globalnewshots.com/articles/${makeSlug(parsed.title || 'tu-titulo')}.html`;
+          const serpBadge = parsed.isNoIndex
+            ? `<span class="gns-seo-badge warn">⚠ ${escapeHtml(parsed.robots)}</span>`
+            : `<span class="gns-seo-badge ok">✓ ${escapeHtml(parsed.robots.split(',').slice(0, 2).join(',').trim())}</span>`;
+          htmlPreview.innerHTML = `
+            <div class="gns-serp-preview">
+              <div class="gns-serp-kicker"><span>Vista previa SEO en buscadores</span>${serpBadge}</div>
+              <div class="gns-serp-url">${escapeHtml(previewUrl)}</div>
+              <div class="gns-serp-title">${escapeHtml(parsed.seoTitle || parsed.title || 'Sin título detectado')} | Global News Hots</div>
+              <div class="gns-serp-desc">${escapeHtml(parsed.description || 'Sin descripción SEO aún.')}</div>
+            </div>
+            ${parsed.title ? `<h1 style="margin-top:0;">${escapeHtml(parsed.title)}</h1>` : ''}
+            ${parsed.bodyHtml || '<p style="color:var(--muted);font-style:italic;">Sin contenido de artículo detectado todavía.</p>'}`;
+        }
         htmlPreview.style.display = 'block';
       });
 
@@ -2782,14 +3133,19 @@
         const password = getSavedPassword();
         if (!password) { closePublishModal(); openAuthModal(); return; }
 
-        const title = titleInput.value.trim();
-        const htmlContent = htmlInput.value.trim();
-        if (!title || title.length < 3) {
-          showAlert(pubError, 'Por favor escribe un título válido (mínimo 3 caracteres).');
+        const rawHtml = htmlInput.value.trim();
+        if (!rawHtml || rawHtml.length < 5) {
+          showAlert(pubError, 'Por favor pega el código HTML unificado (Título + SEO + Artículo).');
           return;
         }
-        if (!htmlContent || htmlContent.length < 5) {
-          showAlert(pubError, 'Por favor pega el código HTML formateado de la publicación.');
+        const parsed = parseUnifiedHtml(rawHtml);
+        const title = parsed.title.trim();
+        if (!title || title.length < 3) {
+          showAlert(pubError, 'No se detectó un título válido en tu HTML. Agrega <title>Tu título</title> o <h1>Tu título</h1> dentro del bloque HTML.');
+          return;
+        }
+        if (!parsed.bodyHtml || parsed.bodyHtml.length < 5) {
+          showAlert(pubError, 'Por favor incluye el contenido del artículo debajo de las etiquetas de título y SEO.');
           return;
         }
 
@@ -2806,11 +3162,21 @@
         const payload = {
           action: isEditing ? 'edit' : 'publish',
           password,
+          unifiedHtml: true,
           title,
+          seoTitle: parsed.seoTitle || title,
           category: catInput.value,
-          author: authorInput.value.trim() || 'The Global News Hots Desk',
-          description: descInput.value.trim(),
-          htmlContent,
+          author: authorInput.value.trim() || parsed.metaAuthor || 'The Global News Hots Desk',
+          description: parsed.description,
+          keywords: parsed.keywords,
+          newsKeywords: parsed.newsKeywords,
+          robots: parsed.robots,
+          googlebot: parsed.googlebot,
+          googlebotNews: parsed.googlebotNews,
+          bingbot: parsed.bingbot,
+          ogTitle: parsed.ogTitle,
+          ogDescription: parsed.ogDescription,
+          htmlContent: rawHtml,
           mainImageBase64: mainImageData || '',
           mainImageUrl: mainImageData ? '' : coverUrl.value.trim(),
           mainImageWidth: 1200,
