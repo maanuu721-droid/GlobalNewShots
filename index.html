@@ -60,8 +60,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,800&display=swap" rel="stylesheet">
-  <!-- Adcash Library (display banners only on homepage — zero popunders/AutoTag) -->
-  <script id="aclib" type="text/javascript" src="https://acscdn.com/script/aclib.js"></script>
   <style>
     /* ── MONOCHROMATIC GNH BRAND PALETTE (derived from logo #1D4C84) ── */
     :root {
@@ -288,7 +286,7 @@
     /* ── LAYOUT ── */
     .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
-    /* ── AD SLOTS (monochrome native + dynamic Adcash banners, auto-collapsed when empty) ── */
+    /* ── AD SLOTS (monochrome native + dynamic ad banners, auto-collapsed when empty) ── */
     .gns-ad-slot {
       width: 100%;
       margin: 22px auto;
@@ -1637,7 +1635,7 @@
 
     <!-- AD SLOT: HOME MID NATIVE SPONSOR (Adsterra Smart Link — Clean Monochrome Card) -->
     <div class="gns-ad-slot" id="GNS_AD_SLOT_HOME_MID" data-ad-slot="home_mid">
-      <a href="https://asiafilm.org/4/b2f5aee925fb49578ab9853c09279b53" target="_blank" rel="noopener noreferrer sponsored" class="gns-native-ad">
+      <a href="https://arwf.org/4/9ccc956f2263f54074feb6fcee7ffd49" target="_blank" rel="noopener noreferrer sponsored" class="gns-native-ad">
         <div>
           <span class="gns-native-ad-badge">Sponsored Partner • Advertisement</span>
           <span class="gns-native-ad-text">Explore Featured Briefings &amp; Offers from Our Advertising Partner</span>
@@ -1663,16 +1661,21 @@
       <!-- Sidebar -->
       <aside class="sidebar">
 
-        <!-- AD SLOT: HOME SIDEBAR (Adcash Display Banner 250x250 — zoneId 12596898) -->
-        <div class="gns-ad-slot gns-ad-sidebar gns-ad-dynamic" id="GNS_AD_SLOT_HOME_SIDEBAR_TOP" data-ad-slot="home_sidebar_top">
+                <!-- AD SLOT: HOME SIDEBAR (Adsterra Display Banner 300x250 — display only) -->
+        <div class="gns-ad-slot gns-ad-sidebar" id="GNS_AD_SLOT_HOME_SIDEBAR_TOP" data-ad-slot="home_sidebar_top">
           <div class="gns-ad-box">
             <div class="gns-ad-label">Advertisement</div>
             <div class="gns-ad-inner">
-              <script type="text/javascript">
-                if (window.aclib && typeof window.aclib.runBanner === 'function') {
-                  aclib.runBanner({ zoneId: '12596898' });
-                }
+              <script>
+                atOptions = {
+                  'key' : 'ef5d21970bad1f3cfe806f8789eb297e',
+                  'format' : 'iframe',
+                  'height' : 250,
+                  'width' : 300,
+                  'params' : {}
+                };
               </script>
+              <script data-cfasync="false" src="https://bicea.org/22/ef5d21970bad1f3cfe806f8789eb297e"></script>
             </div>
           </div>
         </div>
@@ -1697,16 +1700,13 @@
       </aside>
     </div>
 
-    <!-- AD SLOT: HOME FOOTER BANNER (Adcash Display Banner 12593946 — mobile-responsive) -->
-    <div class="gns-ad-slot gns-ad-dynamic" id="GNS_AD_SLOT_HOME_FOOTER" data-ad-slot="home_footer">
+        <!-- AD SLOT: HOME FOOTER (Adsterra Native Banner — display only) -->
+    <div class="gns-ad-slot" id="GNS_AD_SLOT_HOME_FOOTER" data-ad-slot="home_footer">
       <div class="gns-ad-box">
-        <div class="gns-ad-label">Advertisement</div>
+        <div class="gns-ad-label">Sponsored Recommendations</div>
         <div class="gns-ad-inner">
-          <script type="text/javascript">
-            if (window.aclib && typeof window.aclib.runBanner === 'function') {
-              aclib.runBanner({ zoneId: '12593946' });
-            }
-          </script>
+          <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/1623b61be9a2c6f880959990f167b67a"></script>
+          <div id="container-1623b61be9a2c6f880959990f167b67a"></div>
         </div>
       </div>
     </div>
@@ -1952,14 +1952,13 @@
           </div>
 
           <details class="gns-ad-info">
-            <summary id="gns-ad-summary">Configuración de anuncios: Modo Serio (todos los banners)</summary>
+                        <summary id="gns-ad-summary">Configuración de anuncios: Modo Serio (banners pasivos)</summary>
             <ul id="gns-ad-list">
-              <li><code>Adcash Banner 250×250 (12596898)</code> — Banner cuadrado en cuerpo (ideal móvil)</li>
-              <li><code>Adcash Banner (12593946)</code> — Banner gráfico responsivo al cierre del artículo</li>
-              <li><code>Monetag Banner (12563831)</code> — Banner vignette (n6wxm.com)</li>
-              <li><code>Monetag Banner Nativo (12563834)</code> — Banner nativo (nap5k.com)</li>
-              <li><code>Adsterra Smart Link</code> — Tarjeta patrocinada nativa en el texto</li>
-              <li><code>Infolinks (3450985)</code> — Script pasivo en página (sin cajas vacías)</li>
+              <li><code>Adsterra Smartlink</code> — Tarjeta patrocinada nativa (arwf.org)</li>
+              <li><code>Adsterra Banner 300×250</code> — Banner display (bicea.org)</li>
+              <li><code>Adsterra Native Banner</code> — Recomendaciones patrocinadas (bicea.org)</li>
+              <li><code>Monetag Direct Link (12591942)</code> — Tarjeta patrocinada (uplcm.com)</li>
+              <li><code>Monetag Vignette (12563831)</code> — Banner vignette (n6wxm.com)</li>
             </ul>
           </details>
         </form>
@@ -2392,29 +2391,30 @@
       function updateModeUI() {
         const isAgg = Boolean(aggressiveToggle.checked);
         modeToggleCard.classList.toggle('aggressive-on', isAgg);
-        if (isAgg) {
+                if (isAgg) {
           modePill.textContent = 'Modo viral / intensivo';
-          modeDesc.textContent = 'Activado: este artículo se ubicará SIEMPRE al final de las publicaciones serias y activará anuncios de alta monetización (popunder, AutoTag, Social Bar y push).';
+          modeDesc.textContent = 'Activado: este artículo se ubicará SIEMPRE al final de las publicaciones serias y activará anuncios de alta monetización (popunders, push, social bar y vignette extra).';
           adSummary.textContent = 'Configuración de anuncios: Modo Intensivo (Viral)';
           adList.innerHTML = [
-            '<li><code>Adcash Interstitial (12596870)</code> — Intersticial pantalla completa</li>',
-            '<li><code>Adcash Popunder (12596878)</code> — Popunder</li>',
-            '<li><code>Adcash Video Slider (12596886)</code> — Video deslizante</li>',
-            '<li><code>Monetag Popunder (12563835)</code> — Popunder (al5sm.com)</li>',
-            '<li><code>Monetag Push (12563836)</code> — Notificaciones Push (5gvci.com)</li>',
-            '<li><code>+ Todos los banners</code> (Adcash 12596898 / 12593946, Monetag 12563831 / 12563834, Adsterra, Infolinks)</li>'
+            '<li><code>Adsterra Popunder</code> — afders.org (bfa44878c5cf0bc2ef32382aaa3704fa)</li>',
+            '<li><code>Adsterra Social Bar</code> — bicea.org (031e2f4d234cf9be2882c57f00ad43eb)</li>',
+            '<li><code>Monetag One-Click Popunder (12563834)</code> — nap5k.com</li>',
+            '<li><code>Monetag Push (12563836)</code> — 5gvci.com + /sw.js (sw (2).js)</li>',
+            '<li><code>Monetag Vignette (12557343)</code> — n6wxm.com</li>',
+            '<li><code>Monetag Tag (12557346)</code> — nap5k.com</li>',
+            '<li><code>+ Banners pasivos</code> (Adsterra Smartlink, 300×250, Native, Monetag Direct 12591942 y Vignette 12563831)</li>'
           ].join('');
         } else {
           modePill.textContent = 'Modo serio';
-          modeDesc.textContent = 'Desactivado: publicación seria con prioridad principal y todos los banners (sin popunders, push, interstitial ni video).';
-          adSummary.textContent = 'Configuración de anuncios: Modo Serio (todos los banners)';
+          modeDesc.textContent = 'Desactivado: publicación seria con prioridad principal y solo banners/links pasivos (sin popunders, push ni social bar).';
+          adSummary.textContent = 'Configuración de anuncios: Modo Serio (banners pasivos)';
           adList.innerHTML = [
-            '<li><code>Adcash Banner 250×250 (12596898)</code> — Banner cuadrado en cuerpo (ideal móvil)</li>',
-            '<li><code>Adcash Banner (12593946)</code> — Banner gráfico responsivo al cierre del artículo</li>',
-            '<li><code>Monetag Banner (12563831)</code> — Banner vignette (n6wxm.com)</li>',
-            '<li><code>Monetag Banner Nativo (12563834)</code> — Banner nativo (nap5k.com)</li>',
-            '<li><code>Adsterra Smart Link</code> — Tarjeta patrocinada nativa en el texto</li>',
-            '<li><code>Infolinks (3450985)</code> — Script pasivo en página (sin cajas vacías)</li>'
+            '<li><code>Adsterra Smartlink</code> — Tarjeta patrocinada nativa (arwf.org)</li>',
+            '<li><code>Adsterra Banner 300×250</code> — Banner display (bicea.org)</li>',
+            '<li><code>Adsterra Native Banner</code> — Recomendaciones patrocinadas (bicea.org)</li>',
+            '<li><code>Monetag Direct Link (12591942)</code> — Tarjeta patrocinada (uplcm.com)</li>',
+            '<li><code>Monetag Vignette (12563831)</code> — Banner vignette (n6wxm.com)</li>',
+            '<li><code>Service Worker desregistrado</code> — Garantiza cero push en artículos serios</li>'
           ].join('');
         }
       }
@@ -2690,7 +2690,7 @@
           const existingCaption = cartoonCapEl ? cartoonCapEl.textContent.trim() : 'Editorial Cartoon';
 
           // Detect viral/aggressive mode (exclude all-posts banners 12563831 / 12563834)
-          const hasAggressiveMarker = /12596870|12596878|12596886|12563835|12563836|pl29499295|y1rh5vzgv0|12557351|quge5\.com|al5sm\.com/i.test(htmlText);
+          const hasAggressiveMarker = /12563836|12563834|12557343|12557346|031e2f4d234cf9be2882c57f00ad43eb|bfa44878c5cf0bc2ef32382aaa3704fa|afders\.org|5gvci\.com|12596870|12596878|12596886|12563835/i.test(htmlText);
           const isAgg = isViralArticle(entry) || hasAggressiveMarker;
 
           // Extract clean article body without injected ad blocks or scripts
